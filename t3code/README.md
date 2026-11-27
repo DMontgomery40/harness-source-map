@@ -1,12 +1,12 @@
 # T3 Code reference library
 
-T3 Code is an orchestrator that runs other harnesses. This library maps what it adds to Claude Code, Codex/ChatGPT, OpenCode, Cursor, Pi, Muse and ACP-backed agents. It reads only the public `pingdotgg/t3code` source at release `v0.1.6-nightly.20261031.3956`, commit `d92c437baa19409f99416a44f748f148f4317c65`. The upstream server manifest retains base version `0.1.5`; that is separate from the verified nightly tag.
+T3 Code is an orchestrator that runs other harnesses. This library maps what it adds to Claude Code, Codex/ChatGPT, Antigravity, OpenCode, Cursor, Kiro, Pi, Muse, Grok, fx and ACP-backed agents. It reads only the public `pingdotgg/t3code` source at release `v0.1.14-nightly.20261127.5345`, commit `4c72563d949f4aa022c7b10e5c2fea3464e17a9d`. The upstream server manifest may retain a base version separate from the verified nightly tag.
 
 ## Reproduce
 
 ```sh
 git clone --filter=blob:none https://github.com/pingdotgg/t3code.git t3code/work/source
-git -C t3code/work/source checkout v0.1.6-nightly.20261031.3956
+git -C t3code/work/source checkout v0.1.14-nightly.20261127.5345
 node t3code/extract/extract.mjs
 node t3code/extract/extract.mjs --check
 node t3code/extract/refresh.mjs --prepare

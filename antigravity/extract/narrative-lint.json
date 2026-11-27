@@ -1,0 +1,8 @@
+{
+  "exempt": [
+    "outputs/binwalk-scan.md",
+    "outputs/key-findings.md",
+    "outputs/package-scan.md",
+    "outputs/source-records.md"
+  ]
+}

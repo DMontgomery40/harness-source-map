@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "product": "T3 Code",
-  "version": "0.1.6-nightly.20261031.3956",
-  "upstreamCommit": "d92c437baa19409f99416a44f748f148f4317c65",
-  "sourceIdentity": "6b7a5e1f1e95a33d161c7abaa0be6a82ff9e9016934abd85d85a3e761cbf6dc9",
+  "version": "0.1.14-nightly.20261127.5345",
+  "upstreamCommit": "4c72563d949f4aa022c7b10e5c2fea3464e17a9d",
+  "sourceIdentity": "407a9e53d9615480f18d4d00da672f2a56092867a36d94c474766d0b70c528f9",
   "items": []
 }

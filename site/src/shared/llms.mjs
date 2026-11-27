@@ -28,7 +28,7 @@ ${Object.entries(SITE.products).map(([id, product]) => `- [${label(product.label
 
 ## Session evidence
 
-- [Trace operating guide for agents](${siteOrigin()}/trace/guide.md): Opening sessions, computer-use workflow, keyboard shortcuts, local resolver, network recording for all four harnesses, evidence interpretation and troubleshooting.
+- [Trace operating guide for agents](${siteOrigin()}/trace/guide.md): Opening sessions, computer-use workflow, keyboard shortcuts, local resolver, network recording for Claude Code, Codex/ChatGPT, OpenCode and Cursor (Antigravity has a source map but no Trace session reader yet), evidence interpretation and troubleshooting.
 - [Trace](${siteOrigin()}/trace/): Browser-based viewer for your own recorded sessions and optional network captures; use it to investigate an actual run.
 
 ## Optional

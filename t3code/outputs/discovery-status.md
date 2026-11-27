@@ -1,10 +1,10 @@
 # T3 Code discovery and coverage status
 
-The pinned public source closure has 2814 included files and 1973 explicitly excluded files.
+The pinned public source closure has 3477 included files and 2580 explicitly excluded files.
 
 ## Preparation and pending work
 
-32859 complete source occurrences were selected for discovery. 0 have provider judgments; 32859 remain unresolved, including 1 privacy-withheld and 0 oversized occurrences. Preparation does not establish complete classification or runtime delivery.
+104323 complete source occurrences were selected for discovery. 0 have provider judgments; 104323 remain unresolved, including 1 privacy-withheld and 1 oversized occurrences. Preparation does not establish complete classification or runtime delivery.
 
 ## Download the evidence
 

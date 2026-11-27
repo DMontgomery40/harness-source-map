@@ -1,0 +1,435 @@
+{
+  "schema": 1,
+  "product": "Antigravity",
+  "release": {
+    "id": "2.35.2-cl1029311855-e7604f7a75089305",
+    "artifact_identity": {
+      "algorithm": "sha256",
+      "sha256": "e7604f7a750893056ae7b70f74ccf462bbdadfdb75ec0f82030477aa3a38c720",
+      "components": {
+        "language_server_sha256": "8b11ecde9d089ebbe4511871e75bd046e04f33865c27b617e29a3c237a2bd575",
+        "app_asar_sha256": "e057115571cf5085406d20f2427a5afac272b712ec84332c7157da0113d4b2d0",
+        "cli_sha256": "3f669d53b6a9807b161c327bf6ce33cdd24ecbf3026edcbb7347c004d1a2d9f2"
+      }
+    },
+    "desktop": {
+      "version": "2.35.2",
+      "bundle_id": "com.google.antigravity",
+      "changelist": "1029311855",
+      "built_on": "2026-11-24 15:02:01 -0700 MST",
+      "branch": "//depot/branches/antigravity_web_release_branch/1027784732.1/google3",
+      "go_version": "go1.28-20261102-RC01 cl/1012564305 +298f53e483 X:fieldtrack,boringcrypto,nogolistexportnewformat",
+      "architecture": "arm64",
+      "language_server_sha256": "8b11ecde9d089ebbe4511871e75bd046e04f33865c27b617e29a3c237a2bd575",
+      "app_asar_sha256": "e057115571cf5085406d20f2427a5afac272b712ec84332c7157da0113d4b2d0"
+    },
+    "cli": {
+      "version": "1.5.13",
+      "architecture": "arm64",
+      "sha256": "3f669d53b6a9807b161c327bf6ce33cdd24ecbf3026edcbb7347c004d1a2d9f2",
+      "go_version": "go1.28-20261102-RC01 cl/1012564305 +298f53e483 X:fieldtrack,boringcrypto,nogolistexportnewformat"
+    },
+    "dmg": {
+      "filename": "Antigravity.dmg",
+      "size": 242102864,
+      "sha256": "33b2123f12dee526b2d2d6bd7fe622ff328e697f51ece8c606ccdffe1aadd038"
+    }
+  },
+  "binary": "desktop/Contents/Resources/bin/language_server",
+  "binary_sha256": "8b11ecde9d089ebbe4511871e75bd046e04f33865c27b617e29a3c237a2bd575",
+  "count": 56,
+  "files": [
+    {
+      "path": "assets/external/skills/agy-customizations/docs/hooks.md",
+      "offset": 61363653,
+      "offset_hex": "0x3a855c5",
+      "size": 15551,
+      "sha256": "2c3603854bcfd8e662cd44d2c1ddecb8621f2a65d5e823baace037588198df5a"
+    },
+    {
+      "path": "assets/external/skills/agy-customizations/docs/json_configs.md",
+      "offset": 60357000,
+      "offset_hex": "0x398f988",
+      "size": 4904,
+      "sha256": "c15221be619c411058179fb1da85195894e33502dd074eba64e6a609572488b6"
+    },
+    {
+      "path": "assets/external/skills/agy-customizations/docs/mcp_servers.md",
+      "offset": 60071338,
+      "offset_hex": "0x3949daa",
+      "size": 3378,
+      "sha256": "7e34d5924e3574a60b75e8972d121de6923a3e7b9248c3c95434f26823fe18cf"
+    },
+    {
+      "path": "assets/external/skills/agy-customizations/docs/plugins.md",
+      "offset": 60323471,
+      "offset_hex": "0x398768f",
+      "size": 4714,
+      "sha256": "6dc3064ac51957d0c3ade9aa9fb62f546f0ae64334a7653fab993598b69903a4"
+    },
+    {
+      "path": "assets/external/skills/agy-customizations/docs/rules.md",
+      "offset": 59691694,
+      "offset_hex": "0x38ed2ae",
+      "size": 1757,
+      "sha256": "063ab1c908fae4798d9a1f5981ed57b7570a860ceb0e5850816aefddf72b8b54"
+    },
+    {
+      "path": "assets/external/skills/agy-customizations/docs/skills.md",
+      "offset": 59903187,
+      "offset_hex": "0x3920cd3",
+      "size": 2650,
+      "sha256": "c4eba3bc9a8775928704d1b7feede20871b25f8d427c6cd6757b7edd54b3ae60"
+    },
+    {
+      "path": "assets/external/skills/agy-customizations/SKILL.md",
+      "offset": 60487721,
+      "offset_hex": "0x39af829",
+      "size": 5598,
+      "sha256": "1d1811ded3584ec955e925ea8b1347a3434ba6b153e182d3a159aae15fe728ad"
+    },
+    {
+      "path": "assets/external/skills/antigravity_guide/references/app.md",
+      "offset": 60149600,
+      "offset_hex": "0x395cf60",
+      "size": 3733,
+      "sha256": "acf9439be64a95e68dab98b284c060838875d30d9d8ab9d7b925f9523670e81c"
+    },
+    {
+      "path": "assets/external/skills/antigravity_guide/references/cli.md",
+      "offset": 59689938,
+      "offset_hex": "0x38ecbd2",
+      "size": 1756,
+      "sha256": "459434043f736c39c3d8be3ffe5d2a8da695e754373ecc69672044ffc14c29f0"
+    },
+    {
+      "path": "assets/external/skills/antigravity_guide/references/ide.md",
+      "offset": 60078101,
+      "offset_hex": "0x394b815",
+      "size": 3399,
+      "sha256": "e3da87b168f25f229a14a4547d7833e8e49191f1a85346f463c01f886a64693d"
+    },
+    {
+      "path": "assets/external/skills/antigravity_guide/references/sdk.md",
+      "offset": 60016733,
+      "offset_hex": "0x393c85d",
+      "size": 3130,
+      "sha256": "a20587f3cedf7b8c6f7501f71fc7985d76c64007f7581690f68c0ffdc4357560"
+    },
+    {
+      "path": "assets/external/skills/antigravity_guide/SKILL.md",
+      "offset": 60160807,
+      "offset_hex": "0x395fb27",
+      "size": 3742,
+      "sha256": "dcbd51a203cfaed8c8d057df5c998d6c95382c2f08974e3bfe50174dc719f292"
+    },
+    {
+      "path": "assets/external/skills/conversations/SKILL.md",
+      "offset": 60774581,
+      "offset_hex": "0x39f58b5",
+      "size": 7559,
+      "sha256": "a2c580b26b4d2aa35d33bf1d42da7d33d804c20f5ace2496e8c6fbfd31828178"
+    },
+    {
+      "path": "assets/external/skills/mcp-app-development/SKILL.md",
+      "offset": 61210562,
+      "offset_hex": "0x3a5ffc2",
+      "size": 13326,
+      "sha256": "617266d5c4946facbf8b7197880a409df530d824231fde2a642b3db282eb0af8"
+    },
+    {
+      "path": "assets/external/skills/migrate-agent-settings/SKILL.md",
+      "offset": 60974839,
+      "offset_hex": "0x3a266f7",
+      "size": 10476,
+      "sha256": "179abf9a34f9885d45a02da91388933080cd69a5b960428a037c940936e2bf41"
+    },
+    {
+      "path": "assets/shared/plugins/swarm/plugin.json",
+      "offset": 59022083,
+      "offset_hex": "0x3849b03",
+      "size": 131,
+      "sha256": "376e9002b623b8040310496fd65942a256ffdfd41dbac902146d7485c21510d7"
+    },
+    {
+      "path": "assets/shared/plugins/swarm/sidecars/swarm_board/app.js",
+      "offset": 65283338,
+      "offset_hex": "0x3e4250a",
+      "size": 161000,
+      "sha256": "c76511ecda2f9678f44f509df7070aadf90208f1339972df24a82db6a760404d"
+    },
+    {
+      "path": "assets/shared/plugins/swarm/sidecars/swarm_board/gif.js",
+      "offset": 61579665,
+      "offset_hex": "0x3aba191",
+      "size": 17527,
+      "sha256": "ee8000859d39fffd31d97a2b34c309855140b3358cf0860fcee1f9a2f722e26f"
+    },
+    {
+      "path": "assets/shared/plugins/swarm/sidecars/swarm_board/hive.css",
+      "offset": 63092766,
+      "offset_hex": "0x3c2b81e",
+      "size": 44522,
+      "sha256": "9c02e9d3e09a55ff26e964abd95a0307012b8c1f44b4e636a8437c5a238fb7ad"
+    },
+    {
+      "path": "assets/shared/plugins/swarm/sidecars/swarm_board/hive.js",
+      "offset": 65057356,
+      "offset_hex": "0x3e0b24c",
+      "size": 112971,
+      "sha256": "d690482e37b3074166fc5b7981878d36891d2c717eb2272d97c81c1689b4cb8f"
+    },
+    {
+      "path": "assets/shared/plugins/swarm/sidecars/swarm_board/index.html",
+      "offset": 61614748,
+      "offset_hex": "0x3ac2a9c",
+      "size": 17578,
+      "sha256": "1b91d4a62ce50203c4a2199fbf4c1dfe131e663cc69a9d8b2f81bdf2d5a9399e"
+    },
+    {
+      "path": "assets/shared/plugins/swarm/sidecars/swarm_board/narrator_bootstrap.js",
+      "offset": 60640821,
+      "offset_hex": "0x39d4e35",
+      "size": 6593,
+      "sha256": "1a31f8c2f623a0f05eccccc588d9fabb0a6bc088ca77caf3806ce1854c41c4a7"
+    },
+    {
+      "path": "assets/shared/plugins/swarm/sidecars/swarm_board/package.json",
+      "offset": 58989048,
+      "offset_hex": "0x38419f8",
+      "size": 117,
+      "sha256": "3fd619df42459ea6537017d4d0a67a8d1e5ebc889c2bcc82fd151dc893559d34"
+    },
+    {
+      "path": "assets/shared/plugins/swarm/sidecars/swarm_board/README.md",
+      "offset": 62224554,
+      "offset_hex": "0x3b578aa",
+      "size": 24142,
+      "sha256": "b3b88dc6a3e430c22f64f685115bc62f11fc0464d95a0e6fd2948e09ecfced3f"
+    },
+    {
+      "path": "assets/shared/plugins/swarm/sidecars/swarm_board/sidecar.json",
+      "offset": 59337508,
+      "offset_hex": "0x3896b24",
+      "size": 686,
+      "sha256": "025741e4fcff65af30ef0be5fd823a77387d636827e9582e7ff715242a8c2ca4"
+    },
+    {
+      "path": "assets/shared/plugins/swarm/sidecars/swarm_board/styles.css",
+      "offset": 62962493,
+      "offset_hex": "0x3c0bb3d",
+      "size": 42694,
+      "sha256": "d9c85ed05b1237409618c540ea5c6b3f1ebceb654b121a572acc73c5d7c82637"
+    },
+    {
+      "path": "assets/shared/skills/automation/SKILL.md",
+      "offset": 61184840,
+      "offset_hex": "0x3a59b48",
+      "size": 12572,
+      "sha256": "43f296abc2f206dc625669d38035be3b61a46cad1596b27dbf1134d30cf8d36b"
+    },
+    {
+      "path": "assets/shared/skills/generative_ui/SKILL.md",
+      "offset": 60589044,
+      "offset_hex": "0x39c83f4",
+      "size": 6400,
+      "sha256": "d073ec25e2091c3f76fbaa4fe345e54c2ea2377a08b3a330619b075d371c5987"
+    },
+    {
+      "path": "assets/shared/skills/migrate-workflows/SKILL.md",
+      "offset": 60545817,
+      "offset_hex": "0x39bdb19",
+      "size": 6039,
+      "sha256": "ee8b18d875bba52c024c609f8cbdaf5bbf60396e0f826944c38ce191590cb787"
+    },
+    {
+      "path": "assets/shared/skills/native_swarm/SKILL.md",
+      "offset": 62004112,
+      "offset_hex": "0x3b21b90",
+      "size": 20850,
+      "sha256": "9193e18e748c351bfee97cabe95bd563f08dcde802670e37eb0b29c73d980032"
+    },
+    {
+      "path": "assets/shared/skills/permissioned-github/SKILL.md",
+      "offset": 60821690,
+      "offset_hex": "0x3a010ba",
+      "size": 8293,
+      "sha256": "5779716732c7a75681aa980c76355ae8b675f881e742b74f93e4be14b4abfc9d"
+    },
+    {
+      "path": "assets/shared/skills/plugin/SKILL.md",
+      "offset": 61510017,
+      "offset_hex": "0x3aa9181",
+      "size": 17208,
+      "sha256": "61d4b73a11a2c14a88d909454f8fa435b6606b875d28b270b9267f7923866dfe"
+    },
+    {
+      "path": "assets/shared/skills/run-workflow/SKILL.md",
+      "offset": 60923024,
+      "offset_hex": "0x3a19c90",
+      "size": 10315,
+      "sha256": "4a524107cb6173d75a54c2a7de3addeb413d7bdb868c8279682ded74672beb1e"
+    },
+    {
+      "path": "assets/shared/skills/swarm_monitor/SKILL.md",
+      "offset": 60516131,
+      "offset_hex": "0x39b6723",
+      "size": 5784,
+      "sha256": "eec457f3f332db4b7d472a29dc61a8140304a9058aabcceb624e3e8b12b2894f"
+    },
+    {
+      "path": "assets/shared/skills/swarm_narrator/SKILL.md",
+      "offset": 61051475,
+      "offset_hex": "0x3a39253",
+      "size": 11626,
+      "sha256": "99b3200be99796e6377d3d8f32a283439f2d42afd3f1a418f49d1222bf5b289f"
+    },
+    {
+      "path": "assets/shared/skills/swarm_pane/SKILL.md",
+      "offset": 59766576,
+      "offset_hex": "0x38ff730",
+      "size": 2066,
+      "sha256": "64d9281a62c2568a54dffb5b446a93e580250611faeeb8fb0482f461e504e361"
+    },
+    {
+      "path": "assets/shared/skills/ui-plugin-navigation/SKILL.md",
+      "offset": 60168293,
+      "offset_hex": "0x3961865",
+      "size": 3753,
+      "sha256": "b7ca882ae6c76c3f99566a54e4466dd50efcbbae901863f3f18767b63dccdfcf"
+    },
+    {
+      "path": "composite_prompts/voice/tools/call_thinker_agent.tmpl",
+      "offset": 59597487,
+      "offset_hex": "0x38d62af",
+      "size": 1442,
+      "sha256": "7271530f8923be936888f228e43365ae136a2e7e494fd8488ef828e34e70bac4"
+    },
+    {
+      "path": "composite_prompts/voice/tools/cancel_thinker_agent.tmpl",
+      "offset": 59284203,
+      "offset_hex": "0x3889aeb",
+      "size": 540,
+      "sha256": "a2d7299c46598b2988fb4fb624a5ee7ea2a1655ab7b5896952b9a60bbee7afda"
+    },
+    {
+      "path": "composite_prompts/voice/tools/hang_up.tmpl",
+      "offset": 59193742,
+      "offset_hex": "0x387398e",
+      "size": 341,
+      "sha256": "f7648d5ccb7bd1d1d2b452a556def0c36e2998bbbe20d3971076faa530a7efdd"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/helpers/errors.tmpl",
+      "offset": 59181661,
+      "offset_hex": "0x3870a5d",
+      "size": 315,
+      "sha256": "5d37ed29f71d8da88f2eea9a1ebf5db8cbee22be4bde63506f1887f7da0ff0ea"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/step_strings/helpers/default_status_output_string.tmpl",
+      "offset": 59538855,
+      "offset_hex": "0x38c7da7",
+      "size": 1234,
+      "sha256": "c9d1a48159f15ad0ebbac54129db898fcc8276ade3765e8ca3bd8bc29c560504"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/step_strings/run_command.tmpl",
+      "offset": 60260958,
+      "offset_hex": "0x397825e",
+      "size": 4293,
+      "sha256": "4edd693408313c291eff37e3554b7a05e3a77107a97686632c54fd560ee6755f"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/step_strings/send_command_input.tmpl",
+      "offset": 59423858,
+      "offset_hex": "0x38abc72",
+      "size": 948,
+      "sha256": "704a1b6454a8b3d988ea62f0ac5aae50e0b5dc11b6e652d81844dea2880379b9"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/artifacts.tmpl",
+      "offset": 60708935,
+      "offset_hex": "0x39e5847",
+      "size": 7031,
+      "sha256": "515f4acac086242608c40b753b5161ec0825f2c21bb782b68e12fea283fc51a6"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/communication_style.tmpl",
+      "offset": 59754247,
+      "offset_hex": "0x38fc707",
+      "size": 2034,
+      "sha256": "96e2f45838771003bbfb05206623bb6be4b64187eaa97a4e4d1f2d9e9de86c8f"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/conversation_transcript.tmpl",
+      "offset": 59228003,
+      "offset_hex": "0x387bf63",
+      "size": 411,
+      "sha256": "a68ec5d8d16d460fded5160c30a22f9dc4297535ad4e674610d0eefe9e9c8bcd"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/ephemeral_message.tmpl",
+      "offset": 59153948,
+      "offset_hex": "0x3869e1c",
+      "size": 271,
+      "sha256": "d4ced5dc63c1faad5adf01169cb1e52fd986d39fa2649f1e8a854b016eaa0ec4"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/function_call.tmpl",
+      "offset": 59306532,
+      "offset_hex": "0x388f224",
+      "size": 605,
+      "sha256": "959cde80246a35b7042b42ddc2cfa55616aa7d60bf9bb8d6d2b3b7b26810ce58"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/guidelines.tmpl",
+      "offset": 59774855,
+      "offset_hex": "0x3901787",
+      "size": 2079,
+      "sha256": "f4ede326caaa79f7454af6dac251cf0436ab8375c1b06eade975bcaf85a7c439"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/helpers/async_termination_rule.tmpl",
+      "offset": 59363739,
+      "offset_hex": "0x389d19b",
+      "size": 764,
+      "sha256": "1314701504f2b452dee278583104b7e588ca094e05ae49d7f5af26314f1c1722"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/identity.tmpl",
+      "offset": 59500955,
+      "offset_hex": "0x38be99b",
+      "size": 1133,
+      "sha256": "bd8957e589c97f9fa5d5fe3077b01c49b0329f0987bd58cf73bab123ea0a199b"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/persistent_context.tmpl",
+      "offset": 60131077,
+      "offset_hex": "0x3958705",
+      "size": 3695,
+      "sha256": "9d707bc641421bf7bfeef7c9b81b40d61a8c6dee3ffc93c049f0c73b04b39ff5"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/skills.tmpl",
+      "offset": 59693451,
+      "offset_hex": "0x38ed98b",
+      "size": 1757,
+      "sha256": "018695e12d99290bc5806555e4294f643384f6e92f912560e2e5fb7546530fac"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/slash_commands.tmpl",
+      "offset": 59309565,
+      "offset_hex": "0x388fdfd",
+      "size": 609,
+      "sha256": "c7a5f3bd2aa115ef09823dfa72d63cac350d408529ae3e1bb7ce1ac1d685b220"
+    },
+    {
+      "path": "google3/third_party/jetski/prompt/template_provider/templates/system_prompts/test_funcmap.tmpl",
+      "offset": 59037495,
+      "offset_hex": "0x384d737",
+      "size": 140,
+      "sha256": "07623bcaa7fb48a5a9ca99db3fc87b7080b845a280cc61227977bccceae2559c"
+    }
+  ]
+}

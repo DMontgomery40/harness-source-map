@@ -200,7 +200,7 @@ export function toolSite(tools, name) {
 // A link to a page this site publishes: an optional product section (every supported product, T3 Code included),
 // then one page slug; an anchor only of id characters. Anything else is no link.
 export function siteHref(site) {
-  if (!site || typeof site.slug !== "string" || !/^(?:(?:claude-code|codex|opencode|cursor|t3code)\/)?[a-z0-9-]+$/.test(site.slug)) return null;
+  if (!site || typeof site.slug !== "string" || !/^(?:(?:claude-code|codex|opencode|cursor|antigravity|t3code)\/)?[a-z0-9-]+$/.test(site.slug)) return null;
   const anchor = typeof site.anchor === "string" && /^[A-Za-z0-9_-]+$/.test(site.anchor) ? `#${site.anchor}` : "";
   return `../${site.slug}/${anchor}`;
 }

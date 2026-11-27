@@ -23,6 +23,8 @@ test("query language: words, phrases, exclusions, kind and shorthand prefixes, i
 
   assert.deepEqual([...parseQuery("kind:settings model").kinds], ["setting"]);
   assert.deepEqual([...parseQuery("in:claude-code").products], ["claude-code"]);
+  for (const alias of ["antigravity", "agy", "jetski", "google-antigravity"]) assert.deepEqual([...parseQuery(`in:${alias}`).products], ["antigravity"]);
+  assert.deepEqual([...parseQuery("in:t3 in:cursor").products].sort(), ["cursor", "t3code"]);
   assert.equal(parseQuery("is:documented").documented, true);
   // A filter alone is a query; an empty string is not.
   assert.equal(hasQuery(parseQuery("env:")), true);

@@ -31,6 +31,7 @@ const PRODUCT_ALIASES = new Map([
   ["codex", "codex"], ["chatgpt", "codex"], ["openai", "codex"], ["codex-chatgpt", "codex"], ["codex/chatgpt", "codex"],
   ["opencode", "opencode"], ["open-code", "opencode"],
   ["cursor", "cursor"], ["cursor-agent", "cursor"],
+  ["antigravity", "antigravity"], ["agy", "antigravity"], ["jetski", "antigravity"], ["google-antigravity", "antigravity"],
   ["t3code", "t3code"], ["t3-code", "t3code"], ["t3", "t3code"]
 ]);
 

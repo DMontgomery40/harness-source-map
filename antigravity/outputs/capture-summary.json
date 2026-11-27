@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "product": "Antigravity",
+  "release": {
+    "id": "2.35.2-cl1029311855-e7604f7a75089305",
+    "artifact_identity": {
+      "algorithm": "sha256",
+      "sha256": "e7604f7a750893056ae7b70f74ccf462bbdadfdb75ec0f82030477aa3a38c720",
+      "components": {
+        "language_server_sha256": "8b11ecde9d089ebbe4511871e75bd046e04f33865c27b617e29a3c237a2bd575",
+        "app_asar_sha256": "e057115571cf5085406d20f2427a5afac272b712ec84332c7157da0113d4b2d0",
+        "cli_sha256": "3f669d53b6a9807b161c327bf6ce33cdd24ecbf3026edcbb7347c004d1a2d9f2"
+      }
+    },
+    "desktop": {
+      "version": "2.35.2",
+      "bundle_id": "com.google.antigravity",
+      "changelist": "1029311855",
+      "built_on": "2026-11-24 15:02:01 -0700 MST",
+      "branch": "//depot/branches/antigravity_web_release_branch/1027784732.1/google3",
+      "go_version": "go1.28-20261102-RC01 cl/1012564305 +298f53e483 X:fieldtrack,boringcrypto,nogolistexportnewformat",
+      "architecture": "arm64",
+      "language_server_sha256": "8b11ecde9d089ebbe4511871e75bd046e04f33865c27b617e29a3c237a2bd575",
+      "app_asar_sha256": "e057115571cf5085406d20f2427a5afac272b712ec84332c7157da0113d4b2d0"
+    },
+    "cli": {
+      "version": "1.5.13",
+      "architecture": "arm64",
+      "sha256": "3f669d53b6a9807b161c327bf6ce33cdd24ecbf3026edcbb7347c004d1a2d9f2",
+      "go_version": "go1.28-20261102-RC01 cl/1012564305 +298f53e483 X:fieldtrack,boringcrypto,nogolistexportnewformat"
+    },
+    "dmg": {
+      "filename": "Antigravity.dmg",
+      "size": 242102864,
+      "sha256": "33b2123f12dee526b2d2d6bd7fe622ff328e697f51ece8c606ccdffe1aadd038"
+    }
+  },
+  "total_records": 166,
+  "groups": {
+    "Model instructions": 15,
+    "Runtime and step prompts": 17,
+    "Safety and approval guardrails": 31,
+    "Tools and subagents": 19,
+    "Skills and plugins": 37,
+    "Teamwork, Boost and LEMMA agents": 39,
+    "Configuration and launch": 8
+  },
+  "counts": {
+    "embed_files": 56,
+    "go_string_slices": 671,
+    "skills": 37,
+    "teamwork_agents": 39
+  }
+}

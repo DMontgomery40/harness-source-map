@@ -10,6 +10,7 @@ export const SITE = {
     codex: { path: "codex", label: "Codex/ChatGPT", legacyHost: "gpt6aeon.dtmont.com" },
     opencode: { path: "opencode", label: "OpenCode" },
     cursor: { path: "cursor", label: "Cursor" },
+    antigravity: { path: "antigravity", label: "Antigravity" },
     t3code: { path: "t3code", label: "T3 Code" }
   }
 };

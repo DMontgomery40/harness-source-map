@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "product": "Antigravity",
+  "release": {
+    "id": "2.35.2-cl1029311855-e7604f7a75089305",
+    "artifact_identity": {
+      "algorithm": "sha256",
+      "sha256": "e7604f7a750893056ae7b70f74ccf462bbdadfdb75ec0f82030477aa3a38c720",
+      "components": {
+        "language_server_sha256": "8b11ecde9d089ebbe4511871e75bd046e04f33865c27b617e29a3c237a2bd575",
+        "app_asar_sha256": "e057115571cf5085406d20f2427a5afac272b712ec84332c7157da0113d4b2d0",
+        "cli_sha256": "3f669d53b6a9807b161c327bf6ce33cdd24ecbf3026edcbb7347c004d1a2d9f2"
+      }
+    },
+    "desktop": {
+      "version": "2.35.2",
+      "bundle_id": "com.google.antigravity",
+      "changelist": "1029311855",
+      "built_on": "2026-11-24 15:02:01 -0700 MST",
+      "branch": "//depot/branches/antigravity_web_release_branch/1027784732.1/google3",
+      "go_version": "go1.28-20261102-RC01 cl/1012564305 +298f53e483 X:fieldtrack,boringcrypto,nogolistexportnewformat",
+      "architecture": "arm64",
+      "language_server_sha256": "8b11ecde9d089ebbe4511871e75bd046e04f33865c27b617e29a3c237a2bd575",
+      "app_asar_sha256": "e057115571cf5085406d20f2427a5afac272b712ec84332c7157da0113d4b2d0"
+    },
+    "cli": {
+      "version": "1.5.13",
+      "architecture": "arm64",
+      "sha256": "3f669d53b6a9807b161c327bf6ce33cdd24ecbf3026edcbb7347c004d1a2d9f2",
+      "go_version": "go1.28-20261102-RC01 cl/1012564305 +298f53e483 X:fieldtrack,boringcrypto,nogolistexportnewformat"
+    },
+    "dmg": {
+      "filename": "Antigravity.dmg",
+      "size": 242102864,
+      "sha256": "33b2123f12dee526b2d2d6bd7fe622ff328e697f51ece8c606ccdffe1aadd038"
+    }
+  },
+  "macho_sections": [
+    {
+      "segment": "__TEXT",
+      "section": "__text",
+      "offset": 3968,
+      "offset_hex": "0xf80",
+      "size": 56035848
+    },
+    {
+      "segment": "__TEXT",
+      "section": "__stubs",
+      "offset": 56039816,
+      "offset_hex": "0x3571988",
+      "size": 6024
+    },
+    {
+      "segment": "__TEXT",
+      "section": "__stub_helper",
+      "offset": 56045840,
+      "offset_hex": "0x3573110",
+      "size": 5880
+    },
+    {
+      "segment": "__TEXT",
+      "section": "__rodata",
+      "offset": 56051744,
+      "offset_hex": "0x3574820",
+      "size": 12580473
+    },
+    {
+      "segment": "__TEXT",
+      "section": "__lrodata_gopcln",
+      "offset": 68632224,
+      "offset_hex": "0x4173ea0",
+      "size": 57673538
+    },
+    {
+      "segment": "__TEXT",
+      "section": "__cstring",
+      "offset": 126305764,
+      "offset_hex": "0x78745e4",
+      "size": 167851
+    },
+    {
+      "segment": "__TEXT",
+      "section": "__const",
+      "offset": 126473664,
+      "offset_hex": "0x789d5c0",
+      "size": 713984
+    },
+    {
+      "segment": "__TEXT",
+      "section": "__gcc_except_tab",
+      "offset": 127187648,
+      "offset_hex": "0x794bac0",
+      "size": 178284
+    },
+    {
+      "segment": "__TEXT",
+      "section": "__literals",
+      "offset": 127365936,
+      "offset_hex": "0x7977330",
+      "size": 4776
+    },
+    {
+      "segment": "__TEXT",
+      "section": "__ustring",
+      "offset": 127370712,
+      "offset_hex": "0x79785d8",
+      "size": 3140
+    },
+    {
+      "segment": "__TEXT",
+      "section": "__unwind_info",
+      "offset": 127373852,
+      "offset_hex": "0x797921c",
+      "size": 92980
+    },
+    {
+      "segment": "__TEXT",
+      "section": "__eh_frame",
+      "offset": 127466832,
+      "offset_hex": "0x798fd50",
+      "size": 1272
+    },
+    {
+      "segment": "__DATA_CONST",
+      "section": "__got",
+      "offset": 127483904,
+      "offset_hex": "0x7994000",
+      "size": 504
+    },
+    {
+      "segment": "__DATA_CONST",
+      "section": "__const",
+      "offset": 127484416,
+      "offset_hex": "0x7994200",
+      "size": 135152
+    },
+    {
+      "segment": "__DATA_CONST",
+      "section": "__rodata",
+      "offset": 127619584,
+      "offset_hex": "0x79b5200",
+      "size": 4994232
+    },
+    {
+      "segment": "__DATA_CONST",
+      "section": "__go_type",
+      "offset": 132613824,
+      "offset_hex": "0x7e786c0",
+      "size": 22752328
+    },
+    {
+      "segment": "__DATA_CONST",
+      "section": "__go_func",
+      "offset": 155366152,
+      "offset_hex": "0x942b308",
+      "size": 42816
+    },
+    {
+      "segment": "__DATA_CONST",
+      "section": "__mod_init_func",
+      "offset": 155408968,
+      "offset_hex": "0x9435a48",
+      "size": 712
+    },
+    {
+      "segment": "__DATA_CONST",
+      "section": "__cfstring",
+      "offset": 155409680,
+      "offset_hex": "0x9435d10",
+      "size": 32
+    },
+    {
+      "segment": "__DATA",
+      "section": "__la_symbol_ptr",
+      "offset": 155418624,
+      "offset_hex": "0x9438000",
+      "size": 4016
+    },
+    {
+      "segment": "__DATA",
+      "section": "__go_buildinfo",
+      "offset": 155422640,
+      "offset_hex": "0x9438fb0",
+      "size": 144
+    },
+    {
+      "segment": "__DATA",
+      "section": "__go_fipsinfo",
+      "offset": 155422784,
+      "offset_hex": "0x9439040",
+      "size": 120
+    },
+    {
+      "segment": "__DATA",
+      "section": "__go_module",
+      "offset": 155422912,
+      "offset_hex": "0x94390c0",
+      "size": 568
+    },
+    {
+      "segment": "__DATA",
+      "section": "__noptrdata",
+      "offset": 155423488,
+      "offset_hex": "0x9439300",
+      "size": 39317729
+    },
+    {
+      "segment": "__DATA",
+      "section": "__data",
+      "offset": 194741248,
+      "offset_hex": "0xb9b8400",
+      "size": 1060080
+    },
+    {
+      "segment": "__DATA",
+      "section": "__thread_vars",
+      "offset": 195801328,
+      "offset_hex": "0xbabb0f0",
+      "size": 408
+    },
+    {
+      "segment": "__DATA",
+      "section": "__thread_data",
+      "offset": 195801760,
+      "offset_hex": "0xbabb2a0",
+      "size": 72
+    },
+    {
+      "segment": "__DATA",
+      "section": "__thread_bss",
+      "offset": 0,
+      "offset_hex": "0x0",
+      "size": 145
+    },
+    {
+      "segment": "__DATA",
+      "section": "__bss",
+      "offset": 0,
+      "offset_hex": "0x0",
+      "size": 349688
+    },
+    {
+      "segment": "__DATA",
+      "section": "__noptrbss",
+      "offset": 0,
+      "offset_hex": "0x0",
+      "size": 33637928
+    },
+    {
+      "segment": "__DATA",
+      "section": "__common",
+      "offset": 0,
+      "offset_hex": "0x0",
+      "size": 72072
+    }
+  ],
+  "groups": {
+    "Model instructions": 15,
+    "Runtime and step prompts": 17,
+    "Safety and approval guardrails": 31,
+    "Tools and subagents": 19,
+    "Skills and plugins": 37,
+    "Teamwork, Boost and LEMMA agents": 39,
+    "Configuration and launch": 8
+  },
+  "total_records": 166
+}

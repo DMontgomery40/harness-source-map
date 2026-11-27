@@ -86,9 +86,12 @@ export function reviewedLibrary(closure) {
   const pi = 'packages/provider-pi/src/server/mcpExtensionSource.ts';
   add('delivery', 'pi-mcp-extension', 'Pi: MCP extension source', span(pi), { condition: 'Pi loads the T3 MCP extension; the extension constructs instructions and tool bridge from the per-launch MCP session.', summary: 'Complete generated extension source, retaining all nested template substitutions.' });
   const deliveryPaths = [
-    ['OpenCode', 'packages/provider-opencode/src/server/adapter.ts', /const orchestrationSystemPrompt =|const systemPrompt =/g],
-    ['Cursor', 'packages/provider-cursor/src/server/adapter.ts', /const userText = t3OrchestrationPrompt|const text = `\$\{userText\}/g],
-    ['ACP', 'packages/provider-acp/src/server/adapter.ts', /t3AcpPromptWithInstructions\(\{|text: buildRuntimeInstructions\(/g],
+    ['OpenCode', 'packages/provider-opencode/src/server/adapter.ts', /const orchestrationSystemPrompt =|const systemPrompt =|buildRuntimeInstructions\(/g],
+    ['OpenCode v2', 'packages/provider-opencode/src/server/v2/adapter.ts', /t3OrchestrationSystemPrompt\(|buildRuntimeInstructions\(/g],
+    ['Cursor', 'packages/provider-cursor/src/server/adapter.ts', /t3OrchestrationPrompt\(|buildRuntimeInstructions\(/g],
+    ['ACP', 'packages/provider-acp/src/server/adapter.ts', /t3AcpPromptWithInstructions\(\{|buildRuntimeInstructions\(/g],
+    ['Antigravity', 'apps/server/src/orchestration-v2/Adapters/AntigravityAdapterV2.ts', /buildAntigravityPrompt\(\{|antigravityAppendsSystemPrompt/g],
+    ['Antigravity ACP', 'apps/server/src/provider/acp/AntigravityAcpSupport.ts', /antigravitySessionMeta\(|export const buildAntigravityPrompt =/g],
     ['Muse', 'packages/provider-muse/src/server/adapter.ts', /text: buildRuntimeInstructions\(/g],
     ['Codex/ChatGPT', 'apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts', /buildCodexAdditionalContext\(/g],
   ];
@@ -163,21 +166,42 @@ export function reviewedLibrary(closure) {
     }
   }
   // Complete launch/config declarations and routing windows, discovered structurally in every
-  // adapter's source. This includes ACP-backed providers such as fx, Grok and Antigravity.
-  const launchFiles = [...files.keys()].filter(f => /(?:packages\/provider-[^/]+\/src\/.*(?:adapter|launch|spawn|sessionConfig|settings|driver|sdk|command|environment)|apps\/server\/src\/provider\/(?:Drivers\/(?:Claude|Codex)[^/]*|codexLaunchArgs|CodexProvider|CodexManagedHome)|apps\/server\/src\/orchestration-v2\/Adapters\/(?:Claude|Codex)AdapterV2)\.ts$/i.test(f));
+  // adapter's source. This includes ACP-backed providers such as Antigravity, Kiro, fx and Grok.
+  const launchFiles = [...files.keys()].filter(f => /(?:packages\/provider-[^/]+\/src\/.*(?:adapter|launch|spawn|sessionConfig|settings|driver|sdk|command|environment)|apps\/server\/src\/provider\/(?:Drivers\/(?:Claude|Codex|Antigravity)[^/]*|Antigravity(?:Installation|Auth|Provider)|antigravity(?:AuthSupport|CliRelease)|codexLaunchArgs|CodexProvider|CodexManagedHome)|apps\/server\/src\/orchestration-v2\/Adapters\/(?:Claude|Codex|Antigravity)AdapterV2)\.ts$/i.test(f));
   for (const file of launchFiles) {
     const matches = windows(file, /(?:args:|args =|spawn\(|spawnCommand|makeClaudeEnvironment|makeCodexEnvironment|app-server|allowedTools:|permission-prompt-tool|add-dir|settings: input\.settings|--[a-z][a-z-]+|env:|environment:|T3_[A-Z_]+|T3CODE_[A-Z_]+|ENABLE_TOOL_SEARCH)/g, 8, 26);
     matches.forEach((s, i) => add('launch', `launch-${hash(`${file}:${i}`).slice(0, 20)}`, `${file} · launch ${i + 1}`, s, { condition: 'Selected provider, runtime policy and user launch settings govern this source branch.', summary: 'Launch/SDK options source window; flags and environment remain unexpanded upstream expressions.' }));
   }
   for (const file of ['packages/shared/src/AgentScope.ts', 'apps/server/src/process/agentScope.ts']) add('launch', `launch-${path.basename(file)}`, `Linux process scope: ${path.basename(file)}`, span(file), { condition: 'Linux with a usable user systemd manager; fallback and environment requirements remain in the source.', summary: 'systemd-run --user --scope and app-t3code-agents slice construction.' });
-  for (const file of ['packages/contracts/src/settings.ts', 'packages/contracts/src/providerPolicy.ts', 'packages/contracts/src/providerInstance.ts', 'apps/server/src/mcp/McpSessionRegistry.ts', 'apps/server/src/mcp/McpHttpServer.ts', 'apps/server/src/mcp/McpToolAccess.ts']) {
+  for (const file of ['packages/contracts/src/settings.ts', 'packages/contracts/src/providerPolicy.ts', 'packages/contracts/src/providerInstance.ts', 'apps/server/src/mcp/McpSessionRegistry.ts', 'apps/server/src/mcp/McpHttpServer.ts', 'apps/server/src/mcp/McpToolAccess.ts', 'apps/server/src/mcp/McpToolExposure.ts']) {
     // Full settings schema and MCP selection are important context; split by declarations for
     // navigable typed records, instead of publishing one enormous settings dump.
-    const selections = definitions.get(file).filter(d => /linkedEnvironmentsEnabled|[Dd]evice|[Bb]rowser|[Ii]nteraction|[Rr]untime|[Cc]apabilit|[Bb]eta|[Tt]ool|T3CODE_/.test(span(file, d.start, d.end).text));
+    const selections = (definitions.get(file) ?? []).filter(d => /linkedEnvironmentsEnabled|[Dd]evice|[Bb]rowser|[Ii]nteraction|[Rr]untime|[Cc]apabilit|[Bb]eta|[Tt]ool|T3CODE_|deferred-proxy|antigravity/i.test(span(file, d.start, d.end).text));
     for (const d of selections) add('configuration', `config-${hash(`${file}:${d.name}`).slice(0, 20)}`, `${d.name} (${path.basename(file)})`, span(file, d.start, d.end), { condition: 'Server settings, thread policy and MCP launch capabilities select the available tools and injected text.', summary: 'Complete configuration/selection declaration. Defaults and precedence are source expressions.' });
   }
-  const networkFiles = ['apps/server/src/cloud/publicConfig.ts', 'apps/server/src/telemetry/AnalyticsService.ts', 'apps/server/src/cloud/selfUpdate.ts', 'apps/desktop/src/updates/updateChannels.ts', 'apps/desktop/src/electron/ElectronUpdater.ts', 'packages/shared/src/relayAuth.ts', 'packages/shared/src/relayUrl.ts', 'packages/shared/src/connectAuth.ts', 'packages/shared/src/cliRelease.ts', 'apps/desktop/src/app/DesktopConfig.ts', 'apps/desktop/src/app/DesktopEnvironment.ts'];
-  for (const file of networkFiles) for (const d of definitions.get(file) ?? []) add('network', `network-${hash(`${file}:${d.name}`).slice(0, 20)}`, `${d.name} (${path.basename(file)})`, span(file, d.start, d.end), { condition: 'Cloud/analytics/update feature enabled and configured; actual destinations require a runtime capture.', summary: 'Public endpoint/configuration source. Relay and Clerk origins can be supplied by build-time or runtime values; no installed endpoint is inferred.' });
+  const networkFiles = [
+    'apps/server/src/cloud/publicConfig.ts',
+    'apps/server/src/cloud/CloudLink.ts',
+    'apps/server/src/cloud/ConnectReachability.ts',
+    'apps/server/src/cloud/ManagedEndpointRuntime.ts',
+    'apps/server/src/cloud/managedTunnelStartup.ts',
+    'apps/server/src/cloud/relayTracing.ts',
+    'apps/server/src/cloud/selfUpdate.ts',
+    'apps/server/src/telemetry/AnalyticsService.ts',
+    'apps/server/src/provider/antigravityCliRelease.ts',
+    'apps/desktop/src/updates/updateChannels.ts',
+    'apps/desktop/src/electron/ElectronUpdater.ts',
+    'packages/shared/src/relayAuth.ts',
+    'packages/shared/src/relayUrl.ts',
+    'packages/shared/src/relayClient.ts',
+    'packages/shared/src/relayJwt.ts',
+    'packages/shared/src/relaySigning.ts',
+    'packages/shared/src/connectAuth.ts',
+    'packages/shared/src/cliRelease.ts',
+    'apps/desktop/src/app/DesktopConfig.ts',
+    'apps/desktop/src/app/DesktopEnvironment.ts',
+  ];
+  for (const file of networkFiles) for (const d of definitions.get(file) ?? []) add('network', `network-${hash(`${file}:${d.name}`).slice(0, 20)}`, `${d.name} (${path.basename(file)})`, span(file, d.start, d.end), { condition: 'Cloud/T3 Connect/analytics/update feature enabled and configured; actual destinations require a runtime capture.', summary: 'Public endpoint, T3 Connect relay/tunnel, and update configuration source. Relay and Clerk origins can be supplied by build-time or runtime values; no installed endpoint is inferred.' });
   const ids = [...groups.values()].flat().map(i => i.id);
   if (new Set(ids).size !== ids.length) throw new Error(`Duplicate reviewed record ID: ${ids.filter((id,i)=>ids.indexOf(id)!==i).join(', ')}`);
   return groups;
@@ -202,7 +226,7 @@ export function extract(source = path.join(root, 'work/source'), options = {}) {
   outputs['library-catalog.json'] = JSON.stringify({ schemaVersion: 1, product: 'T3 Code', version: VERSION, upstreamCommit: COMMIT, sourceIdentity: full.closure.identity, totalRecords: libraries.reduce((sum, l) => sum + l.count, 0), libraries }, null, 2) + '\n';
   outputs['capture-summary.json'] = JSON.stringify({ schemaVersion: 1, product: 'T3 Code', version: VERSION, release: `v${VERSION}`, upstreamCommit: COMMIT, upstream: UPSTREAM, manifestVersion: JSON.parse(readFileSync(path.join(source, 'apps/server/package.json'), 'utf8')).version,
     evidence: 'public-source', observed: false, scope: full.summary.scope, discovery: full.summary.discovery, recordCounts: Object.fromEntries(libraries.map(l => [l.id, l.count])), limitations: [note, 'Package manifests may retain a base version different from the verified nightly release tag.', 'Downstream SDK implementations, build-injected secrets and private runtime settings are outside this source evidence.', 'Broad discovery pending work is not a completeness claim.'] }, null, 2) + '\n';
-  outputs['key-findings.md'] = `# T3 Code: an orchestrator over other harnesses\n\nT3 Code runs Claude Code, Codex/ChatGPT, OpenCode, Cursor, Pi, Muse and ACP providers. It adds orchestration instructions and a capability-filtered t3-code MCP server to their own harness context.\n\n## Delivery is provider-specific\n\nClaude Code receives a preset system-prompt append and device guidance through a SubagentStart hook. Codex/ChatGPT receives numbered application developer-context sections below the per-entry cap. OpenCode receives system text; ACP and Cursor prepend instructions to the user request. Pi loads the MCP extension source. Runtime identity and PR-linking text accompany the applicable provider paths.\n\n## Source and observation\n\nRelease v${VERSION}, commit \`${COMMIT}\`. ${note} The source inventory accounts for the public runtime workspace closure. The discovery ledger reports unanswered classification separately.\n\n## Tools and infrastructure\n\nThe tool catalog preserves every Tool.make declaration and its parameter-schema source dependencies. Server settings and per-launch capabilities filter the catalog. Build intel records relay, Clerk, telemetry and update configuration; build-time placeholders do not establish an installed destination. See the pinned source links on each record.\n`;
+  outputs['key-findings.md'] = `# T3 Code: an orchestrator over other harnesses\n\nT3 Code runs Claude Code, Codex/ChatGPT, Antigravity, OpenCode, Cursor, Kiro, Pi, Muse, Grok, fx and ACP-registry providers. It adds orchestration instructions and a capability-filtered t3-code MCP server (either full or deferred-proxy via \`tool_search\`/\`tool_call\`) to their own harness context.\n\n## Delivery is provider-specific\n\nClaude Code receives a preset system-prompt append and device guidance through a SubagentStart hook. Codex/ChatGPT receives numbered application developer-context sections below the 4,000-byte per-entry cap. Antigravity receives ACP prompts and, when supported by the runtime, a native system-prompt append via \`_meta.antigravity.systemPrompt.append\`. OpenCode receives system text; generic ACP providers and Cursor prepend instructions to the user request. Pi loads the MCP extension source. Runtime identity and PR-linking text accompany the applicable provider paths.\n\n## T3 Connect and remote infrastructure\n\nT3 Connect links local and remote environments through relay-brokered JWT proofs (\`t3-env-link+jwt\`, \`t3-cloud-mint+jwt\`, \`t3-env-activity+jwt\`), Clerk loopback OAuth (\`https://app.t3.codes/connect\`), managed \`cloudflared\` tunnels (\`ManagedEndpointRuntime.ts\`), reachability probes (\`ConnectReachability.ts\`), and SSH/Tailscale routes. Build intel records the public relay, Clerk, telemetry, managed CLI release (including Antigravity CLI manifests), and update configuration.\n\n## Source and observation\n\nRelease v${VERSION}, commit \`${COMMIT}\`. ${note} The source inventory accounts for the public runtime workspace closure. The discovery ledger reports unanswered classification separately.\n\n## Tools and infrastructure\n\nThe tool catalog preserves every Tool.make declaration across all MCP toolkits (orchestrator, thread, project, worktree, pullRequests, issues, preview, previewControls, device, html, attachment, environment, theme, feedback, message, toolSearch, workflow) and their parameter-schema source dependencies. Server settings and per-launch capabilities filter the catalog. See the pinned source links on each record.\n`;
   outputs['discovery-status.md'] = `# T3 Code discovery and coverage status\n\nThe pinned public source closure has ${full.summary.scope.includedFiles} included files and ${full.summary.scope.excludedFiles} explicitly excluded files.\n\n## Preparation and pending work\n\n${full.summary.discovery.selected} complete source occurrences were selected for discovery. ${full.summary.discovery.classified} have provider judgments; ${full.summary.discovery.pending} remain unresolved, including ${full.summary.discovery.withheld} privacy-withheld and ${full.summary.discovery.oversized} oversized occurrences. Preparation does not establish complete classification or runtime delivery.\n\n## Download the evidence\n\n- [Complete occurrence inventory (gzip)](discovery-inventory.json.gz)\n- [File hashes, pinned locators and exclusions (gzip)](source-inventory.json.gz)\n- [Coverage status (gzip)](discovery-coverage.json.gz)\n- [Typed record assignment catalog (gzip)](library-catalog.json.gz)\n\nOnly the pinned public upstream source enters the discovery workflow. Privacy-withheld text stays out of the external request and published candidate body. The local pending ledger retains the unresolved occurrence.\n`;
   outputs['upstream-license.txt'] = readFileSync(path.join(source, 'LICENSE'), 'utf8');
   return outputs;

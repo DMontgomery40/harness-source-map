@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "product": "T3 Code",
-  "version": "0.1.6-nightly.20261031.3956",
-  "release": "v0.1.6-nightly.20261031.3956",
-  "upstreamCommit": "d92c437baa19409f99416a44f748f148f4317c65",
+  "version": "0.1.14-nightly.20261127.5345",
+  "release": "v0.1.14-nightly.20261127.5345",
+  "upstreamCommit": "4c72563d949f4aa022c7b10e5c2fea3464e17a9d",
   "upstream": "https://github.com/pingdotgg/t3code",
-  "manifestVersion": "0.1.5",
+  "manifestVersion": "0.1.13",
   "evidence": "public-source",
   "observed": false,
   "scope": {
@@ -25,6 +25,16 @@
         "name": "@t3tools/desktop",
         "directory": "apps/desktop",
         "manifest": "apps/desktop/package.json"
+      },
+      {
+        "name": "@t3tools/issue-tracker-jira",
+        "directory": "packages/issue-tracker-jira",
+        "manifest": "packages/issue-tracker-jira/package.json"
+      },
+      {
+        "name": "@t3tools/issue-tracker-linear",
+        "directory": "packages/issue-tracker-linear",
+        "manifest": "packages/issue-tracker-linear/package.json"
       },
       {
         "name": "@t3tools/provider-acp",
@@ -55,6 +65,11 @@
         "name": "@t3tools/provider-grok",
         "directory": "packages/provider-grok",
         "manifest": "packages/provider-grok/package.json"
+      },
+      {
+        "name": "@t3tools/provider-kiro",
+        "directory": "packages/provider-kiro",
+        "manifest": "packages/provider-kiro/package.json"
       },
       {
         "name": "@t3tools/provider-muse",
@@ -107,6 +122,11 @@
         "manifest": "packages/source-control-core/package.json"
       },
       {
+        "name": "@t3tools/source-control-cursor-origin",
+        "directory": "packages/source-control-cursor-origin",
+        "manifest": "packages/source-control-cursor-origin/package.json"
+      },
+      {
         "name": "@t3tools/source-control-definitions",
         "directory": "packages/source-control-definitions",
         "manifest": "packages/source-control-definitions/package.json"
@@ -130,6 +150,11 @@
         "name": "@t3tools/source-control-gitlab",
         "directory": "packages/source-control-gitlab",
         "manifest": "packages/source-control-gitlab/package.json"
+      },
+      {
+        "name": "@t3tools/source-control-tanstack-source",
+        "directory": "packages/source-control-tanstack-source",
+        "manifest": "packages/source-control-tanstack-source/package.json"
       },
       {
         "name": "@t3tools/ssh",
@@ -170,6 +195,11 @@
       },
       {
         "from": "@t3tools/client-runtime",
+        "to": "@t3tools/issue-tracker-linear",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/client-runtime",
         "to": "@t3tools/provider-acp-registry",
         "field": "dependencies"
       },
@@ -195,6 +225,11 @@
       },
       {
         "from": "@t3tools/client-runtime",
+        "to": "@t3tools/provider-kiro",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/client-runtime",
         "to": "@t3tools/provider-muse",
         "field": "dependencies"
       },
@@ -206,6 +241,11 @@
       {
         "from": "@t3tools/client-runtime",
         "to": "@t3tools/provider-pi",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/client-runtime",
+        "to": "@t3tools/secret-provider-definitions",
         "field": "dependencies"
       },
       {
@@ -249,6 +289,26 @@
         "field": "dependencies"
       },
       {
+        "from": "@t3tools/issue-tracker-jira",
+        "to": "@t3tools/contracts",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/issue-tracker-jira",
+        "to": "@t3tools/source-control-core",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/issue-tracker-linear",
+        "to": "@t3tools/contracts",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/issue-tracker-linear",
+        "to": "@t3tools/source-control-core",
+        "field": "dependencies"
+      },
+      {
         "from": "@t3tools/provider-acp-registry",
         "to": "@t3tools/contracts",
         "field": "dependencies"
@@ -365,6 +425,31 @@
       },
       {
         "from": "@t3tools/provider-grok",
+        "to": "effect-acp",
+        "field": "devDependencies (runtime bundler closure)"
+      },
+      {
+        "from": "@t3tools/provider-kiro",
+        "to": "@t3tools/contracts",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/provider-kiro",
+        "to": "@t3tools/provider-acp",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/provider-kiro",
+        "to": "@t3tools/provider-core",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/provider-kiro",
+        "to": "@t3tools/shared",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/provider-kiro",
         "to": "effect-acp",
         "field": "devDependencies (runtime bundler closure)"
       },
@@ -499,6 +584,26 @@
         "field": "dependencies"
       },
       {
+        "from": "@t3tools/source-control-cursor-origin",
+        "to": "@t3tools/contracts",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/source-control-cursor-origin",
+        "to": "@t3tools/provider-core",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/source-control-cursor-origin",
+        "to": "@t3tools/shared",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/source-control-cursor-origin",
+        "to": "@t3tools/source-control-core",
+        "field": "dependencies"
+      },
+      {
         "from": "@t3tools/source-control-definitions",
         "to": "@t3tools/source-control-azure-devops",
         "field": "dependencies"
@@ -511,6 +616,11 @@
       {
         "from": "@t3tools/source-control-definitions",
         "to": "@t3tools/source-control-core",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/source-control-definitions",
+        "to": "@t3tools/source-control-cursor-origin",
         "field": "dependencies"
       },
       {
@@ -534,6 +644,11 @@
         "field": "dependencies"
       },
       {
+        "from": "@t3tools/source-control-definitions",
+        "to": "@t3tools/source-control-tanstack-source",
+        "field": "dependencies"
+      },
+      {
         "from": "@t3tools/source-control-forgejo",
         "to": "@t3tools/contracts",
         "field": "dependencies"
@@ -605,6 +720,21 @@
       },
       {
         "from": "@t3tools/source-control-gitlab",
+        "to": "@t3tools/source-control-core",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/source-control-tanstack-source",
+        "to": "@t3tools/contracts",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/source-control-tanstack-source",
+        "to": "@t3tools/shared",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/source-control-tanstack-source",
         "to": "@t3tools/source-control-core",
         "field": "dependencies"
       },
@@ -616,6 +746,11 @@
       {
         "from": "@t3tools/ssh",
         "to": "@t3tools/shared",
+        "field": "dependencies"
+      },
+      {
+        "from": "@t3tools/tailscale",
+        "to": "@t3tools/contracts",
         "field": "dependencies"
       },
       {
@@ -660,6 +795,16 @@
       },
       {
         "from": "t3",
+        "to": "@t3tools/issue-tracker-jira",
+        "field": "dependencies"
+      },
+      {
+        "from": "t3",
+        "to": "@t3tools/issue-tracker-linear",
+        "field": "dependencies"
+      },
+      {
+        "from": "t3",
         "to": "@t3tools/provider-acp",
         "field": "dependencies"
       },
@@ -686,6 +831,11 @@
       {
         "from": "t3",
         "to": "@t3tools/provider-grok",
+        "field": "dependencies"
+      },
+      {
+        "from": "t3",
+        "to": "@t3tools/provider-kiro",
         "field": "dependencies"
       },
       {
@@ -740,6 +890,11 @@
       },
       {
         "from": "t3",
+        "to": "@t3tools/source-control-cursor-origin",
+        "field": "dependencies"
+      },
+      {
+        "from": "t3",
         "to": "@t3tools/source-control-definitions",
         "field": "dependencies"
       },
@@ -761,6 +916,11 @@
       {
         "from": "t3",
         "to": "@t3tools/source-control-gitlab",
+        "field": "dependencies"
+      },
+      {
+        "from": "t3",
+        "to": "@t3tools/source-control-tanstack-source",
         "field": "dependencies"
       },
       {
@@ -789,161 +949,197 @@
         "field": "devDependencies (runtime bundler closure)"
       }
     ],
-    "trackedFiles": 4787,
-    "includedFiles": 2814,
-    "excludedFiles": 1973,
-    "sourceIdentity": "6b7a5e1f1e95a33d161c7abaa0be6a82ff9e9016934abd85d85a3e761cbf6dc9"
+    "trackedFiles": 6057,
+    "includedFiles": 3477,
+    "excludedFiles": 2580,
+    "sourceIdentity": "407a9e53d9615480f18d4d00da672f2a56092867a36d94c474766d0b70c528f9"
   },
   "discovery": {
-    "files": 2814,
-    "scannedCodeFiles": 2805,
-    "scannedAssetFiles": 9,
-    "literals": 171877,
-    "selected": 32859,
+    "files": 3477,
+    "scannedCodeFiles": 3466,
+    "scannedAssetFiles": 11,
+    "literals": 460371,
+    "selected": 104323,
     "skipped": {
-      "not-prose-or-prompt-role": 139120
+      "not-prose-or-prompt-role": 356164,
+      "literal-retained-as-raw-source": 1
     },
     "parseFailures": [
       {
+        "file": "apps/web/src/browser/ServerBrowserSurface.tsx",
+        "error": "unterminated string at 33868",
+        "fallback": "complete contiguous source spans"
+      },
+      {
         "file": "apps/web/src/components/chat/ChatOverlayHosts.tsx",
-        "error": "unterminated string at 5228",
+        "error": "unterminated regex at 6937",
+        "fallback": "complete contiguous source spans"
+      },
+      {
+        "file": "apps/web/src/components/chat/FeedbackRequestCard.tsx",
+        "error": "unterminated string at 5874",
+        "fallback": "complete contiguous source spans"
+      },
+      {
+        "file": "apps/web/src/components/chat/McpSignInAction.tsx",
+        "error": "unterminated string at 4866",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/chat/TriageDraftHero.tsx",
-        "error": "unterminated string at 1466",
+        "error": "unterminated string at 1400",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/clerk/RemoveT3ConnectEnvironmentDialog.tsx",
-        "error": "unterminated string at 2510",
+        "error": "unterminated string at 2688",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/device/DevicePanel.tsx",
-        "error": "unterminated string at 14681",
-        "fallback": "complete contiguous source spans"
-      },
-      {
-        "file": "apps/web/src/components/files/FilePreviewPanel.tsx",
-        "error": "unterminated string at 55670",
+        "error": "unterminated string at 19050",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/files/imageDecode.worker.ts",
-        "error": "unterminated regex at 8157",
+        "error": "unterminated regex at 9001",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/projectScriptEditor.tsx",
-        "error": "unterminated string at 18943",
+        "error": "unterminated string at 20573",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/pullRequest/LinkPullRequestDialog.tsx",
-        "error": "unterminated string at 4123",
+        "error": "unterminated string at 4586",
         "fallback": "complete contiguous source spans"
       },
       {
-        "file": "apps/web/src/components/pullRequest/PullRequestCodeTab.tsx",
-        "error": "unterminated string at 41695",
+        "file": "apps/web/src/components/settings/CaptureShortcutConfig.tsx",
+        "error": "unterminated string at 13343",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/settings/CodexSetupSection.tsx",
-        "error": "unterminated string at 26428",
+        "error": "unterminated string at 28765",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/settings/ConnectionsSettings.tsx",
-        "error": "unterminated string at 51354",
+        "error": "unterminated string at 78614",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/settings/CustomModelEditor.tsx",
-        "error": "unterminated string at 11416",
+        "error": "unterminated string at 12736",
+        "fallback": "complete contiguous source spans"
+      },
+      {
+        "file": "apps/web/src/components/settings/EnvironmentRoutesList.tsx",
+        "error": "unterminated string at 6945",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/settings/LinkAccessPicker.tsx",
-        "error": "unterminated string at 2295",
+        "error": "unterminated string at 2413",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/settings/LinkedEnvironmentsSettings.tsx",
-        "error": "unterminated string at 14163",
+        "error": "unterminated regex at 25510",
+        "fallback": "complete contiguous source spans"
+      },
+      {
+        "file": "apps/web/src/components/settings/LinkSeveralEnvironments.tsx",
+        "error": "unterminated string at 8160",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/settings/LoadBalancingSettings.tsx",
-        "error": "unterminated string at 2861",
+        "error": "unterminated string at 3340",
+        "fallback": "complete contiguous source spans"
+      },
+      {
+        "file": "apps/web/src/components/settings/ProjectRepositoriesSettings.tsx",
+        "error": "unterminated string at 11582",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/settings/ProjectSettingsPanel.tsx",
-        "error": "unterminated string at 22081",
+        "error": "unterminated string at 28637",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/settings/PullRequestRoutingSettings.tsx",
-        "error": "unterminated string at 2697",
-        "fallback": "complete contiguous source spans"
-      },
-      {
-        "file": "apps/web/src/components/settings/ScheduledTasksSettings.tsx",
-        "error": "unterminated regex at 55666",
+        "error": "unterminated string at 3263",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/settings/SnapShotSetupDialog.tsx",
-        "error": "unterminated string at 13383",
+        "error": "unterminated string at 14154",
         "fallback": "complete contiguous source spans"
       },
       {
-        "file": "apps/web/src/components/settings/SourceControlAccountSettings.tsx",
-        "error": "unterminated string at 8900",
-        "fallback": "complete contiguous source spans"
-      },
-      {
-        "file": "apps/web/src/components/settings/UsageProviderSettings.tsx",
-        "error": "unterminated string at 4903",
+        "file": "apps/web/src/components/sidebar/SidebarUpdateReleaseNotes.tsx",
+        "error": "unterminated string at 5037",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/components/SourceControlAppAccessNotice.tsx",
-        "error": "unterminated string at 2205",
+        "error": "unterminated string at 2265",
+        "fallback": "complete contiguous source spans"
+      },
+      {
+        "file": "apps/web/src/components/WorktreeLayoutApprovalDialogHost.tsx",
+        "error": "unterminated string at 1735",
+        "fallback": "complete contiguous source spans"
+      },
+      {
+        "file": "apps/web/src/markdown/wordsHast.ts",
+        "error": "unterminated regex at 20578",
         "fallback": "complete contiguous source spans"
       },
       {
         "file": "apps/web/src/routes/__root.tsx",
-        "error": "unterminated string at 5400",
+        "error": "unterminated string at 5833",
+        "fallback": "complete contiguous source spans"
+      },
+      {
+        "file": "apps/web/src/speech/pcmResampler.ts",
+        "error": "unterminated regex at 1191",
+        "fallback": "complete contiguous source spans"
+      },
+      {
+        "file": "apps/web/src/speech/pcmWorklet.ts",
+        "error": "unterminated regex at 2248",
         "fallback": "complete contiguous source spans"
       }
     ],
-    "eligible": 32858,
-    "batches": 2535,
-    "payloadBytes": 231532121,
+    "eligible": 104322,
+    "batches": 8114,
+    "payloadBytes": 741219299,
     "classified": 0,
     "classifiedPositives": 0,
     "sameTextMerged": 0,
     "alsoInReviewedRecords": 0,
     "publishedDiscovered": 0,
     "classifiedNegatives": 0,
-    "providerPending": 32858,
+    "providerPending": 104321,
     "withheld": 1,
-    "oversized": 0,
-    "localReview": 1,
-    "pending": 32859
+    "oversized": 1,
+    "localReview": 2,
+    "pending": 104323
   },
   "recordCounts": {
     "reference-instructions": 11,
-    "reference-runtime": 8,
-    "reference-delivery": 11,
-    "reference-tools": 68,
-    "reference-schemas": 242,
-    "reference-launch": 101,
-    "reference-configuration": 83,
-    "reference-network": 114,
+    "reference-runtime": 18,
+    "reference-delivery": 16,
+    "reference-tools": 92,
+    "reference-schemas": 286,
+    "reference-launch": 147,
+    "reference-configuration": 128,
+    "reference-network": 314,
     "instructions": 0,
     "context-templates": 0,
     "tools-parameters": 0

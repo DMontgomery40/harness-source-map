@@ -30,15 +30,21 @@ const CHOICES = [
     line: "Agent instructions, approval prompts, tool schemas, the AgentService request path, reasoning events and configuration from the shipped desktop app and Agent CLI, plus Binwalk and package scans."
   },
   {
+    id: "antigravity",
+    kicker: "Google",
+    title: "Antigravity",
+    line: "Go text/template system prompt modules, built-in skills, Teamwork, Boost and LEMMA multi-agent prompts, and the desktop app.asar ConnectRPC and Mendel flags, read from the shipped desktop app and CLI, plus Binwalk-carved embedded runtimes."
+  },
+  {
     id: "t3code", kicker: "Orchestrator", title: "T3 Code",
-    line: "An orchestrator that runs the other harnesses. The orchestration instructions, MCP tools, provider delivery, launch settings and network configuration it adds, read from release-pinned public source."
+    line: "An orchestrator that runs the other harnesses, Antigravity included. Its orchestration instructions, MCP tools (full or deferred-proxy), provider delivery and T3 Connect (managed tunnels, relay auth, linked environments), read from release-pinned public source."
   }
 ];
 
 export function renderLanding({ cardFile = "social-card.png" } = {}) {
   const origin = siteOrigin();
   const title = `${SITE.name} · What coding-agent harnesses send the model`;
-  const description = "The prompts, reminders, tools and settings that Claude Code, Codex/ChatGPT, OpenCode and Cursor put in front of the model, with source provenance. Trace your own session and captured network requests.";
+  const description = "The prompts, reminders, tools and settings that Claude Code, Codex/ChatGPT, OpenCode, Cursor and Antigravity put in front of the model, and what the T3 Code orchestrator adds, with source provenance. Trace your own session and captured network requests.";
   const cards = CHOICES.map(c => `
       <a class="choice" href="${esc(SITE.products[c.id].path)}/">
         <span class="kicker">${esc(c.kicker)}</span>
@@ -106,13 +112,13 @@ export function renderLanding({ cardFile = "social-card.png" } = {}) {
   <main>
     <div class="eyebrow">${esc(SITE.name)}</div>
     <h1>What the agent harness puts in front of the model.</h1>
-    <p class="dek">The prompts, reminders, tool descriptions and settings that Claude Code, Codex/ChatGPT, OpenCode and Cursor send, read from shipped apps and public source, each with its provenance.</p>
+    <p class="dek">The prompts, reminders, tool descriptions and settings that Claude Code, Codex/ChatGPT, OpenCode, Cursor and Antigravity send, and what the T3 Code orchestrator adds around them, read from shipped apps and public source, each with its provenance.</p>
     ${searchField()}
     <h2 id="pick">Which harness or orchestrator?</h2>
     <nav class="choices" aria-labelledby="pick">${cards}
     </nav>
     <section class="trace" aria-labelledby="trace-title">
-      <div><h2 id="trace-title" class="trace-title">Trace a session</h2><p>Open your own Claude Code, Codex/ChatGPT, OpenCode or Cursor session and see its instructions, tools and visible reasoning. Add an opt-in network capture to inspect actual request payloads and destinations. Runs in your browser; nothing is uploaded.</p></div>
+      <div><h2 id="trace-title" class="trace-title">Trace a session</h2><p>Open your own Claude Code, Codex/ChatGPT, OpenCode or Cursor session, or a T3 Code thread family, and see its instructions, tools and visible reasoning. Add an opt-in network capture to inspect actual request payloads and destinations. Antigravity is covered by its source map; Trace does not read its sessions yet. Runs in your browser; nothing is uploaded.</p></div>
       <a class="trace-go" href="trace/">Open Trace</a>
       <a class="trace-shot" href="trace/" tabindex="-1"><img src="trace-landscape-2000.webp" srcset="trace-landscape-1000.webp 1000w, trace-landscape-2000.webp 2000w" sizes="(max-width: 1072px) calc(100vw - 32px), 1040px" width="2000" height="1162" loading="lazy" decoding="async" alt="Trace showing a Claude Code session as a 3D landscape: a ridge for each agent, its context stacked in layers by source, and a sidebar breaking down what filled the context."></a>
     </section>

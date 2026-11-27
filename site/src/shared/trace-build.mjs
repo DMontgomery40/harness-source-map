@@ -153,7 +153,7 @@ export async function buildLiteralIndex({ productId, sourceRoot, version }) {
 
 // The product version the published records were read from.
 async function libraryVersion(sourceRoot) {
-  for (const [file, pick] of [["outputs/capture-summary.json", (j) => j.version], ["outputs/codex-cli-prompts.json", (j) => j.source?.cli_version], ["outputs/search-records.json", (j) => j.release?.desktop && `${j.release.desktop.version} + Agent CLI ${j.release.agent_cli.version}`]]) {
+  for (const [file, pick] of [["outputs/capture-summary.json", (j) => j.version], ["outputs/codex-cli-prompts.json", (j) => j.source?.cli_version], ["outputs/search-records.json", (j) => j.release?.desktop && (j.release.agent_cli ? `${j.release.desktop.version} + Agent CLI ${j.release.agent_cli.version}` : j.release.cli && `${j.release.desktop.version} + CLI ${j.release.cli.version}`)]]) {
     const full = path.join(sourceRoot, file);
     if (existsSync(full)) { try { const v = pick(JSON.parse(await readFile(full, "utf8"))); if (v) return String(v); } catch { /* not this product */ } }
   }

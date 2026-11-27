@@ -51,17 +51,18 @@ test('every public MCP Tool.make name, description and parameter expression is c
 
 test('instruction, delivery, runtime policy and network requirements retain source evidence', { skip: !available }, () => {
   load(); const text = key => groups.get(key).map(r => r.text).join('\n');
-  for (const needle of ['T3_CODE_ORCHESTRATION_SECTIONS', 'T3_CODE_BROWSER_TOOL_INSTRUCTIONS', 'deviceToolInstructions', 'WITH_TOOL_SEARCH']) assert.ok(text('instructions').includes(needle));
-  for (const needle of ['ACP_DEFAULT_MODE', 'ACP_PLAN_MODE', 'ACP_MCP_FALLBACK', 'buildRuntimeInstructions', 'CLAUDE_BACKGROUND_WAIT_INSTRUCTIONS']) assert.ok(text('runtime').includes(needle));
-  for (const needle of ['SubagentStart', 'claude_code', 'buildCodexAdditionalContext', 'system: systemPrompt', 't3OrchestrationPrompt', 't3AcpPromptWithInstructions', 'PI_T3_MCP_EXTENSION_SOURCE']) assert.ok(text('delivery').includes(needle), needle);
+  for (const needle of ['t3CodeOrchestrationSections', 'T3_CODE_BROWSER_TOOL_INSTRUCTIONS', 'deviceToolInstructions', 'WITH_TOOL_SEARCH']) assert.ok(text('instructions').includes(needle), needle);
+  for (const needle of ['ACP_DEFAULT_MODE', 'ACP_PLAN_MODE', 'ACP_MCP_FALLBACK', 'ACP_DEFERRED_PROXY', 'buildRuntimeInstructions', 'CLAUDE_BACKGROUND_WAIT_INSTRUCTIONS']) assert.ok(text('runtime').includes(needle), needle);
+  for (const needle of ['SubagentStart', 'claude_code', 'buildCodexAdditionalContext', 't3OrchestrationSystemPrompt', 't3OrchestrationPrompt', 't3AcpPromptWithInstructions', 'buildAntigravityPrompt', 'antigravitySessionMeta', 'PI_T3_MCP_EXTENSION_SOURCE']) assert.ok(text('delivery').includes(needle), needle);
   for (const needle of ['app-server', 'serve', '--scope', 'app-t3code-agents', 'ENABLE_TOOL_SEARCH']) assert.ok(text('launch').includes(needle), needle);
-  assert.ok(text('configuration').includes('linkedEnvironmentsEnabled'));
-  for (const needle of ['ingest.t3.codes', 'T3CODE_RELAY_URL', 'clerkFrontendApiUrl', 'nightly']) assert.ok(text('network').includes(needle), needle);
+  for (const needle of ['linkedEnvironmentsEnabled', 'deferred-proxy']) assert.ok(text('configuration').includes(needle), needle);
+  for (const needle of ['ingest.t3.codes', 'T3CODE_RELAY_URL', 'clerkFrontendApiUrl', 'nightly', 'RELAY_LINK_PROOF_TYP', 'CLOUDFLARED_VERSION', 'ANTIGRAVITY_CLI_MANIFEST_BASE']) assert.ok(text('network').includes(needle), needle);
 });
 
 test('each complete orchestration section fits the Codex CLI application-context byte cap', { skip: !available }, () => {
   load();
-  const declaration = groups.get('instructions').find(r => r.id === 'instruction-T3_CODE_ORCHESTRATION_SECTIONS');
+  const declaration = groups.get('instructions').find(r => r.id === 'instruction-t3CodeOrchestrationSections');
+  assert.ok(declaration, 'instruction-t3CodeOrchestrationSections declaration');
   const sections = literalsOf(declaration.text).outer.filter(l => l.kind === 'template').map(l => decodeLiteral(declaration.text, l));
   assert.ok(sections.length > 0);
   for (const section of sections) assert.ok(Buffer.byteLength(section, 'utf8') <= 4_000);
