@@ -15,22 +15,29 @@ binary = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
 root = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "work")
 data = open(binary, "rb").read()
 
-# Locate the __BUN section through the Mach-O load commands.
+# Locate the __BUN section(s) through the Mach-O load commands.
+# Older builds use a single __BUN,__bun section; newer AOT builds split the payload
+# across contiguous __BUN (__bun_data), __BUN_CODE (__bun_code), and __BUN_DATA (__bun_data).
 ncmds = struct.unpack_from("<I", data, 16)[0]
 offset, section = 32, None
+bun_segments = []
 for _ in range(ncmds):
     cmd, size = struct.unpack_from("<II", data, offset)
     if cmd == 0x19:  # LC_SEGMENT_64
         segname = data[offset + 8:offset + 24].rstrip(b"\0")
+        fileoff, filesize = struct.unpack_from("<QQ", data, offset + 40)
+        if segname in (b"__BUN", b"__BUN_CODE", b"__BUN_DATA"):
+            bun_segments.append((segname.decode(), fileoff, filesize))
         nsects = struct.unpack_from("<I", data, offset + 64)[0]
         for i in range(nsects):
             s = offset + 72 + i * 80
-            if data[s:s + 16].rstrip(b"\0") == b"__bun" and segname == b"__BUN":
-                size_, fileoff = struct.unpack_from("<Q", data, s + 40)[0], struct.unpack_from("<I", data, s + 48)[0]
-                section = (fileoff, size_)
+            sectname = data[s:s + 16].rstrip(b"\0")
+            if segname == b"__BUN" and sectname in (b"__bun", b"__bun_data"):
+                size_, sect_off = struct.unpack_from("<Q", data, s + 40)[0], struct.unpack_from("<I", data, s + 48)[0]
+                section = (sect_off, size_)
     offset += size
 if not section:
-    sys.exit("no __BUN,__bun section found")
+    sys.exit("no __BUN,__bun or __BUN,__bun_data section found")
 
 fileoff, _ = section
 payload_len = struct.unpack_from("<Q", data, fileoff)[0]

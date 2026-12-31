@@ -26,15 +26,24 @@ const JS = /\.(m?js|cjs)$/;
 // keep their layout but lose the user segment, so no /Users/<name>/ path is ever published.
 export const scrubHomes = value => JSON.parse(JSON.stringify(value).replace(/\/Users\/(?!<)[^/"\\]+\//g, "/Users/<build user>/"));
 
-// The file range of a Mach-O segment, from its load command.
+// The file range of a Mach-O segment, from its load command. For "__BUN", also spans
+// contiguous "__BUN_CODE" and "__BUN_DATA" segments introduced by Bun AOT builds.
 export function segmentRange(binary, name = "__BUN") {
   const out = spawnSync("otool", ["-l", binary], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).stdout ?? "";
-  const at = out.search(new RegExp(`segname ${name}\\b`));
-  if (at < 0) return null;
-  const block = out.slice(at, at + 400);
-  const fileoff = Number(block.match(/fileoff (\d+)/)?.[1]);
-  const filesize = Number(block.match(/filesize (\d+)/)?.[1]);
-  return Number.isFinite(fileoff) && Number.isFinite(filesize) ? { fileoff, filesize } : null;
+  const names = name === "__BUN" ? ["__BUN", "__BUN_CODE", "__BUN_DATA"] : [name];
+  let start = Infinity, end = 0;
+  for (const seg of names) {
+    const at = out.search(new RegExp(`segname ${seg}\\b`));
+    if (at < 0) continue;
+    const block = out.slice(at, at + 400);
+    const fileoff = Number(block.match(/fileoff (\d+)/)?.[1]);
+    const filesize = Number(block.match(/filesize (\d+)/)?.[1]);
+    if (Number.isFinite(fileoff) && Number.isFinite(filesize) && filesize > 0) {
+      start = Math.min(start, fileoff);
+      end = Math.max(end, fileoff + filesize);
+    }
+  }
+  return start < end ? { fileoff: start, filesize: end - start } : null;
 }
 
 // The bytes outside a range, with a separator so strings do not join across the cut.
@@ -127,7 +136,8 @@ async function main() {
     intro: "Everything the Claude Code release ships besides the JavaScript the other pages read: every file in the darwin-arm64 package and the npm wrapper, the code signing, entitlements and linking of the native binary, the interesting strings in its native code, and the native addons and other files embedded in it. Each new release is compared with this one, so a new permission, endpoint, flag, addon or codename shows up the day the release ships. The `__BUN` section, which holds the JavaScript, is left out of the string scan. Credential-looking strings are never shown; only their kind and a hash.",
     sourceLine: `Source: Claude Code ${version}, \`@anthropic-ai/claude-code-darwin-arm64\`; paths are relative to the release folder (\`package/\` is the platform package, \`wrapper/package/\` the npm wrapper).${bun ? ` \`__BUN\`: ${bun.filesize.toLocaleString("en-US")} bytes at offset ${bun.fileoff}.` : ""}`
   }) + embeddedSection(embedded);
-  const summary = await publishScan({ product: "Claude Code", repo, inventory, texts, page: `${page.replace(/\n+$/, "")}\n`, extraDiff: embeddedDiff, started,triageOptions:{batched:true} });
+  const publishReviewed = process.argv.includes("--publish-reviewed");
+  const summary = await publishScan({ product: "Claude Code", repo, inventory, texts, page: `${page.replace(/\n+$/, "")}\n`, extraDiff: embeddedDiff, started, ...(publishReviewed ? { readBaseline: () => null } : {}), triageOptions:{batched:true} });
   console.log(JSON.stringify({ ...summary, version }));
   if(summary.needs_local_review) process.exitCode=2;
   else if(summary.pending) process.exitCode=JEV_TEMPFAIL_EXIT;

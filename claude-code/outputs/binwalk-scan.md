@@ -1,12 +1,12 @@
 # Binwalk scan of the Claude Code binary (this release)
 
-Every embedded payload binwalk 3.1.0 reports in the Claude Code 2.1.295 native binary for macOS arm64, regenerated for each release. Each payload is carved at binwalk's offset and size, hashed, decompressed when it is compressed, identified by its structure, and placed relative to the `__BUN` section, which holds the embedded JavaScript and assets the rest of this site is extracted from. A new, removed or changed payload between releases is reported by the watcher.
+Every embedded payload binwalk 3.1.0 reports in the Claude Code 2.1.358 native binary for macOS arm64, regenerated for each release. Each payload is carved at binwalk's offset and size, hashed, decompressed when it is compressed, identified by its structure, and placed relative to the `__BUN` section, which holds the embedded JavaScript and assets the rest of this site is extracted from. A new, removed or changed payload between releases is reported by the watcher.
 
 ## Scanned file
 
 | File | Size | SHA-256 | __BUN section | Signatures | Findings |
 | --- | ---: | --- | --- | --- | ---: |
-| `@anthropic-ai/claude-code-darwin-arm64@2.1.295/package/claude` | 239,695,888 | `0116ee2e0a51` | `0x410C000`, 170,791,110 bytes | copyright 17, crc32 2, pem_certificate 2, pem_public_key 2, riff 1, sha256 1, svg 12, zstd 25 | 29 |
+| `@anthropic-ai/claude-code-darwin-arm64@2.1.358/package/claude` | 339,743,312 | `82c0947e258f` | `0x3E50000`, 273,350,656 bytes | copyright 10, crc32 2, pem_certificate 1, pem_public_key 2, sha256 2, svg 3, zstd 45 | 48 |
 
 Signatures counted only (svg, png, jpeg, gif, riff, copyright, sha256, crc32, aes_sbox) are icons, license text and hash-constant tables; each is still hashed and diffed release to release. SVG images are counted by this scanner's bounded search because binwalk runs with `-x svg` (its SVG check takes minutes on this binary's JavaScript).
 
@@ -14,35 +14,54 @@ Signatures counted only (svg, png, jpeg, gif, riff, copyright, sha256, crc32, ae
 
 | Offset | Signature | Size | Decoded | SHA-256 | Where | Identified as |
 | --- | --- | ---: | ---: | --- | --- | --- |
-| `0x38D8290` (59605648) | zstd | 65,405 | 162,204 | `a50ea0aec6e1ef83` | outside __BUN | unidentified binary |
-| `0x39DF014` (60682260) | zstd | 71,074 | 477,676 | `29a1fdc1d90278d9` | outside __BUN | text |
-| `0x39F9F03` (60792579) | zstd | 27,865 | 136,143 | `81f544e2477507c5` | outside __BUN | text |
-| `0x4A0ABCC` (77638604) | pem_public_key | 800 |  | `395759c1f7449ef4` | __BUN | PEM public key |
-| `0x4CB6980` (80439680) | pem_certificate | 708 |  | `22df5ef459b53617` | __BUN | PEM certificate |
-| `0xBE40F53` (199495507) | pem_public_key | 800 |  | `395759c1f7449ef4` | __BUN: `/$bunfs/root/chunk-ef4mvp7n.js` | PEM public key |
-| `0xBFF8F59` (201297753) | pem_certificate | 708 |  | `22df5ef459b53617` | __BUN: `/$bunfs/root/chunk-7a9698eq.js` | PEM certificate |
-| `0xDC11C47` (230759495) | zstd | 64,021 | 208,522 | `48444a82d4edcb5b` | __BUN: `/$bunfs/root/chart.umd.min.js` | text |
-| `0xDC2165D` (230823517) | zstd | 170,760 | 606,473 | `ae4a713108fb2d92` | __BUN: `/$bunfs/root/hljsBundle.generated.min.js` | text; contains copyright 1 |
-| `0xDC51EE6` (231022310) | zstd | 24,296 | 88,532 | `3053d1005e25c867` | __BUN: `/$bunfs/root/template.html-fb05d44d.txt.zst` | text; contains svg 1 |
-| `0xDC5B822` (231061538) | zstd | 31,798 | 117,526 | `a14e3e94a3b38a7c` | __BUN: `/$bunfs/root/artifact-workshop.html-8587e777.txt.zst` | text |
-| `0xDC63459` (231093337) | zstd | 34,468 | 127,802 | `81443949a38ee51e` | __BUN: `/$bunfs/root/workshop-page.html-a89c848b.txt.zst` | text; contains svg 2 |
-| `0xDC76E66` (231173734) | zstd | 31,641 | 96,000 | `9b240751803312d1` | __BUN: `/$bunfs/root/permissions_external-275a0e0e.txt.zst` | text; contains copyright 1 |
-| `0xDC7EA00` (231205376) | zstd | 138,524 | 621,389 | `ca0ab16c1f79f247` | __BUN: `/$bunfs/root/claude-code.d.ts-786ac4b5.txt.zst` | text; contains svg 1 |
-| `0xE11FAA6` (236059302) | zstd | 28,223 | 106,298 | `17daa96970f9cfc5` | __BUN: `/$bunfs/root/ct.mjs-1415bbd2.txt.zst` | text |
-| `0xE138EC0` (236162752) | zstd | 41,172 | 167,048 | `d2c3348b6d4a4db8` | __BUN: `/$bunfs/root/psl-data.json-ffeefa5c.txt.zst` | JSON object |
-| `0xE14BBE1` (236239841) | zstd | 22,879 | 88,016 | `f294945ec1ce2f80` | __BUN: `/$bunfs/root/playwright-mcp.mjs-8ae8cb57.txt.zst` | text |
-| `0xE19AD51` (236563793) | zstd | 24,466 | 69,242 | `25714b54d589b5d8` | __BUN: `/$bunfs/root/SKILL-76b8b2a9.md.zst` | text |
-| `0xE1EADC1` (236891585) | zstd | 32,701 | 102,921 | `f634599717dd4096` | __BUN: `/$bunfs/root/SKILL-fbddff64.md.zst` | text |
-| `0xE20935C` (237015900) | zstd | 24,732 | 69,160 | `1c1529ed51351934` | __BUN: `/$bunfs/root/eval-hillclimb-643520d6.md.zst` | text |
-| `0xE23FD3D` (237239613) | zstd | 89,537 | 346,908 | `825d302e8b80ae7e` | __BUN: `/$bunfs/root/model-migration-64fbe83d.md.zst` | text |
-| `0xE265F16` (237395734) | zstd | 18,679 | 66,582 | `f23abb75bc079d83` | __BUN: `/$bunfs/root/drop_block_probe-492dab40.py.zst` | text |
-| `0xE2818B8` (237508792) | zstd | 27,613 | 96,305 | `049096a7d12c61f8` | __BUN: `/$bunfs/root/template.html-80565be8.txt.zst` | text; contains svg 7 |
-| `0xE289D90` (237542800) | zstd | 41,562 | 154,540 | `6aed147b6312c0c4` | __BUN: `/$bunfs/root/template.html-af756034.txt.zst` | text; contains svg 37 |
-| `0xE293FEB` (237584363) | zstd | 28,340 | 88,266 | `82a6f522faf57e3a` | __BUN: `/$bunfs/root/board.mjs-0bf8864f.txt.zst` | text |
-| `0xE29D373` (237622131) | zstd | 89,731 | 329,237 | `b3defee764d8fe2a` | __BUN: `/$bunfs/root/template.html-94ff54c0.txt.zst` | text; contains svg 38 |
-| `0xE2B31F7` (237711863) | zstd | 33,596 | 105,678 | `c59fd2ca3dbb0fa2` | __BUN: `/$bunfs/root/merge-state.mjs-49ddf23e.txt.zst` | text |
-| `0xE2C447B` (237782139) | zstd | 27,885 | 81,287 | `cf36325d5eb1b630` | __BUN: `/$bunfs/root/plugin-eval-08c65fe1.md.zst` | text |
-| `0xE2DB97E` (237877630) | zstd | 785,819 | 3,566,058 | `18327bef70d96fb5` | __BUN: `/$bunfs/root/mermaid.min.js` | text; contains copyright 1, svg 2 |
+| `0x341DCF6` (54648054) | zstd | 71,074 | 477,676 | `29a1fdc1d90278d9` | outside __BUN | text |
+| `0x3438BE5` (54758373) | zstd | 27,865 | 136,143 | `81f544e2477507c5` | outside __BUN | text |
+| `0x4C80626` (80217638) | pem_public_key | 3,594 |  | `7e4eb0538ab9fd78` | __BUN | PEM public key |
+| `0x52D4DEB` (86855147) | pem_certificate | 708 |  | `22df5ef459b53617` | __BUN | PEM certificate |
+| `0x5823622` (92419618) | pem_public_key | 800 |  | `395759c1f7449ef4` | __BUN | PEM public key |
+| `0x1370BE57` (326155863) | zstd | 36,889 | 114,586 | `b07229d1d83a1b0a` | __BUN: `/$bunfs/root/SKILL-0fe5d0db.md.zst` | text |
+| `0x13715E3F` (326196799) | zstd | 16,016 | 46,264 | `d8792aadbbb2647e` | __BUN: `/$bunfs/root/SKILL-46c69701.md.zst` | text |
+| `0x1371DF29` (326229801) | zstd | 22,620 | 63,157 | `44510e5a823441cb` | __BUN: `/$bunfs/root/SKILL-96b56c8f.md.zst` | text |
+| `0x13729761` (326276961) | zstd | 22,550 | 77,701 | `28741c61afcb33b0` | __BUN: `/$bunfs/root/SKILL-f6ba43b4.md.zst` | text |
+| `0x1372EF78` (326299512) | zstd | 20,174 | 54,161 | `5ac9200e9392d72f` | __BUN: `/$bunfs/root/SKILL-fa8af37f.md.zst` | text |
+| `0x13746548` (326395208) | zstd | 9,515 | 38,063 | `b7d078b5beb32e8f` | __BUN: `/$bunfs/root/artifact-plan.html-80a36a32.txt.zst` | text |
+| `0x13748A74` (326404724) | zstd | 16,239 | 53,333 | `448ce9d817c2b696` | __BUN: `/$bunfs/root/artifact-publish.mjs-5952098c.txt.zst` | text |
+| `0x1374C9E4` (326420964) | zstd | 15,593 | 54,315 | `263e3dcb5805da6f` | __BUN: `/$bunfs/root/async-tools-c66222e9.md.zst` | text |
+| `0x137513C2` (326439874) | zstd | 20,549 | 55,552 | `a059223b668ad5be` | __BUN: `/$bunfs/root/build-eval-615675d1.md.zst` | text |
+| `0x13759332` (326472498) | zstd | 17,169 | 58,768 | `76872c05883b8792` | __BUN: `/$bunfs/root/causes-8ec93c5f.md.zst` | text |
+| `0x1375D644` (326489668) | zstd | 64,449 | 208,522 | `48444a82d4edcb5b` | __BUN: `/$bunfs/root/chart.umd.min.js` | text |
+| `0x1376D206` (326554118) | zstd | 14,771 | 44,325 | `32e2b0cccb83a912` | __BUN: `/$bunfs/root/classifiers-66b92fba.md.zst` | text |
+| `0x13770BBA` (326568890) | zstd | 245,054 | 1,068,494 | `f4267a79ac92217a` | __BUN: `/$bunfs/root/claude-code.d.ts-49630be7.txt.zst` | text; contains svg 1 |
+| `0x137AED84` (326823300) | zstd | 16,957 | 49,934 | `2752c23f4e1b3899` | __BUN: `/$bunfs/root/compare.mjs-792ecde6.txt.zst` | text |
+| `0x137B6855` (326854741) | zstd | 12,383 | 31,933 | `ed930c960c16c3ff` | __BUN: `/$bunfs/root/cost-hillclimb-d420dcfb.md.zst` | text |
+| `0x137B98B5` (326867125) | zstd | 21,117 | 61,601 | `883438211bce2a3c` | __BUN: `/$bunfs/root/cost-optimization-b4c40acb.md.zst` | text |
+| `0x137C381E` (326907934) | zstd | 21,051 | 74,250 | `fbb860d9cca8a4c0` | __BUN: `/$bunfs/root/drop_block_probe-65a73e96.py.zst` | text |
+| `0x137CCE79` (326946425) | zstd | 19,085 | 61,531 | `0bf452671d4aba25` | __BUN: `/$bunfs/root/eligibility-ed8dc8e7.py.zst` | text |
+| `0x137D9E1F` (326999583) | zstd | 25,471 | 70,933 | `af143b0916b85bc0` | __BUN: `/$bunfs/root/eval-hillclimb-94ba6732.md.zst` | text |
+| `0x137E0DFC` (327028220) | zstd | 21,685 | 70,978 | `2f5524cfa1e6b502` | __BUN: `/$bunfs/root/explain-47627e6e.md.zst` | text |
+| `0x137E8913` (327059731) | zstd | 16,104 | 45,655 | `ab302c45c2c975b5` | __BUN: `/$bunfs/root/handover-1c517ace.py.zst` | text |
+| `0x137EC7FC` (327075836) | zstd | 25,921 | 81,456 | `bbebf94acaaeed01` | __BUN: `/$bunfs/root/harness-audit-888cb4ad.md.zst` | text |
+| `0x137F2D3E` (327101758) | zstd | 172,595 | 605,830 | `63cf49adc02537d3` | __BUN: `/$bunfs/root/hljsBundle.generated.min.js` | text; contains copyright 1 |
+| `0x138241DD` (327303645) | zstd | 12,561 | 35,729 | `abf0b16ae4ee6aa6` | __BUN: `/$bunfs/root/latency-optimization-a7b6f672.md.zst` | text |
+| `0x138272EF` (327316207) | zstd | 17,738 | 60,790 | `f582ba72931fc014` | __BUN: `/$bunfs/root/latency_probe-db87bb05.py.zst` | text |
+| `0x138356A0` (327374496) | zstd | 38,418 | 529,364 | `7e8f355a1b70df7d` | __BUN: `/$bunfs/root/lib-es2023.json-6c2f4b81.txt.zst` | JSON object; contains copyright 1 |
+| `0x13842736` (327427894) | zstd | 14,144 | 52,236 | `975ef2eb73b3071c` | __BUN: `/$bunfs/root/make-colors.js-f2408860.txt.zst` | text |
+| `0x1385309C` (327495836) | zstd | 21,689 | 76,531 | `b68da81a5f5430af` | __BUN: `/$bunfs/root/managed-agents-multiagent-04e5e15c.md.zst` | text |
+| `0x1386FD34` (327613748) | zstd | 109,829 | 435,140 | `b9399b25b52f122b` | __BUN: `/$bunfs/root/model-migration-6d1913ca.md.zst` | text |
+| `0x1388C24D` (327729741) | zstd | 19,181 | 63,152 | `d2e32f491496bc00` | __BUN: `/$bunfs/root/opentelemetry-e81844d3.md.zst` | text |
+| `0x13891E12` (327753234) | zstd | 19,832 | 58,686 | `4c68a6af169a95ad` | __BUN: `/$bunfs/root/package-build.mjs-b44c905d.txt.zst` | text |
+| `0x1389BFF0` (327794672) | zstd | 32,274 | 97,412 | `5bc3c297efdb9d28` | __BUN: `/$bunfs/root/permissions_external-39003ea1.txt.zst` | text; contains copyright 1 |
+| `0x138A58D5` (327833813) | zstd | 29,619 | 86,604 | `eb60baa5741da628` | __BUN: `/$bunfs/root/plugin-eval-3753254c.md.zst` | text |
+| `0x138ADF1E` (327868190) | zstd | 27,343 | 105,295 | `1de97283e3772bde` | __BUN: `/$bunfs/root/prefix_diff-233f00c7.py.zst` | text |
+| `0x138B49EE` (327895534) | zstd | 21,299 | 64,838 | `303449849e0a31ba` | __BUN: `/$bunfs/root/preserved-thinking-migration-9f458f78.md.zst` | text |
+| `0x138BC2D1` (327926481) | zstd | 37,609 | 125,893 | `8ddc5bc9702139d5` | __BUN: `/$bunfs/root/profile_check-ddb621a5.py.zst` | text |
+| `0x138C55BB` (327964091) | zstd | 34,630 | 104,183 | `5197fc5bf3de10af` | __BUN: `/$bunfs/root/prompt-audit-6e06eadd.md.zst` | text |
+| `0x138D3D46` (328023366) | zstd | 44,821 | 139,271 | `11245b71d8695f74` | __BUN: `/$bunfs/root/reference-ec7a1dc1.md.zst` | text |
+| `0x138E8F7E` (328109950) | zstd | 16,949 | 66,797 | `12cfb4c4a1a42d37` | __BUN: `/$bunfs/root/shell.prelude.js-c8c710f7.txt.zst` | text |
+| `0x138FDC40` (328195136) | zstd | 19,709 | 59,632 | `67aef2b8d334a2bb` | __BUN: `/$bunfs/root/tool-use-concepts-3ca4769d.md.zst` | text |
+| `0x13903AD4` (328219348) | zstd | 13,090 | 142,194 | `be3f7621257ebaba` | __BUN: `/$bunfs/root/tools-external.d.ts-4804b65a.txt.zst` | text |
+| `0x13906DF7` (328232439) | zstd | 12,792 | 39,880 | `6f0f4fd347983e4d` | __BUN: `/$bunfs/root/tune-73fcb134.md.zst` | text |
+| `0x13909FF0` (328245232) | zstd | 12,642 | 33,820 | `871db55ae73e7f47` | __BUN: `/$bunfs/root/user-profiles-47542671.md.zst` | text |
 
 ## Reproduce
 

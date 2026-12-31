@@ -20,6 +20,7 @@
     "page:settings": null,
     "page:skills": null,
     "page:slash-commands": null,
+    "page:surveillance-and-attestation": "2.1.295",
     "page:system-prompt": null,
     "page:system-reminders": null,
     "page:tools": null,
@@ -5282,5 +5283,5 @@
     "record:outputs/utility-prompts.json:web-fetch-apply--if": null,
     "record:outputs/utility-prompts.json:web-search-system": null
   },
-  "inventory_sha256": "572ab3624e016df1fe19b91f84bd935d8cfe36f8431acdb38a42beb0e3a7aca3"
+  "inventory_sha256": "77c06d29450880254e866cd7a914da1f366e81097b62f2a9491b7e6e81e19829"
 }

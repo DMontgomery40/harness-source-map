@@ -7,9 +7,9 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const CHOICES = [
   {
     id: "claude-code",
-    kicker: "Anthropic",
+    kicker: "Anthropic · 2.1.358 Binwalk Audit",
     title: "Claude Code",
-    line: "The system prompt, system reminders, tools, agents, skills, settings, env vars and hooks, read from the shipped binary. Plus What wins: which setting, flag or env var Claude Code actually uses."
+    line: "NEW 2.1.358 forensic binwalk & binary audit: what stays shipped after Umber Finch — IOPlatformUUID & Secure Enclave attestation, 510 bot-protected gates, Bun AOT obfuscation, telemetry opt-out coercion, embedded 15-yr Root CA truststore injection, covert headers, plus every prompt, tool, setting, env var, and What wins."
   },
   {
     id: "codex",

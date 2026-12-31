@@ -281,6 +281,14 @@ test("What wins is featured once in the sidebar of every page and under the home
     await buildSite({ sourceRoot: root, outFile, categories });
     const home = await readFile(outFile, "utf8");
     assert.match(home, /<a class="home-feature" href="what-wins\/"><span class="home-feature-kicker">Interactive<\/span><span class="home-feature-title">What wins<\/span>/);
+    // The 2.1.358 forensic binary audit leads Overview and is highlighted above What wins on the home page.
+    assert.equal(categories.find(category => category.label === "Overview").files[0].slug, "surveillance-and-attestation");
+    assert.match(home, /<a class="home-spotlight" href="surveillance-and-attestation\/">/);
+    assert(home.indexOf('class="home-spotlight"') < home.indexOf('class="home-feature"'), "binary audit spotlight leads before What wins");
+    assert.match(home, /510 bot_protected gates/);
+    const audit = await readFile(path.join(outDir, "surveillance-and-attestation", "index.html"), "utf8");
+    assert.match(audit, /href="\.\.\/data\/surveillance-and-attestation\.json"/);
+    await readFile(path.join(outDir, "data", "surveillance-and-attestation.json"), "utf8");
     for (const name of ["", "hooks", "what-wins", "env-vars"]) {
       const html = await readFile(path.join(outDir, name, "index.html"), "utf8");
       const cards = [...html.matchAll(/<a class="toc-feature" href="([^"]+)">/g)].map(match => match[1]);
@@ -418,7 +426,8 @@ test("production catalog pins every page path and every record carries binary pr
   assert.equal(new Set(files.map(file => file.title)).size, files.length);
 
   const versions = new Set();
-  for (const file of files.filter(file => file.data && !/-(tags|index)\.json$|^capture-summary\.json$/.test(path.basename(file.data)))) {
+  // The 2.1.358 audit publishes findings (not extracted records) from a later build.
+  for (const file of files.filter(file => file.data && !/-(tags|index)\.json$|^capture-summary\.json$|^surveillance-and-attestation\.json$/.test(path.basename(file.data)))) {
     const data = JSON.parse(await readFile(path.join(root, file.data), "utf8"));
     const items = data.items ?? [];
     assert(items.length > 0, `${file.data} has records`);

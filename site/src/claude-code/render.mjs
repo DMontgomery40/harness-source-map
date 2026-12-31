@@ -200,6 +200,8 @@ function renderPage({ categories, rendered, routes, current = null, status = nul
     if (!current) return `#${id ?? anchor}`;
     return path === current.path ? `#${id ?? anchor}` : `../${routes.slug(anchor)}/`;
   };
+  // The 2.1.358 binary audit, called out under the home page intro next to the feature.
+  const spotlight = rendered.find(document => document.path === "outputs/surveillance-and-attestation.md");
   const pageTitle = current ? `${current.title} · ${site.name}` : site.homeTitle;
   const shareTitle = current ? `${current.title} · ${site.name}` : site.shareTitle;
   const pageUrl = `${site.origin}/${current ? `${routes.slug(current.anchor)}/` : ""}`;
@@ -257,7 +259,16 @@ ${current ? `  <link rel="alternate" type="text/markdown" href="${site.origin}/$
     ${releaseStyles}
     .page-title{margin:26px 0 24px;font-size:48px;line-height:1.16;font-weight:500;letter-spacing:-.025em;text-align:center}
     .dek{max-width:650px;margin:0 auto;color:#d3d5cf;font-size:18px;line-height:1.48;text-align:center}
-    .home-feature{display:grid;gap:6px;max-width:620px;margin:34px auto 0;padding:20px 24px 21px;border:1px solid #3a4a30;border-left:3px solid #c8f784;border-radius:3px;background:#161d14;color:#d6d9d0;text-align:left;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+    .home-spotlight{display:grid;gap:10px;max-width:680px;margin:34px auto 0;padding:22px 24px 23px;border:1px solid #6b2d2c;border-left:4px solid #ff6b57;border-radius:4px;background:linear-gradient(125deg,#251314,#1a1412 62%,#161513);color:#eadfd9;text-align:left;text-decoration:none;box-shadow:0 16px 48px #0006;transition:background .2s,border-color .2s,transform .2s}
+    .home-spotlight:hover,.home-spotlight:focus-visible{background:linear-gradient(125deg,#2e1718,#211714 62%,#1b1815);border-color:#9e423d;border-left-color:#ff8473;transform:translateY(-1px)}
+    .home-spotlight-kicker{display:inline-flex;align-items:center;gap:8px;color:#ff9b8a;font:700 11px/1.3 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}
+    .home-spotlight-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff6b57;box-shadow:0 0 12px #ff6b57}
+    .home-spotlight-title{color:#fff3ee;font-size:25px;font-weight:750;line-height:1.18;letter-spacing:-.015em}
+    .home-spotlight-line{color:#decbc5;font-size:15px;line-height:1.5}
+    .home-spotlight-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+    .home-spotlight-pills span{padding:3px 8px;border:1px solid #59302e;border-radius:3px;background:#1a1010;color:#ffd0c2;font:600 11px/1.35 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+    .home-spotlight-cta{margin-top:4px;color:#ff9b8a;font-size:14px;font-weight:700}
+    .home-feature{display:grid;gap:6px;max-width:680px;margin:18px auto 0;padding:20px 24px 21px;border:1px solid #3a4a30;border-left:3px solid #c8f784;border-radius:3px;background:#161d14;color:#d6d9d0;text-align:left;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
     .home-feature:hover,.home-feature:focus-visible{background:#1c2619;border-color:#56693f;border-left-color:#c8f784;transform:translateY(-1px)}
     .home-feature-kicker{color:#a9c28f;font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase}
     .home-feature-title{color:#c8f784;font-size:24px;font-weight:750;line-height:1.2;letter-spacing:-.01em}
@@ -335,7 +346,7 @@ ${current ? `  <link rel="alternate" type="text/markdown" href="${site.origin}/$
     @media(max-width:1050px){.main{padding-right:36px;padding-left:310px}}
     @media(max-width:800px){.main{padding:0 22px}.content{padding-top:100px}.page-title{font-size:38px}.dek{font-size:16px}.document{margin-top:80px}.document-summary h2{font-size:27px}.markdown-body h3{font-size:25px}.intro-main{grid-template-columns:1fr;gap:24px;padding:30px 26px 36px}.intro-disc{width:180px;height:180px;grid-row:1}.intro-disc-inner b{font-size:46px}.intro-title{font-size:clamp(48px,10vw,68px)}.intro-top,.intro-bottom{padding:14px 18px}}
     @media(max-width:450px){.corner-links{top:12px;left:12px;max-width:calc(100vw - 24px)}.github-link,.trace-link{padding-right:8px}.github-link-label,.trace-link-label{display:none}.intro{padding:12px}.intro-main{padding:20px 22px 25px}.intro-disc{width:142px;height:142px}.intro-disc-inner b{font-size:37px}.intro-title{font-size:44px}.intro-top span:last-child{display:none}.intro-bottom{gap:10px;font-size:9px}.intro-joke{margin:16px 0 18px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro{display:none}.follow-link,.github-link,.trace-link,.intro-follow,.home-feature,.toc a.toc-feature{transition:none}.home-feature:hover{transform:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro{display:none}.follow-link,.github-link,.trace-link,.intro-follow,.home-spotlight,.home-feature,.toc a.toc-feature{transition:none}.home-spotlight:hover,.home-feature:hover{transform:none}}
 ${tocStyles}
 ${filterStyles}
 ${ladderStyles}
@@ -371,7 +382,8 @@ ${current ? "" : `  <div class="intro" id="intro" role="dialog" aria-modal="true
 ${current ? documentArticle(current, routes) : `      <header>
         <div class="date">${escapeHtml(statusLine(status))}</div>
         <h1 class="page-title">${escapeHtml(site.name)}</h1>
-        <p class="dek">${escapeHtml(site.dek)}</p>${site.feature ? `
+        <p class="dek">${escapeHtml(site.dek)}</p>${spotlight ? `
+        <a class="home-spotlight" href="${href(spotlight.path)}"><span class="home-spotlight-kicker">Forensic Binwalk &amp; Binary Audit · 2.1.358 + Desktop 19.9903.1</span><span class="home-spotlight-title">${escapeHtml(spotlight.title)}</span><span class="home-spotlight-line">${escapeHtml(spotlight.summary)}</span><span class="home-spotlight-pills"><span>Umber Finch pulled · Secure Enclave + IOPlatformUUID LIVE</span><span>510 bot_protected gates</span><span>199.8 MB Bun AOT binary</span><span>15-yr Root CA truststore injection</span><span>Telemetry opt-out breaks Remote Control</span><span>4 native .node addons · 11 TCC scopes</span></span><span class="home-spotlight-cta">Inspect all 9 verified findings &amp; binary offsets <span aria-hidden="true">→</span></span></a>` : ""}${site.feature ? `
         <a class="home-feature" href="${href(site.feature.path)}"><span class="home-feature-kicker">${escapeHtml(site.feature.kicker)}</span><span class="home-feature-title">${escapeHtml(site.feature.title)}</span><span class="home-feature-line">${escapeHtml(site.feature.homeLine)}</span><span class="home-feature-cta">${escapeHtml(site.feature.cta)} <span aria-hidden="true">→</span></span></a>` : ""}
       </header>
 ${indexHome ? `${routes.homeLinks(inline.map(documentPanel).join("\n"), new Set(inline.map(document => document.anchor)))}

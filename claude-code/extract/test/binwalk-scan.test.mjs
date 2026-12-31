@@ -69,6 +69,20 @@ function release(root) {
 
 test("__BUN section and embedded-file lookup", () => {
   assert.deepEqual(bunSection(machO(1024, 512, 100)), { offset: 512, size: 100 });
+  // 3-segment Bun AOT layout: __BUN (__bun_data), __BUN_CODE (__bun_code), __BUN_DATA (__bun_data)
+  const aot = Buffer.alloc(1024, 0);
+  aot.writeUInt32LE(0xfeedfacf, 0);
+  aot.writeUInt32LE(3, 16);
+  let at = 32;
+  for (const [seg, fileoff, filesize] of [["__BUN", 200, 100], ["__BUN_CODE", 300, 400], ["__BUN_DATA", 700, 50]]) {
+    aot.writeUInt32LE(0x19, at);
+    aot.writeUInt32LE(72, at + 4);
+    aot.write(seg, at + 8, "latin1");
+    aot.writeBigUInt64LE(BigInt(fileoff), at + 40);
+    aot.writeBigUInt64LE(BigInt(filesize), at + 48);
+    at += 72;
+  }
+  assert.deepEqual(bunSection(aot), { offset: 200, size: 550 });
   assert.equal(bunSection(Buffer.from("not a mach-o at all, just bytes")), null);
   const locate = embeddedLocator({ files: [{ name: "b", file_offset: 200, length: 50 }, { name: "a", file_offset: 100, length: 50 }] });
   assert.equal(locate(120), "a");

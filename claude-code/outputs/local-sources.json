@@ -2,10 +2,10 @@
   "product": "claude-code",
   "extractedVersion": "2.1.295",
   "desktopSource": {
-    "version": "5.1231.2",
-    "asarSha256": "cfe170ed5c2a0db693ca7f13f1b859c45bd707c924e93f1eece3a92545d9bd96"
+    "version": "19.9903.1",
+    "asarSha256": "7ab987ed91cd2a8213922643da37e325c8b64baf61803a5184e87a8bd6ffdc38"
   },
-  "generated": "2026-11-11",
+  "generated": "2026-12-31",
   "sources": [
     {
       "id": "claude-code.transcript",
@@ -2414,8 +2414,8 @@
       "evidence": [
         {
           "file": "Claude.app/Contents/Resources/app.asar",
-          "offset": 7971567,
-          "literal": "V8e=\"claude-code-sessions\",H8e=\"local_\""
+          "offset": 6879454,
+          "literal": "zSt=\"claude-code-sessions\",BSt=\"local_\""
         }
       ],
       "credential": false,
@@ -2458,8 +2458,8 @@
       "evidence": [
         {
           "file": "Claude.app/Contents/Resources/app.asar",
-          "offset": 9347175,
-          "literal": "IC=\"local-agent-mode-sessions\""
+          "offset": 7643013,
+          "literal": "xC=\"local-agent-mode-sessions\""
         }
       ],
       "credential": false,
@@ -2487,8 +2487,8 @@
       "evidence": [
         {
           "file": "Claude.app/Contents/Resources/app.asar",
-          "offset": 26892059,
-          "literal": "let i=r.default.join(e,\"audit.jsonl\")"
+          "offset": 19327483,
+          "literal": "let r=i.default.join(e,\"audit.jsonl\")"
         }
       ],
       "credential": false,
@@ -2509,8 +2509,8 @@
       "evidence": [
         {
           "file": "Claude.app/Contents/Resources/app.asar",
-          "offset": 9347175,
-          "literal": "IC=\"local-agent-mode-sessions\""
+          "offset": 7643013,
+          "literal": "xC=\"local-agent-mode-sessions\""
         }
       ],
       "credential": false,
@@ -2531,8 +2531,8 @@
       "evidence": [
         {
           "file": "Claude.app/Contents/Resources/app.asar",
-          "offset": 11362176,
-          "literal": "this.vmStorageDir=n.default.join(u.app.getPath(\"userData\"),\"claude-code-vm\")"
+          "offset": 10116149,
+          "literal": "n.default.join(u.app.getPath(\"userData\"),\"claude-code-vm\")"
         }
       ],
       "credential": false,

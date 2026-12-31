@@ -1,6 +1,6 @@
 {
  "product": "Claude Code",
- "version": "2.1.295",
+ "version": "2.1.358",
  "binwalk": "3.1.0",
  "scanner": {
   "version": 3,
@@ -9,140 +9,51 @@
   ]
  },
  "bun_section": {
-  "offset": 68206592,
-  "offset_hex": "0x410C000",
-  "size": 170791110
+  "offset": 65339392,
+  "offset_hex": "0x3E50000",
+  "size": 273350656
  },
  "targets": [
   {
    "path": "Claude Code native binary (macOS arm64)",
-   "package_path": "@anthropic-ai/claude-code-darwin-arm64@2.1.295/package/claude",
+   "package_path": "@anthropic-ai/claude-code-darwin-arm64@2.1.358/package/claude",
    "role": "Claude Code native binary",
    "present": true,
-   "size": 239695888,
-   "sha256": "0116ee2e0a513900b633d9951367f18747686478e2b462805b8c31609f047f70",
+   "size": 339743312,
+   "sha256": "82c0947e258f28cc8531d6d37fb367f06f2731c9bc06368a54038250c34b8d89",
    "signature_counts": {
-    "copyright": 17,
+    "copyright": 10,
     "crc32": 2,
-    "pem_certificate": 2,
+    "pem_certificate": 1,
     "pem_public_key": 2,
-    "riff": 1,
-    "sha256": 1,
-    "svg": 12,
-    "zstd": 25
+    "sha256": 2,
+    "svg": 3,
+    "zstd": 45
    },
    "payloads": [
     {
-     "signature": "sha256",
-     "description": "SHA256 hash constants, little endian",
-     "offset": 58039360,
-     "offset_hex": "0x3759C40",
-     "size": 16,
-     "sha256": "681cf18ed98c88a25e6feedf7d8102df3b9a9147d90414b8cbc3f409f083821c",
-     "in_bun_section": false
-    },
-    {
      "signature": "crc32",
      "description": "CRC32 polynomial table, little endian",
-     "offset": 58455224,
-     "offset_hex": "0x37BF4B8",
-     "size": 16,
-     "sha256": "4fbb2cefcba995684367cfc08799f26382167f273095e54fd4ac82f79d7df1b7",
-     "in_bun_section": false
-    },
-    {
-     "signature": "crc32",
-     "description": "CRC32 polynomial table, little endian",
-     "offset": 58456248,
-     "offset_hex": "0x37BF8B8",
+     "offset": 54461748,
+     "offset_hex": "0x33F0534",
      "size": 16,
      "sha256": "4fbb2cefcba995684367cfc08799f26382167f273095e54fd4ac82f79d7df1b7",
      "in_bun_section": false
     },
     {
      "signature": "copyright",
-     "description": "Copyright text: \"copyrightlanguagesexclusivecondition</form> statementattentionBiography} else { solutionswhen the A\"",
-     "offset": 58513022,
-     "offset_hex": "0x37CD67E",
-     "size": 78626,
-     "sha256": "316156ca9e54a5db0ad22f10910999763dd6b7add60e0f501cabcd87ceba16cd",
-     "in_bun_section": false
-    },
-    {
-     "signature": "riff",
-     "description": "RIFF image, encoding type: VP8, total size: 8 bytes",
-     "offset": 59231893,
-     "offset_hex": "0x387CE95",
-     "size": 8,
-     "sha256": "0f372e54a8d50ca142ffb1936ce836b2ca0e65a76c4f66fb3dd6866b8b42de84",
-     "in_bun_section": false
-    },
-    {
-     "signature": "copyright",
-     "description": "Copyright text: \"copyrightwindows must be an objectoutfileautoloadDotenvautoloadBunfigautoloadPackageJsonbytecodeOrde\"",
-     "offset": 59388067,
-     "offset_hex": "0x38A30A3",
-     "size": 392,
-     "sha256": "6d75ad4507d1a5f966f327d7ff6eb4b6177510c0ccb85ce5b7109424de05eee8",
-     "in_bun_section": false
-    },
-    {
-     "signature": "svg",
-     "description": "SVG image",
-     "offset": 59570460,
-     "offset_hex": "0x38CF91C",
-     "size": 337,
-     "sha256": "b486f2a0b9eee10993462e19011629c01af4e12c58240dc0c15d7d0a2b0a7bf0",
-     "in_bun_section": false
-    },
-    {
-     "signature": "svg",
-     "description": "SVG image",
-     "offset": 59571335,
-     "offset_hex": "0x38CFC87",
-     "size": 3940,
-     "sha256": "6395a2d7c1700c4397d0f0bf0ad466b6d01787dc22ad0a17cb0e1d45c31463a8",
-     "in_bun_section": false
-    },
-    {
-     "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 65405 bytes",
-     "offset": 59605648,
-     "offset_hex": "0x38D8290",
-     "size": 65405,
-     "sha256": "e63353e9d79641713de1c81cee80f2dd7c0562ac3d37e68972565780eddb4cb8",
-     "in_bun_section": false,
-     "identified": "zstd frame",
-     "decoded": {
-      "size": 162204,
-      "sha256": "a50ea0aec6e1ef8376a3988bb724cad900dabceebf5b103be531138fd00eb56e",
-      "kind": "unidentified binary",
-      "nested_signatures": {}
-     }
-    },
-    {
-     "signature": "copyright",
-     "description": "Copyright text: \"copyrightwindows-copyright Examples: Frontend web apps: bun build --outfile=bundle.js ./src/ind\"",
-     "offset": 59680756,
-     "offset_hex": "0x38EA7F4",
-     "size": 15381,
-     "sha256": "b41e3b4ac58a9a1de59f9add88d0834a7da5bbd24012c1d76cd1ed202a9999a7",
-     "in_bun_section": false
-    },
-    {
-     "signature": "copyright",
-     "description": "Copyright text: \"copyrightvideo/vnd.motorola.videopvideo/vnd.nokia.videovoipapplication/alto-cdni+jsonapplication/bac\"",
-     "offset": 60452736,
-     "offset_hex": "0x39A6F80",
-     "size": 39870,
-     "sha256": "62eaafbb520bb94f2168a5ee3e6a3e6ece6addd3a9eee83b4ac1fe755982f309",
+     "description": "Copyright text: \"copyrightwindows must be an objectassetsautoloadDotenvautoloadBunfigautoloadPackageJsonbytecodeOrder\"",
+     "offset": 54602971,
+     "offset_hex": "0x3412CDB",
+     "size": 109,
+     "sha256": "998c8485b591bdd1a3330bb241a64cad893e0ca520e31373da71a8df5bd5c855",
      "in_bun_section": false
     },
     {
      "signature": "zstd",
      "description": "ZSTD compressed data, total size: 71074 bytes",
-     "offset": 60682260,
-     "offset_hex": "0x39DF014",
+     "offset": 54648054,
+     "offset_hex": "0x341DCF6",
      "size": 71074,
      "sha256": "4a02693d796f2129d27790302427c70cdaed8325cdb9f1b346573f037f9d222e",
      "in_bun_section": false,
@@ -160,8 +71,8 @@
     {
      "signature": "zstd",
      "description": "ZSTD compressed data, total size: 27865 bytes",
-     "offset": 60792579,
-     "offset_hex": "0x39F9F03",
+     "offset": 54758373,
+     "offset_hex": "0x3438BE5",
      "size": 27865,
      "sha256": "356d21b7480bd13fac89708caa8dc53f4e5834674cb0759bffb1eb22b733cbd7",
      "in_bun_section": false,
@@ -178,100 +89,127 @@
     },
     {
      "signature": "copyright",
+     "description": "Copyright text: \"copyrightwindows-copyright\"",
+     "offset": 56812715,
+     "offset_hex": "0x362E4AB",
+     "size": 26,
+     "sha256": "8808438950174549e3dceeecf0085cee9c01ca4e3b38d6d0b0f1cebb32626b7b",
+     "in_bun_section": false
+    },
+    {
+     "signature": "copyright",
+     "description": "Copyright text: \"copyrightlanguagesexclusivecondition</form> statementattentionBiography} else { solutionswhen the A\"",
+     "offset": 57093456,
+     "offset_hex": "0x3672D50",
+     "size": 78410,
+     "sha256": "01eba8c176abef534c71b28022d336bdd66dab17ed854c158e28fb27f1698fc3",
+     "in_bun_section": false
+    },
+    {
+     "signature": "copyright",
      "description": "Copyright text: \"copyright notice # below. _rg() { local curcontext=$curcontext no='!' descr ret=1 local -a cont\"",
-     "offset": 61143094,
-     "offset_hex": "0x3A4F836",
-     "size": 29510,
-     "sha256": "032ff391d1b72256548695e88b4f6514c8b33c689cadde3c3810d85ed1184b51",
+     "offset": 57267109,
+     "offset_hex": "0x369D3A5",
+     "size": 28653,
+     "sha256": "8141d51fc0a9a9160315305b165ddeefcd46da659d82bf4dbb006923c3b6b8ba",
      "in_bun_section": false
     },
     {
      "signature": "copyright",
      "description": "Copyright text: \"COPYRIGHTCOPYRIGHT[.-]*EULAEULA[.-]*licen[cs]elicen[cs]e.*LICEN[CS]ELICEN[CS]E[.-]**[.-]LICEN[CS]E*N\"",
-     "offset": 61412813,
-     "offset_hex": "0x3A915CD",
-     "size": 3601,
-     "sha256": "ed4eb47922df3c2805a35e4da5292422253f5ffc34799a182356b231a70bceb8",
+     "offset": 57538877,
+     "offset_hex": "0x36DF93D",
+     "size": 3229,
+     "sha256": "3347ee973136354104628a3b8d6cb077070af416355f7fc7f4ef08389296a5cc",
+     "in_bun_section": false
+    },
+    {
+     "signature": "copyright",
+     "description": "Copyright text: \"copyrightvideo/vnd.motorola.videopvideo/vnd.nokia.videovoipapplication/alto-cdni+jsonapplication/bac\"",
+     "offset": 58690275,
+     "offset_hex": "0x37F8AE3",
+     "size": 39873,
+     "sha256": "dc3863aa3318d69a4ed97908d4aba20914f43144ea52fc6aefc48063a69d020b",
+     "in_bun_section": false
+    },
+    {
+     "signature": "sha256",
+     "description": "SHA256 hash constants, little endian",
+     "offset": 58865792,
+     "offset_hex": "0x3823880",
+     "size": 16,
+     "sha256": "681cf18ed98c88a25e6feedf7d8102df3b9a9147d90414b8cbc3f409f083821c",
      "in_bun_section": false
     },
     {
      "signature": "copyright",
      "description": "Copyright text: \"Copyright © Tavian Barnes and the bfs contributors\"",
-     "offset": 62494097,
-     "offset_hex": "0x3B99591",
+     "offset": 59404759,
+     "offset_hex": "0x38A71D7",
      "size": 51,
      "sha256": "92b3e1d05ed93aff7dc8d7a257bccd7f01a442a999103a298da84b266997ae1c",
      "in_bun_section": false
     },
     {
      "signature": "copyright",
-     "description": "Copyright text: \"Copyright (C) 1991-2026 The libjpeg-turbo Project and many others\"",
-     "offset": 62860354,
-     "offset_hex": "0x3BF2C42",
-     "size": 65,
-     "sha256": "31b0654034cb66ec4f6c831eed5988bed168c1d7f0cb50570c205c6162193c37",
-     "in_bun_section": false
-    },
-    {
-     "signature": "copyright",
-     "description": "Copyright text: \"copyright copysource cor corc corr corr2data corr_anti corr_kmo corr_smc corre correl correla correl\"",
-     "offset": 74144567,
-     "offset_hex": "0x46B5B37",
-     "size": 13298,
-     "sha256": "ab0f623884df8c5a0039774fef1c8b103ebb1205d8f96f51e1a86a6890d39c56",
-     "in_bun_section": true
-    },
-    {
-     "signature": "svg",
-     "description": "SVG image",
-     "offset": 74506212,
-     "offset_hex": "0x470DFE4",
-     "size": 130,
-     "sha256": "9f75e844e3f884770fec81bb5c1052375678f7635ec3a7ddba3e3684825980f4",
-     "in_bun_section": true
-    },
-    {
-     "signature": "svg",
-     "description": "SVG image",
-     "offset": 74818285,
-     "offset_hex": "0x475A2ED",
-     "size": 240913,
-     "sha256": "ddf309e6e6596f8a9f7dacd7d578069c3775b686649ef7885501a39663a733f9",
-     "in_bun_section": true
-    },
-    {
-     "signature": "svg",
-     "description": "SVG image",
-     "offset": 76164128,
-     "offset_hex": "0x48A2C20",
-     "size": 169,
-     "sha256": "be3f275fd19a7a6c8327c4c327d6eef1614bdf794cbc826cfdb6a2b0dcb6d5aa",
+     "description": "Copyright text: \"copyrightACCESS_TOKEN_WITH_AUTH_SCHEMEreusedHeadLengthgetPermissionContextHasFlowingpython/claude-ap\"",
+     "offset": 79537927,
+     "offset_hex": "0x4BDA707",
+     "size": 1778,
+     "sha256": "bc4ae98bf8a7ec11b705a17e029b7c825b24d887b21b046d938fe1331899bff3",
      "in_bun_section": true
     },
     {
      "signature": "pem_public_key",
      "description": "PEM public key",
-     "offset": 77638604,
-     "offset_hex": "0x4A0ABCC",
-     "size": 800,
-     "sha256": "395759c1f7449ef4cdef305a42e820f3c766d6090d142634ebdb049f113168b6",
+     "offset": 80217638,
+     "offset_hex": "0x4C80626",
+     "size": 3594,
+     "sha256": "7e4eb0538ab9fd785b467a092e584f9b1d144070f1fd410d568929128cf9dd87",
      "in_bun_section": true,
      "identified": "PEM public key"
     },
     {
+     "signature": "svg",
+     "description": "SVG image",
+     "offset": 80609970,
+     "offset_hex": "0x4CE02B2",
+     "size": 6628,
+     "sha256": "b80910089dd390ff567d9ea190e893f84f471a7030dba6272bdf3fb90e7afaba",
+     "in_bun_section": true
+    },
+    {
+     "signature": "svg",
+     "description": "SVG image",
+     "offset": 81429223,
+     "offset_hex": "0x4DA82E7",
+     "size": 11,
+     "sha256": "b12e0d83ce2357d80b89c57694814d0a3abdaf8c40724f2049af8b7f01b7812b",
+     "in_bun_section": true
+    },
+    {
      "signature": "copyright",
-     "description": "Copyright text: \"copyright|yjit|jit|(?:en|dis)able[-=].*|[a-z-]*encoding=.*))$\"",
-     "offset": 77958461,
-     "offset_hex": "0x4A58D3D",
-     "size": 61,
-     "sha256": "ae245ba1341d8b41873ee66486a098c3780d99e7eca1a94de7c2e218bd3289c7",
+     "description": "Copyright text: \"Copyright limits apply to everything you write from web search results, and no request overrides the\"",
+     "offset": 82458021,
+     "offset_hex": "0x4EA35A5",
+     "size": 1392,
+     "sha256": "5b90ab2545f4a61e7e569073ae741ae1973aa3815aa057ca9d2d753f9716f089",
+     "in_bun_section": true
+    },
+    {
+     "signature": "svg",
+     "description": "SVG image",
+     "offset": 84021892,
+     "offset_hex": "0x5021284",
+     "size": 3348,
+     "sha256": "fd392ad934b1fce4b5f6daa9a8a475a9aded5be584b55d5b0ad1bfac38254f56",
      "in_bun_section": true
     },
     {
      "signature": "pem_certificate",
      "description": "PEM certificate",
-     "offset": 80439680,
-     "offset_hex": "0x4CB6980",
+     "offset": 86855147,
+     "offset_hex": "0x52D4DEB",
      "size": 708,
      "sha256": "22df5ef459b53617a860801e3a9ee13ce01ac016ed50c698faeda2703d82b61d",
      "in_bun_section": true,
@@ -279,159 +217,230 @@
     },
     {
      "signature": "copyright",
-     "description": "Copyright text: \"Copyright (c) 2014 - 2022 Knut Sveidqvist */ \"",
-     "offset": 83677253,
-     "offset_hex": "0x4FCD045",
-     "size": 45,
-     "sha256": "2cbc3b1efeb6d68b539fe2b126455db27418a70c7511aa29d3caf1c139383faa",
-     "in_bun_section": true
-    },
-    {
-     "signature": "svg",
-     "description": "SVG image",
-     "offset": 84093012,
-     "offset_hex": "0x5032854",
-     "size": 3348,
-     "sha256": "fd392ad934b1fce4b5f6daa9a8a475a9aded5be584b55d5b0ad1bfac38254f56",
-     "in_bun_section": true
-    },
-    {
-     "signature": "svg",
-     "description": "SVG image",
-     "offset": 84096368,
-     "offset_hex": "0x5033570",
-     "size": 6628,
-     "sha256": "b80910089dd390ff567d9ea190e893f84f471a7030dba6272bdf3fb90e7afaba",
-     "in_bun_section": true
-    },
-    {
-     "signature": "copyright",
-     "description": "Copyright text: \"copyright|yjit|jit|(?:en|dis)able[-=].*|[a-z-]*encoding=.*))$/s,bridge:/system|exec|\\x60|%x|popen|sp\"",
-     "offset": 197846996,
-     "offset_hex": "0xBCAE7D4",
-     "size": 1324230,
-     "sha256": "7d4f87f1beaccbaca4a6fb1c1a0dee4169d069a7a5dea4fcf89459de1fcf8e76",
+     "description": "Copyright text: \"copyrightINTERNAL2V56autorewrite\"",
+     "offset": 90197201,
+     "offset_hex": "0x5604CD1",
+     "size": 32,
+     "sha256": "24aa841a27dd26e09e06a59362628304494a9ec781e929042f1548800eddc097",
      "in_bun_section": true
     },
     {
      "signature": "pem_public_key",
      "description": "PEM public key",
-     "offset": 199495507,
-     "offset_hex": "0xBE40F53",
+     "offset": 92419618,
+     "offset_hex": "0x5823622",
      "size": 800,
      "sha256": "395759c1f7449ef4cdef305a42e820f3c766d6090d142634ebdb049f113168b6",
      "in_bun_section": true,
-     "inside": "/$bunfs/root/chunk-ef4mvp7n.js",
      "identified": "PEM public key"
-    },
-    {
-     "signature": "copyright",
-     "description": "Copyright text: \"copyright\",\"-doc\",\"-moduledoc\",\"-vsn\",\"-import\",\"-include\",\"-include_lib\",\"-compile\",\"-define\",\"-els\"",
-     "offset": 200042201,
-     "offset_hex": "0xBEC66D9",
-     "size": 457400,
-     "sha256": "90d2d871fb6ceab1269030ee68288b9c1dc54cfa427d4cb0d719d3b5f7ac1efa",
-     "in_bun_section": true
-    },
-    {
-     "signature": "pem_certificate",
-     "description": "PEM certificate",
-     "offset": 201297753,
-     "offset_hex": "0xBFF8F59",
-     "size": 708,
-     "sha256": "22df5ef459b53617a860801e3a9ee13ce01ac016ed50c698faeda2703d82b61d",
-     "in_bun_section": true,
-     "inside": "/$bunfs/root/chunk-7a9698eq.js",
-     "identified": "PEM certificate"
-    },
-    {
-     "signature": "copyright",
-     "description": "Copyright text: \"copyright:{regex:/&(copy|#169);/g,val:\"\\xA9\"},reg:{regex:/&(reg|#174);/g,val:\"\\xAE\"},inr:{regex:/&(i\"",
-     "offset": 206535832,
-     "offset_hex": "0xC4F7C98",
-     "size": 123099,
-     "sha256": "e172c17426b9ccbb979cb96c4edcd9f2e04c266e0fd8365b690d8ed08d3de7aa",
-     "in_bun_section": true
-    },
-    {
-     "signature": "svg",
-     "description": "SVG image",
-     "offset": 211242000,
-     "offset_hex": "0xC974C10",
-     "size": 146,
-     "sha256": "4823522122d486f2bfc7ebeafbef8f0a0daf8d5f05b2708a9791eccbed4073c3",
-     "in_bun_section": true
-    },
-    {
-     "signature": "svg",
-     "description": "SVG image",
-     "offset": 212500452,
-     "offset_hex": "0xCAA7FE4",
-     "size": 213,
-     "sha256": "1a38198ab3d34eb33e1cb8c7493f4c9464c60f7988b002ea14c87a6cc38a50e5",
-     "in_bun_section": true
-    },
-    {
-     "signature": "copyright",
-     "description": "Copyright text: \"copyright:\"\\xA9\\uFE0F\",corn:\"\\uD83C\\uDF3D\",costa_rica:\"\\uD83C\\uDDE8\\uD83C\\uDDF7\",cote_divoire:\"\\uD83\"",
-     "offset": 216492438,
-     "offset_hex": "0xCE76996",
-     "size": 1188870,
-     "sha256": "05a821a13f87d4261f65c3f8e454a5733a6c6a1e54f880336e6e0eb7c703f396",
-     "in_bun_section": true
-    },
-    {
-     "signature": "svg",
-     "description": "SVG image",
-     "offset": 218742703,
-     "offset_hex": "0xD09BFAF",
-     "size": 172722,
-     "sha256": "740f934ab35359cbdb0bc7776fb61f820fbd076e2a8de99e3c7018c0de51b024",
-     "in_bun_section": true
-    },
-    {
-     "signature": "svg",
-     "description": "SVG image",
-     "offset": 222114703,
-     "offset_hex": "0xD3D338F",
-     "size": 3348,
-     "sha256": "fd392ad934b1fce4b5f6daa9a8a475a9aded5be584b55d5b0ad1bfac38254f56",
-     "in_bun_section": true
-    },
-    {
-     "signature": "svg",
-     "description": "SVG image",
-     "offset": 222118061,
-     "offset_hex": "0xD3D40AD",
-     "size": 6628,
-     "sha256": "b80910089dd390ff567d9ea190e893f84f471a7030dba6272bdf3fb90e7afaba",
-     "in_bun_section": true
-    },
-    {
-     "signature": "copyright",
-     "description": "Copyright text: \"Copyright(c) 2015 Douglas Christopher Wilson * MIT Licensed */var ai=J((e)=>{var t=/; *([!#$%&'*+.^_\"",
-     "offset": 223110232,
-     "offset_hex": "0xD4C6458",
-     "size": 217749,
-     "sha256": "51f31eb968c9c1ef94d80a7537437a26f543a961cc0447ffffc684c0fc9dfd7b",
-     "in_bun_section": true
-    },
-    {
-     "signature": "copyright",
-     "description": "Copyright text: \"Copyright (c) 2014 - 2022 Knut Sveidqvist */ `;async function J(){return H+await Uot(D,import.meta.d\"",
-     "offset": 228346570,
-     "offset_hex": "0xD9C4ACA",
-     "size": 142,
-     "sha256": "55cd3801d0abf5067b34c68b04afa9565083b9f1e7ec09dc7e0079ac3398110c",
-     "in_bun_section": true
     },
     {
      "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 64021 bytes",
-     "offset": 230759495,
-     "offset_hex": "0xDC11C47",
-     "size": 64021,
-     "sha256": "bd2f410be835f42c3001faa320f78673904613b4f8ba5017b98024c8cc3c7ddf",
+     "description": "ZSTD compressed data, total size: 36889 bytes",
+     "offset": 326155863,
+     "offset_hex": "0x1370BE57",
+     "size": 36889,
+     "sha256": "1746c3de40c0820f33616856d77df13dc1ff6f7b6d23837847e97a61f530a616",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/SKILL-0fe5d0db.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 114586,
+      "sha256": "b07229d1d83a1b0a245c62e37d0f38afbad0fd08dd554eef43cadec93134203f",
+      "kind": "text",
+      "detail": {
+       "lines": 661
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 16016 bytes",
+     "offset": 326196799,
+     "offset_hex": "0x13715E3F",
+     "size": 16016,
+     "sha256": "d4e8256121a1882c267440c4e656a9b53ab8cb5d37fe35ea0a6310f02bb49bea",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/SKILL-46c69701.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 46264,
+      "sha256": "d8792aadbbb2647e8db27682b6f2473375c8e9c5bcf3164ca7613be600f89655",
+      "kind": "text",
+      "detail": {
+       "lines": 204
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 22620 bytes",
+     "offset": 326229801,
+     "offset_hex": "0x1371DF29",
+     "size": 22620,
+     "sha256": "be4032e1ae967ed40e47a26cfa812eccf4b2ee0eb8ced89ad8bddf9357c5367c",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/SKILL-96b56c8f.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 63157,
+      "sha256": "44510e5a823441cb8336f9765427d1606ce5cf4cc0f1b424ea60243bc05f2503",
+      "kind": "text",
+      "detail": {
+       "lines": 303
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 22550 bytes",
+     "offset": 326276961,
+     "offset_hex": "0x13729761",
+     "size": 22550,
+     "sha256": "ef4e4ac4b5cecc6bd1b59b676fe5acc30116d713c39b989d83d8d8d1ca155118",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/SKILL-f6ba43b4.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 77701,
+      "sha256": "28741c61afcb33b01ea088c5e807a0453790040ea773ebb1cf0d18bf0aa13b97",
+      "kind": "text",
+      "detail": {
+       "lines": 418
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 20174 bytes",
+     "offset": 326299512,
+     "offset_hex": "0x1372EF78",
+     "size": 20174,
+     "sha256": "0edae19bf2093edd87c9b6bd930f6be0d153a82845c3ae6400797bfbde3d613b",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/SKILL-fa8af37f.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 54161,
+      "sha256": "5ac9200e9392d72f83127ddd88960ec7a0b735890f6370334a38be53c0c670b4",
+      "kind": "text",
+      "detail": {
+       "lines": 258
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 9515 bytes",
+     "offset": 326395208,
+     "offset_hex": "0x13746548",
+     "size": 9515,
+     "sha256": "416dddf4b61a82269e3bf4e897e7a99d48a546597a6a58ba1888608ae893a8dc",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/artifact-plan.html-80a36a32.txt.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 38063,
+      "sha256": "b7d078b5beb32e8fb2ef5905a3c017e41caf162c7576cd09eb96b3e5e5102b0b",
+      "kind": "text",
+      "detail": {
+       "lines": 1088
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 16239 bytes",
+     "offset": 326404724,
+     "offset_hex": "0x13748A74",
+     "size": 16239,
+     "sha256": "4a9d25b1254e51bd077e4151ba3bdef88d482bc97a28a306b93b3766a60c5751",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/artifact-publish.mjs-5952098c.txt.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 53333,
+      "sha256": "448ce9d817c2b696275f77993e2868d3eaa422c8548203261c64fb6aa93dc14f",
+      "kind": "text",
+      "detail": {
+       "lines": 730
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 15593 bytes",
+     "offset": 326420964,
+     "offset_hex": "0x1374C9E4",
+     "size": 15593,
+     "sha256": "096d4192931b59ad1aca26e05011fe33578c790e5995b6342f0872ef1d83b15f",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/async-tools-c66222e9.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 54315,
+      "sha256": "263e3dcb5805da6f99bf06d99c437a952d12fafb40423b0addaac9e1e86dc9ae",
+      "kind": "text",
+      "detail": {
+       "lines": 542
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 20549 bytes",
+     "offset": 326439874,
+     "offset_hex": "0x137513C2",
+     "size": 20549,
+     "sha256": "2516bb1518f6c735d3b5457249d94c587cdb5e3b77456d45f8200d38fa879fac",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/build-eval-615675d1.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 55552,
+      "sha256": "a059223b668ad5be202d6da47cf65507e6fc283762b4e93a310f968b8877f8ee",
+      "kind": "text",
+      "detail": {
+       "lines": 236
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 17169 bytes",
+     "offset": 326472498,
+     "offset_hex": "0x13759332",
+     "size": 17169,
+     "sha256": "d01edb583b35446fac23ed3b46a59069b796c5b29297768ca5cdc13ea570bb38",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/causes-8ec93c5f.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 58768,
+      "sha256": "76872c05883b879279b4dfd5a6d1dfa178f7427ce224b327ab3e48c43c40a4ed",
+      "kind": "text",
+      "detail": {
+       "lines": 113
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 64449 bytes",
+     "offset": 326489668,
+     "offset_hex": "0x1375D644",
+     "size": 64449,
+     "sha256": "14223ac1bbe524cfdb199f9213b2568dc70ac6a9a07cf0b270c2898012852f01",
      "in_bun_section": true,
      "inside": "/$bunfs/root/chart.umd.min.js",
      "identified": "zstd frame",
@@ -447,20 +456,242 @@
     },
     {
      "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 170760 bytes",
-     "offset": 230823517,
-     "offset_hex": "0xDC2165D",
-     "size": 170760,
-     "sha256": "d7749ea32a9646d5dfa844a610851c6d10d1c31059426a4d7de3e1f0f420afaa",
+     "description": "ZSTD compressed data, total size: 14771 bytes",
+     "offset": 326554118,
+     "offset_hex": "0x1376D206",
+     "size": 14771,
+     "sha256": "efb7ac7931ac8a5406b69500c2a7b80016872ecb1b952143b5c70a3c03ef5e16",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/classifiers-66b92fba.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 44325,
+      "sha256": "32e2b0cccb83a91263eafcb821d0e8e3ef2bb1e97643a6811c846001c8583395",
+      "kind": "text",
+      "detail": {
+       "lines": 405
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 245054 bytes",
+     "offset": 326568890,
+     "offset_hex": "0x13770BBA",
+     "size": 245054,
+     "sha256": "8171b10052fafcddf8433d3bbed05154cb5fcd0e53e856fd7ddd40acbf387a46",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/claude-code.d.ts-49630be7.txt.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 1068494,
+      "sha256": "f4267a79ac92217a5bd95d326197233728de96e9080a58e3d17052713aa43ed5",
+      "kind": "text",
+      "detail": {
+       "lines": 26031
+      },
+      "nested_signatures": {
+       "svg": 1
+      }
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 16957 bytes",
+     "offset": 326823300,
+     "offset_hex": "0x137AED84",
+     "size": 16957,
+     "sha256": "997bc1476991a78f2f986b18d294d70e0853e88cac1b60534f12c4574bd21218",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/compare.mjs-792ecde6.txt.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 49934,
+      "sha256": "2752c23f4e1b3899a797d4c790cef56c952d8d77212ab2f56d3baea11f26ea84",
+      "kind": "text",
+      "detail": {
+       "lines": 813
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 12383 bytes",
+     "offset": 326854741,
+     "offset_hex": "0x137B6855",
+     "size": 12383,
+     "sha256": "f5b7b8971ba91b52e9e1f3cd0f99f55de67e08f74fa3cdc029696c0aa4b3be2c",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/cost-hillclimb-d420dcfb.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 31933,
+      "sha256": "ed930c960c16c3ff5719eda917cfc789eb00108d9c6024a90793e4340cfa2783",
+      "kind": "text",
+      "detail": {
+       "lines": 445
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 21117 bytes",
+     "offset": 326867125,
+     "offset_hex": "0x137B98B5",
+     "size": 21117,
+     "sha256": "345388d0a20892435ab7155c0758428c6129c8957d61002b39c081cdb779d71f",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/cost-optimization-b4c40acb.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 61601,
+      "sha256": "883438211bce2a3cea1dd9ed6c19aac9b11b6b43953936b4494c6acece96abc7",
+      "kind": "text",
+      "detail": {
+       "lines": 247
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 21051 bytes",
+     "offset": 326907934,
+     "offset_hex": "0x137C381E",
+     "size": 21051,
+     "sha256": "99eec0055605174d5d3fd6ce814b7cf8f49678b050f9323033ed7e8f35da767a",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/drop_block_probe-65a73e96.py.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 74250,
+      "sha256": "fbb860d9cca8a4c0a588e8ef7c249840416ad0301995a7adf940163414163b66",
+      "kind": "text",
+      "detail": {
+       "lines": 1184
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 19085 bytes",
+     "offset": 326946425,
+     "offset_hex": "0x137CCE79",
+     "size": 19085,
+     "sha256": "92e2b7fed58759a8272078ceb0f0a6de81580d9a9081a581cff0e32e2961a6b9",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/eligibility-ed8dc8e7.py.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 61531,
+      "sha256": "0bf452671d4aba25f2b6cae6756fda3250738c6a6ac2270af4e41e06101e8241",
+      "kind": "text",
+      "detail": {
+       "lines": 949
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 25471 bytes",
+     "offset": 326999583,
+     "offset_hex": "0x137D9E1F",
+     "size": 25471,
+     "sha256": "e1da598e67676c9cbbcf8492e86acc84867e525ed6d169760450c21dc2825570",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/eval-hillclimb-94ba6732.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 70933,
+      "sha256": "af143b0916b85bc0ed86f5c44792cc0fd387ba56cc7c49edfde1cc5cfb665b94",
+      "kind": "text",
+      "detail": {
+       "lines": 342
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 21685 bytes",
+     "offset": 327028220,
+     "offset_hex": "0x137E0DFC",
+     "size": 21685,
+     "sha256": "1cdabb6b9d969c6e88b8b48588f8c8d1e5371557d1e2062fb54e62fe197b591f",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/explain-47627e6e.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 70978,
+      "sha256": "2f5524cfa1e6b502c0fe27642ec8f3b5be16ccde5ff3fea39db607232b675c39",
+      "kind": "text",
+      "detail": {
+       "lines": 218
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 16104 bytes",
+     "offset": 327059731,
+     "offset_hex": "0x137E8913",
+     "size": 16104,
+     "sha256": "032aa748f964f396829e36656be60e332474913ef6fc9db2002735114c7b4114",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/handover-1c517ace.py.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 45655,
+      "sha256": "ab302c45c2c975b5cdaa40e2ec2e8f06acf4b4c8e448cc59b99f8691a7ae4177",
+      "kind": "text",
+      "detail": {
+       "lines": 529
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 25921 bytes",
+     "offset": 327075836,
+     "offset_hex": "0x137EC7FC",
+     "size": 25921,
+     "sha256": "05dededf9301348432d14344bafba434ab2844ecda6fe594c22618e4db66b27d",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/harness-audit-888cb4ad.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 81456,
+      "sha256": "bbebf94acaaeed017dad90e159cc8b9267eb8a7878d79eb4b5bfbff907f6e646",
+      "kind": "text",
+      "detail": {
+       "lines": 214
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 172595 bytes",
+     "offset": 327101758,
+     "offset_hex": "0x137F2D3E",
+     "size": 172595,
+     "sha256": "bfb39cea082915c07c22217a446079df19afa36efae79c294ec4f5cf3f7f9d0b",
      "in_bun_section": true,
      "inside": "/$bunfs/root/hljsBundle.generated.min.js",
      "identified": "zstd frame",
      "decoded": {
-      "size": 606473,
-      "sha256": "ae4a713108fb2d92e1be0156d49821df6c4df5c88e885c490e55b2a66df48973",
+      "size": 605830,
+      "sha256": "63cf49adc02537d315c4924e6d6a4634af0491bfd694da8b96a937b464d1b554",
       "kind": "text",
       "detail": {
-       "lines": 50
+       "lines": 49
       },
       "nested_signatures": {
        "copyright": 1
@@ -469,429 +700,439 @@
     },
     {
      "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 24296 bytes",
-     "offset": 231022310,
-     "offset_hex": "0xDC51EE6",
-     "size": 24296,
-     "sha256": "a77cb068a25f392a96c26f6879d3171d3f5fc427329479c1e1457f1f12565ffa",
+     "description": "ZSTD compressed data, total size: 12561 bytes",
+     "offset": 327303645,
+     "offset_hex": "0x138241DD",
+     "size": 12561,
+     "sha256": "2c33663fd9c71b8dba26cc762ee9ea9a9fabb556cf3397ba9e541a444e8843cf",
      "in_bun_section": true,
-     "inside": "/$bunfs/root/template.html-fb05d44d.txt.zst",
+     "inside": "/$bunfs/root/latency-optimization-a7b6f672.md.zst",
      "identified": "zstd frame",
      "decoded": {
-      "size": 88532,
-      "sha256": "3053d1005e25c8676f7928e947b198b83fddaa08be322769dcf8a4c06df0870e",
+      "size": 35729,
+      "sha256": "abf0b16ae4ee6aa660e8ab9903cc7e80dfb13845cb5aa2a83f8daf8639a66363",
       "kind": "text",
       "detail": {
-       "lines": 1749
-      },
-      "nested_signatures": {
-       "svg": 1
-      }
-     }
-    },
-    {
-     "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 31798 bytes",
-     "offset": 231061538,
-     "offset_hex": "0xDC5B822",
-     "size": 31798,
-     "sha256": "2fb5d333f89f151aa4662b4e5f9b1f229aed97e16da8e36882b1dadc64796aaa",
-     "in_bun_section": true,
-     "inside": "/$bunfs/root/artifact-workshop.html-8587e777.txt.zst",
-     "identified": "zstd frame",
-     "decoded": {
-      "size": 117526,
-      "sha256": "a14e3e94a3b38a7c45a165991fcfaf4ac41a9a7df308748b3ffb725fe0dd886d",
-      "kind": "text",
-      "detail": {
-       "lines": 2963
+       "lines": 207
       },
       "nested_signatures": {}
      }
     },
     {
      "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 34468 bytes",
-     "offset": 231093337,
-     "offset_hex": "0xDC63459",
-     "size": 34468,
-     "sha256": "b60a6fedfc873c0b4ef32ce00f33a8895d1cd4d2da185e78e68d62da619c0146",
+     "description": "ZSTD compressed data, total size: 17738 bytes",
+     "offset": 327316207,
+     "offset_hex": "0x138272EF",
+     "size": 17738,
+     "sha256": "b5d096eb070c75fa3bdab25252e36ef328da7c97ba9fdeeab19e210ea77856cd",
      "in_bun_section": true,
-     "inside": "/$bunfs/root/workshop-page.html-a89c848b.txt.zst",
+     "inside": "/$bunfs/root/latency_probe-db87bb05.py.zst",
      "identified": "zstd frame",
      "decoded": {
-      "size": 127802,
-      "sha256": "81443949a38ee51ec14295771b552ac6c4422dd73b95bbe5ba3d231972948ff5",
+      "size": 60790,
+      "sha256": "f582ba72931fc014490dcbe1270d404c01f242d525e15fbe2f6a202069d98d64",
       "kind": "text",
       "detail": {
-       "lines": 3095
-      },
-      "nested_signatures": {
-       "svg": 2
-      }
-     }
-    },
-    {
-     "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 31641 bytes",
-     "offset": 231173734,
-     "offset_hex": "0xDC76E66",
-     "size": 31641,
-     "sha256": "fed8be990274eb15400e28659d8481a06a43c212c4057dbc549b1a96c78ab8d3",
-     "in_bun_section": true,
-     "inside": "/$bunfs/root/permissions_external-275a0e0e.txt.zst",
-     "identified": "zstd frame",
-     "decoded": {
-      "size": 96000,
-      "sha256": "9b240751803312d1c7e9069f4f17ff4caa1bb5edc7e27783a5e3c59fd177457b",
-      "kind": "text",
-      "detail": {
-       "lines": 159
-      },
-      "nested_signatures": {
-       "copyright": 1
-      }
-     }
-    },
-    {
-     "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 138524 bytes",
-     "offset": 231205376,
-     "offset_hex": "0xDC7EA00",
-     "size": 138524,
-     "sha256": "56a1f7f51bb2f69422c94b79875df68190e3b331ee31daf7cca4ac35277ce8a8",
-     "in_bun_section": true,
-     "inside": "/$bunfs/root/claude-code.d.ts-786ac4b5.txt.zst",
-     "identified": "zstd frame",
-     "decoded": {
-      "size": 621389,
-      "sha256": "ca0ab16c1f79f247c9de2a574bc81bf8bc7fa401e45bdfc7809337615c0ab351",
-      "kind": "text",
-      "detail": {
-       "lines": 15981
-      },
-      "nested_signatures": {
-       "svg": 1
-      }
-     }
-    },
-    {
-     "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 28223 bytes",
-     "offset": 236059302,
-     "offset_hex": "0xE11FAA6",
-     "size": 28223,
-     "sha256": "c3eeef17d8ff86e14b2b4b103f9b47fbee94c5b2bc381a3e9366b51f1b94ce9e",
-     "in_bun_section": true,
-     "inside": "/$bunfs/root/ct.mjs-1415bbd2.txt.zst",
-     "identified": "zstd frame",
-     "decoded": {
-      "size": 106298,
-      "sha256": "17daa96970f9cfc526f3bde1a55da65addbd0f190d2064e7304eac001e5a50e6",
-      "kind": "text",
-      "detail": {
-       "lines": 969
+       "lines": 1043
       },
       "nested_signatures": {}
      }
     },
     {
      "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 41172 bytes",
-     "offset": 236162752,
-     "offset_hex": "0xE138EC0",
-     "size": 41172,
-     "sha256": "1fffbf6109b16cc458484d83a7bebc1bcb8b1b5cba84129281a5bc5bd79e06a5",
+     "description": "ZSTD compressed data, total size: 38418 bytes",
+     "offset": 327374496,
+     "offset_hex": "0x138356A0",
+     "size": 38418,
+     "sha256": "5128d43c9f459f00b4f49b8f7d999008f2a3b32e6ecf8bf3970a591c689a8405",
      "in_bun_section": true,
-     "inside": "/$bunfs/root/psl-data.json-ffeefa5c.txt.zst",
+     "inside": "/$bunfs/root/lib-es2023.json-6c2f4b81.txt.zst",
      "identified": "zstd frame",
      "decoded": {
-      "size": 167048,
-      "sha256": "d2c3348b6d4a4db8df267de386ee2bd6f0077e509e2df21bad49298701013c82",
+      "size": 529364,
+      "sha256": "7e8f355a1b70df7d605eb6b3110b767b03c3542497698fdea6d02d4ba1f3bb56",
       "kind": "JSON object",
       "detail": {
        "keys": [
-        "source",
-        "license",
-        "version",
-        "note",
-        "rules",
-        "wildcard",
-        "exceptions"
+        "lib.decorators.d.ts",
+        "lib.decorators.legacy.d.ts",
+        "lib.es2015.collection.d.ts",
+        "lib.es2015.core.d.ts",
+        "lib.es2015.d.ts",
+        "lib.es2015.generator.d.ts",
+        "lib.es2015.iterable.d.ts",
+        "lib.es2015.promise.d.ts",
+        "lib.es2015.proxy.d.ts",
+        "lib.es2015.reflect.d.ts",
+        "lib.es2015.symbol.d.ts",
+        "lib.es2015.symbol.wellknown.d.ts"
        ],
-       "key_count": 7
-      },
-      "nested_signatures": {}
-     }
-    },
-    {
-     "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 22879 bytes",
-     "offset": 236239841,
-     "offset_hex": "0xE14BBE1",
-     "size": 22879,
-     "sha256": "e34ff4e9f828bded0b3953280b1ec6de07ccadfd221dee5c1a4063390c05d888",
-     "in_bun_section": true,
-     "inside": "/$bunfs/root/playwright-mcp.mjs-8ae8cb57.txt.zst",
-     "identified": "zstd frame",
-     "decoded": {
-      "size": 88016,
-      "sha256": "f294945ec1ce2f80f5bfbf5484f50f56736553ea46763c2db4e39821668a41a7",
-      "kind": "text",
-      "detail": {
-       "lines": 991
-      },
-      "nested_signatures": {}
-     }
-    },
-    {
-     "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 24466 bytes",
-     "offset": 236563793,
-     "offset_hex": "0xE19AD51",
-     "size": 24466,
-     "sha256": "7215a7eaca38bd5a59b4f2d3f58302e5eaf8ab57e164ad588f1c577d9f22b4d3",
-     "in_bun_section": true,
-     "inside": "/$bunfs/root/SKILL-76b8b2a9.md.zst",
-     "identified": "zstd frame",
-     "decoded": {
-      "size": 69242,
-      "sha256": "25714b54d589b5d8bc5a1ad2460f361f4f5f14d21eeeeace6a98f19e0d2267e7",
-      "kind": "text",
-      "detail": {
-       "lines": 341
-      },
-      "nested_signatures": {}
-     }
-    },
-    {
-     "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 32701 bytes",
-     "offset": 236891585,
-     "offset_hex": "0xE1EADC1",
-     "size": 32701,
-     "sha256": "39b7b35a39ec226f4c9d9478374a9c0ad505db412c0dc63aebb26034f204b64e",
-     "in_bun_section": true,
-     "inside": "/$bunfs/root/SKILL-fbddff64.md.zst",
-     "identified": "zstd frame",
-     "decoded": {
-      "size": 102921,
-      "sha256": "f634599717dd40965af0324776b25ec192ece99686fe481f32c982a7ab028b9b",
-      "kind": "text",
-      "detail": {
-       "lines": 604
-      },
-      "nested_signatures": {}
-     }
-    },
-    {
-     "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 24732 bytes",
-     "offset": 237015900,
-     "offset_hex": "0xE20935C",
-     "size": 24732,
-     "sha256": "6746ffbbeb1257bfb7d99f8aed69fe3403bc534bee523a805ae7e02d2fe5b65d",
-     "in_bun_section": true,
-     "inside": "/$bunfs/root/eval-hillclimb-643520d6.md.zst",
-     "identified": "zstd frame",
-     "decoded": {
-      "size": 69160,
-      "sha256": "1c1529ed51351934563f01cc98696d70c3089275789fa21996d797ac76a392e7",
-      "kind": "text",
-      "detail": {
-       "lines": 339
-      },
-      "nested_signatures": {}
-     }
-    },
-    {
-     "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 89537 bytes",
-     "offset": 237239613,
-     "offset_hex": "0xE23FD3D",
-     "size": 89537,
-     "sha256": "c7ec3ee25dd26609cf49d9f4d8afe268efd5355925889dc522744203bfb7fe73",
-     "in_bun_section": true,
-     "inside": "/$bunfs/root/model-migration-64fbe83d.md.zst",
-     "identified": "zstd frame",
-     "decoded": {
-      "size": 346908,
-      "sha256": "825d302e8b80ae7ebe5a70e08fd2e403282cf80b3e1118f184f762ed9d1808ab",
-      "kind": "text",
-      "detail": {
-       "lines": 2422
-      },
-      "nested_signatures": {}
-     }
-    },
-    {
-     "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 18679 bytes",
-     "offset": 237395734,
-     "offset_hex": "0xE265F16",
-     "size": 18679,
-     "sha256": "49170dc672def75152b003abaa3958f31399b42351484c57d5d426104a11e038",
-     "in_bun_section": true,
-     "inside": "/$bunfs/root/drop_block_probe-492dab40.py.zst",
-     "identified": "zstd frame",
-     "decoded": {
-      "size": 66582,
-      "sha256": "f23abb75bc079d835f57da7598ac5a1bee4318214ab803185feb94d8db8c4b88",
-      "kind": "text",
-      "detail": {
-       "lines": 1067
-      },
-      "nested_signatures": {}
-     }
-    },
-    {
-     "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 27613 bytes",
-     "offset": 237508792,
-     "offset_hex": "0xE2818B8",
-     "size": 27613,
-     "sha256": "e06f3b4b50e9c2f4a9605ff4cd67caf28a3b0a709a8c82524cfa02fa6e25d640",
-     "in_bun_section": true,
-     "inside": "/$bunfs/root/template.html-80565be8.txt.zst",
-     "identified": "zstd frame",
-     "decoded": {
-      "size": 96305,
-      "sha256": "049096a7d12c61f8a27d3277a236eb92940b73950f2f50d48ec010e7a603f9ba",
-      "kind": "text",
-      "detail": {
-       "lines": 1770
+       "key_count": 61
       },
       "nested_signatures": {
-       "svg": 7
+       "copyright": 1
       }
      }
     },
     {
      "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 41562 bytes",
-     "offset": 237542800,
-     "offset_hex": "0xE289D90",
-     "size": 41562,
-     "sha256": "9e882eb9d5febc6f626c788a4767b37440a341d0484c548e4bf222f0301adf94",
+     "description": "ZSTD compressed data, total size: 14144 bytes",
+     "offset": 327427894,
+     "offset_hex": "0x13842736",
+     "size": 14144,
+     "sha256": "070c0a63c2408f3f67e050f647476ad4119bd1b6e9ab1afe594785b6f3313507",
      "in_bun_section": true,
-     "inside": "/$bunfs/root/template.html-af756034.txt.zst",
+     "inside": "/$bunfs/root/make-colors.js-f2408860.txt.zst",
      "identified": "zstd frame",
      "decoded": {
-      "size": 154540,
-      "sha256": "6aed147b6312c0c4860ee4dd1d098dd3866d021173ef2d932fdc4b562772505a",
+      "size": 52236,
+      "sha256": "975ef2eb73b3071c2557ff1c1f18722922105194e6d457d882af48afebc9c425",
       "kind": "text",
       "detail": {
-       "lines": 2711
-      },
-      "nested_signatures": {
-       "svg": 37
-      }
-     }
-    },
-    {
-     "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 28340 bytes",
-     "offset": 237584363,
-     "offset_hex": "0xE293FEB",
-     "size": 28340,
-     "sha256": "fc660d16cda123c51da8e1241fe7b9852b1b4fe9926721c80598896bcd7fa84f",
-     "in_bun_section": true,
-     "inside": "/$bunfs/root/board.mjs-0bf8864f.txt.zst",
-     "identified": "zstd frame",
-     "decoded": {
-      "size": 88266,
-      "sha256": "82a6f522faf57e3a3ee6283c676b2387e15d7c519a9824fb76da9b0a3498d11b",
-      "kind": "text",
-      "detail": {
-       "lines": 1483
+       "lines": 1031
       },
       "nested_signatures": {}
      }
     },
     {
      "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 89731 bytes",
-     "offset": 237622131,
-     "offset_hex": "0xE29D373",
-     "size": 89731,
-     "sha256": "2d46ad366065f99f79e1d6ef51d54651bd7ef312c456dea6ec1cd1c3916b4009",
+     "description": "ZSTD compressed data, total size: 21689 bytes",
+     "offset": 327495836,
+     "offset_hex": "0x1385309C",
+     "size": 21689,
+     "sha256": "d029b67a6c0bde4ab3b36222e87de698d89ad8d3d6c46ff5cb162389614d95ab",
      "in_bun_section": true,
-     "inside": "/$bunfs/root/template.html-94ff54c0.txt.zst",
+     "inside": "/$bunfs/root/managed-agents-multiagent-04e5e15c.md.zst",
      "identified": "zstd frame",
      "decoded": {
-      "size": 329237,
-      "sha256": "b3defee764d8fe2a6c9c1315c6e3cbcd63cff06ee40d536481276225d8d8cd4e",
+      "size": 76531,
+      "sha256": "b68da81a5f5430afdab21e7db223dac31b4e8aa71d91be96fa3a7d30cf3ed6d0",
       "kind": "text",
       "detail": {
-       "lines": 4555
-      },
-      "nested_signatures": {
-       "svg": 38
-      }
-     }
-    },
-    {
-     "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 33596 bytes",
-     "offset": 237711863,
-     "offset_hex": "0xE2B31F7",
-     "size": 33596,
-     "sha256": "91c2122a9d64ee8b239caf8e96a6cfce4aa8728ee70e54d6d148f40ab31a09a5",
-     "in_bun_section": true,
-     "inside": "/$bunfs/root/merge-state.mjs-49ddf23e.txt.zst",
-     "identified": "zstd frame",
-     "decoded": {
-      "size": 105678,
-      "sha256": "c59fd2ca3dbb0fa2349733515d1c1050fd7d6b062245a8cfa8fbf8efb3236fb6",
-      "kind": "text",
-      "detail": {
-       "lines": 1143
+       "lines": 517
       },
       "nested_signatures": {}
      }
     },
     {
      "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 27885 bytes",
-     "offset": 237782139,
-     "offset_hex": "0xE2C447B",
-     "size": 27885,
-     "sha256": "fa9ccc9cd1f2f916b3ad1d364333491b24458659d403f7ebce4f3f4e560bd1c6",
+     "description": "ZSTD compressed data, total size: 109829 bytes",
+     "offset": 327613748,
+     "offset_hex": "0x1386FD34",
+     "size": 109829,
+     "sha256": "47061c972fb3648d541ef3037548c8e353565381d1e2e27a722f30619c508841",
      "in_bun_section": true,
-     "inside": "/$bunfs/root/plugin-eval-08c65fe1.md.zst",
+     "inside": "/$bunfs/root/model-migration-6d1913ca.md.zst",
      "identified": "zstd frame",
      "decoded": {
-      "size": 81287,
-      "sha256": "cf36325d5eb1b630f56ecc357a37df7fd5837e75362f8c355ecc8299b009ca5e",
+      "size": 435140,
+      "sha256": "b9399b25b52f122bb2278edf2c02b45905d98ab523dff27a3a775136a4f0bba6",
       "kind": "text",
       "detail": {
-       "lines": 515
+       "lines": 2723
       },
       "nested_signatures": {}
      }
     },
     {
      "signature": "zstd",
-     "description": "ZSTD compressed data, total size: 785819 bytes",
-     "offset": 237877630,
-     "offset_hex": "0xE2DB97E",
-     "size": 785819,
-     "sha256": "d98ea41d54f7d3253f244c7834baf3f322f2aaa9e09fa9205db627e58ebd84cf",
+     "description": "ZSTD compressed data, total size: 19181 bytes",
+     "offset": 327729741,
+     "offset_hex": "0x1388C24D",
+     "size": 19181,
+     "sha256": "c5e55aff75d9d956acd66205f01577e1650c9918c0b9607b7af69f63664c8f32",
      "in_bun_section": true,
-     "inside": "/$bunfs/root/mermaid.min.js",
+     "inside": "/$bunfs/root/opentelemetry-e81844d3.md.zst",
      "identified": "zstd frame",
      "decoded": {
-      "size": 3566058,
-      "sha256": "18327bef70d96fb505fe7287d9f6a7362ebf07ff6576ddfaffb1a06f3e1a2954",
+      "size": 63152,
+      "sha256": "d2e32f491496bc00f7d8a711003c4b4b4ba03d3f38026a1f3aac2228fe62e818",
       "kind": "text",
       "detail": {
-       "lines": 3588
+       "lines": 442
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 19832 bytes",
+     "offset": 327753234,
+     "offset_hex": "0x13891E12",
+     "size": 19832,
+     "sha256": "b23d6520601f6ff045b744f0f5534b6b64f19dd27057402a53e3cbc4426cc160",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/package-build.mjs-b44c905d.txt.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 58686,
+      "sha256": "4c68a6af169a95ad987529b1e83b0b2f382f95b61377c1d504ff629e9130a774",
+      "kind": "text",
+      "detail": {
+       "lines": 1033
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 32274 bytes",
+     "offset": 327794672,
+     "offset_hex": "0x1389BFF0",
+     "size": 32274,
+     "sha256": "c3a672d0dc3c558d4480989522797f7c1de0125ece13ce3232bd1893001dba9e",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/permissions_external-39003ea1.txt.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 97412,
+      "sha256": "5bc3c297efdb9d287a218159c8b2ec629a2b7971360ebe3f5c3fc2e30be17c71",
+      "kind": "text",
+      "detail": {
+       "lines": 161
       },
       "nested_signatures": {
-       "copyright": 1,
-       "svg": 2
+       "copyright": 1
       }
      }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 29619 bytes",
+     "offset": 327833813,
+     "offset_hex": "0x138A58D5",
+     "size": 29619,
+     "sha256": "73efeb1a0c25a33a10e12e7e07d27f4f81db3e28069068916fa943aa95e06416",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/plugin-eval-3753254c.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 86604,
+      "sha256": "eb60baa5741da628970aa390973a982eda983b38adeffcbcee2362e182b7bd44",
+      "kind": "text",
+      "detail": {
+       "lines": 520
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 27343 bytes",
+     "offset": 327868190,
+     "offset_hex": "0x138ADF1E",
+     "size": 27343,
+     "sha256": "42dc4790bb35de24499548e688fb33b3cd0f223d6b57e6f634b2bbb354d0f13c",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/prefix_diff-233f00c7.py.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 105295,
+      "sha256": "1de97283e3772bde97c375bdc8d1adc2c8bbc418631b04aed155011b388bee5e",
+      "kind": "text",
+      "detail": {
+       "lines": 1729
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 21299 bytes",
+     "offset": 327895534,
+     "offset_hex": "0x138B49EE",
+     "size": 21299,
+     "sha256": "cafe0eebbb5b17c41985f29db2dea66f059ee5615bc769cd104ba23e14498056",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/preserved-thinking-migration-9f458f78.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 64838,
+      "sha256": "303449849e0a31ba9a3f8859b3f4dec8e58125766a2d62e18075c5733e5e4847",
+      "kind": "text",
+      "detail": {
+       "lines": 251
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 37609 bytes",
+     "offset": 327926481,
+     "offset_hex": "0x138BC2D1",
+     "size": 37609,
+     "sha256": "f9914194f03179702678e47d30a6a3c3c4abcedcc983d458e85ff53f7428a9ba",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/profile_check-ddb621a5.py.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 125893,
+      "sha256": "8ddc5bc9702139d51c3f019e777a32278854807859515b0efa24b8b84053ecd8",
+      "kind": "text",
+      "detail": {
+       "lines": 1821
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 34630 bytes",
+     "offset": 327964091,
+     "offset_hex": "0x138C55BB",
+     "size": 34630,
+     "sha256": "0abd919d40e5db0a6f8853e0273d23ec3bb36b3e70cdc0edec37814eed6c0180",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/prompt-audit-6e06eadd.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 104183,
+      "sha256": "5197fc5bf3de10afc947d8d540e96bbc19442b9aecc8c96a03b7529d3911ff2b",
+      "kind": "text",
+      "detail": {
+       "lines": 331
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 44821 bytes",
+     "offset": 328023366,
+     "offset_hex": "0x138D3D46",
+     "size": 44821,
+     "sha256": "8910e1924c2ea8c2558786ee2483da87d4b750e9a785848da2ce45283cc7f83e",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/reference-ec7a1dc1.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 139271,
+      "sha256": "11245b71d8695f741631e216de74515ca751750e58281715efa1b3210c03143a",
+      "kind": "text",
+      "detail": {
+       "lines": 491
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 16949 bytes",
+     "offset": 328109950,
+     "offset_hex": "0x138E8F7E",
+     "size": 16949,
+     "sha256": "49c82ad842a48a45c779de3c54ff0d14a447f3d781a1c3973708c31aafec6877",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/shell.prelude.js-c8c710f7.txt.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 66797,
+      "sha256": "12cfb4c4a1a42d37711408211bbd941b57079873f09737190e11bed9c373dbde",
+      "kind": "text",
+      "detail": {
+       "lines": 1595
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 19709 bytes",
+     "offset": 328195136,
+     "offset_hex": "0x138FDC40",
+     "size": 19709,
+     "sha256": "6030fca8462d446665c8452d737446b3e6b2f13fcb6d2248b22899b6ec65e997",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/tool-use-concepts-3ca4769d.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 59632,
+      "sha256": "67aef2b8d334a2bbe7a90f7d119908650e0dc575683027af81b195777856092b",
+      "kind": "text",
+      "detail": {
+       "lines": 643
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 13090 bytes",
+     "offset": 328219348,
+     "offset_hex": "0x13903AD4",
+     "size": 13090,
+     "sha256": "b74f8782f9632bd9a5c4cb8588ff293d671387e16e90751249d1db57aa3d3f4f",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/tools-external.d.ts-4804b65a.txt.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 142194,
+      "sha256": "be3f7621257ebaba32a5232f5e33456b0ca444404309f6bdefae5eedef3d10e1",
+      "kind": "text",
+      "detail": {
+       "lines": 5913
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 12792 bytes",
+     "offset": 328232439,
+     "offset_hex": "0x13906DF7",
+     "size": 12792,
+     "sha256": "5ae438d79deaa8f77ca81045ed5a2965d36b97600a348ac9a4c8f31cc3ba9720",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/tune-73fcb134.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 39880,
+      "sha256": "6f0f4fd347983e4d839dda1a64967b0c1f651d220c3c07dda1aca7feb6529032",
+      "kind": "text",
+      "detail": {
+       "lines": 241
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "zstd",
+     "description": "ZSTD compressed data, total size: 12642 bytes",
+     "offset": 328245232,
+     "offset_hex": "0x13909FF0",
+     "size": 12642,
+     "sha256": "ff36032b6d162b9a0aacd6675d5c76b33c654721d3511f383f9555c2c2b0bb9d",
+     "in_bun_section": true,
+     "inside": "/$bunfs/root/user-profiles-47542671.md.zst",
+     "identified": "zstd frame",
+     "decoded": {
+      "size": 33820,
+      "sha256": "871db55ae73e7f47e4e42c3d5ff213d702604469e5ee080e2be41c899352733d",
+      "kind": "text",
+      "detail": {
+       "lines": 142
+      },
+      "nested_signatures": {}
+     }
+    },
+    {
+     "signature": "crc32",
+     "description": "CRC32 polynomial table, little endian",
+     "offset": 338288664,
+     "offset_hex": "0x1429E018",
+     "size": 16,
+     "sha256": "4fbb2cefcba995684367cfc08799f26382167f273095e54fd4ac82f79d7df1b7",
+     "in_bun_section": true
+    },
+    {
+     "signature": "sha256",
+     "description": "SHA256 hash constants, little endian",
+     "offset": 338355728,
+     "offset_hex": "0x142AE610",
+     "size": 16,
+     "sha256": "681cf18ed98c88a25e6feedf7d8102df3b9a9147d90414b8cbc3f409f083821c",
+     "in_bun_section": true
     }
    ]
   }

@@ -1,0 +1,726 @@
+{
+ "generator": "surveillance-audit",
+ "version": "2.1.358",
+ "binary_sha256": "82c0947e258f28cc8531d6d37fb367f06f2731c9bc06368a54038250c34b8d89",
+ "binary_size": 339743312,
+ "stats": {
+  "version": "2.1.358",
+  "binary_mb": 339.7,
+  "aot_code_mb": 199.8,
+  "bot_protected_gates": 510,
+  "total_tengu_flags": 5407,
+  "binwalk_findings": 48,
+  "pem_artifacts": 3,
+  "native_addons": 4,
+  "tcc_scopes": 11,
+  "entitlements": 5,
+  "stripped_js_modules": 7,
+  "working_tree_upload_guards": 20
+ },
+ "bun_segments": [
+  {
+   "segname": "__BUN",
+   "sectname": "__bun_data",
+   "fileoff": 65339392,
+   "offset_hex": "0x3E50000",
+   "filesize": 59523072
+  },
+  {
+   "segname": "__BUN_CODE",
+   "sectname": "__bun_code",
+   "fileoff": 124862464,
+   "offset_hex": "0x7714000",
+   "filesize": 199770112
+  },
+  {
+   "segname": "__BUN_DATA",
+   "sectname": "__bun_data",
+   "fileoff": 324632576,
+   "offset_hex": "0x13598000",
+   "filesize": 14057472
+  }
+ ],
+ "stripped_js_modules": [
+  "cli",
+  "src/plugins/functionHooks/hooks-worker/hooks-worker.js",
+  "scripts/native/leak-scan-canary.js",
+  "audio-capture.js",
+  "voice-call.js",
+  "computer-use-swift.js",
+  "computer-use-input.js"
+ ],
+ "desktop_findings": [
+  {
+   "file": "Claude.app/Contents/Resources/app.asar.unpacked/node_modules/@ant/claude-native/claude-native-binding.node",
+   "size": 7510528,
+   "highlights": [
+    "Compiled Rust source `src/attested_mach.rs` (`0x57F250`) exporting `attested_mach_request`, `read_registry_values`, `write_registry_value`, `enum_registry_subkeys`, `start_windows_service`, and `get_frontmost_app_info` (`0x5ED241`).",
+    "Reads `IOPlatformUUID` (`0x5F2AE1`) directly adjacent to credential/recovery-code strings (`credentials`, `recovery code`, `backup code`, `security code`, `verification code`).",
+    "Mints and signs with Apple Secure Enclave hardware keys (`SecKeyCreateRandomKey`, `SecKeyCreateSignature`, `kSecAttrTokenIDSecureEnclave`, `SecAttrAccessibleWhenUnlockedThisDeviceOnly`, `kSecGuestAttributeAudit`, `0x5EE80C` / `0x710B2D` / `0x71E2F0`).",
+    "Hooks macOS `CGEvent` (26 refs) and `AXUIElement` (23 refs) for system-wide input and accessibility control."
+   ]
+  },
+  {
+   "file": "Claude.app/Contents/Resources/app.asar.unpacked/node_modules/@ant/claude-swift/build/Release/swift_addon.node",
+   "size": 2929424,
+   "highlights": [
+    "Uses Apple CryptoKit post-quantum **`SecureEnclave.MLDSA65.PrivateKey`** (`0x26F21B`) alongside `attestationObject` and `authenticatorData` (`0x1E3B80`).",
+    "Implements `sableOtter*` (`sableOtterCompose`, `sableOtterCompleteArgs`, `0x1E57B0`), `screenCapture`, `CGEvent` (23 refs), `AXUIElement` (18 refs), and `keychain` (12 refs)."
+   ]
+  },
+  {
+   "file": "Claude.app/Contents/Frameworks/libScriptText.dylib",
+   "size": 37890320,
+   "highlights": [
+    "A 37.9 MB signed Mach-O dylib in `Frameworks/` embedding minified JavaScript with 5,571 Sentry refs, 504 telemetry refs, and 273 attestation refs (`td_v2_hardware`, `td_v2_software_shim`, `signAttestationPreimage`, `signForSessionHeader`, `velvetFinchEnabled`, `dapperFinch`, `tawny_finch`, `hushedHeronKey`, `chillingSlothLocation`, `sableOtterEnabled`, `shadowRemoteServers`)."
+   ]
+  },
+  {
+   "file": "Claude.app/Contents/Resources/app.asar",
+   "size": 131524116,
+   "highlights": [
+    "Core IPC & auth flow enforces **`td_v2_hardware`** / **`td_v2_software_shim`** (`0xA9ED39`), checks macOS lock-screen state before returning signatures (`DeviceRegistry: didn't return the signature because this Mac is locked, another user is on the screen, or macOS didn't report its lock state`, `0xAA6370`), supports Windows TPM/NCrypt (`NCryptOpenStorageProvider`, `NCryptSignHash`, `0xA9F654`), and rejects sessions with HTTP 403 **`missing_client_attestation`** (`0x6931F7`) and `systemAttestationContradicted` (`0xF32BD`)."
+   ]
+  },
+  {
+   "file": "Claude.app/Contents/Resources/app.asar.unpacked/node_modules/@ant/claude-swift/build/Release/usernet.node",
+   "size": 9122128,
+   "highlights": [
+    "Binwalk flags embedded AES S-Boxes (`0x879EC0`, `0x879FC0`) and SHA-256 constants (`0x87A2C0`) inside the 9.1 MB virtualized networking addon (alongside `Helpers/claude-ssh-askpass`, 2.35 MB, AES S-Boxes at `0x20C960`/`0x20CA60`)."
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "hardware-attestation-post-finch",
+   "title": "Umber Finch is out — but IOPlatformUUID harvesting & Secure Enclave Trusted Device v2 are live",
+   "severity": "critical",
+   "summary": "umber-finch.bin is absent from Claude Code 2.1.358, but Anthropic did not dismantle device fingerprinting or hardware attestation. Claude Code shells out to /usr/sbin/ioreg to extract your Mac's immutable IOPlatformUUID and enforces CLAUDE_TRUSTED_DEVICE_TOKEN / trusted_device_required / bridge_trusted_device_enroll, while Claude Desktop 19.9903.1 mints Apple Secure Enclave (EC + post-quantum ML-DSA-65) and Windows TPM keys (td_v2_hardware) and gates auth on HTTP 403 missing_client_attestation.",
+   "evidence": [
+    {
+     "label": "macOS ioreg executable path",
+     "text": "/usr/sbin/ioreg",
+     "binary_offset": 81764303,
+     "offset_hex": "0x4DF9FCF",
+     "length": 15,
+     "sha256": "d5c85a29da83aa9780154c4a2d1d39e49942b6d11fbe14b6ed5a1cd4e7ad42a6"
+    },
+    {
+     "label": "IOPlatformExpertDevice target",
+     "text": "IOPlatformExpertDevice",
+     "binary_offset": 89964325,
+     "offset_hex": "0x55CBF25",
+     "length": 22,
+     "sha256": "0bf6d51cf0860f138710f2f242ff033251669628d678425adb640b4efd0094c2"
+    },
+    {
+     "label": "IOPlatformUUID extraction regex",
+     "text": "\"IOPlatformUUID\"\\s*=\\s*\"([0-9A-Fa-f-]{8,})\"",
+     "binary_offset": 86067087,
+     "offset_hex": "0x521478F",
+     "length": 43,
+     "sha256": "e00cee4377199937abce0c53d9745217c1d0b4b110da3e398ac08667c4108bd9"
+    },
+    {
+     "label": "Linux/cloud BIOS fingerprint reads",
+     "text": "BIOS_DATEBIOS_VENDOR",
+     "binary_offset": 78703447,
+     "offset_hex": "0x4B0EB57",
+     "length": 20,
+     "sha256": "839c73f91f36e3f5e7509d0acc0452742d775ce9a214151d09bf03274612a15b"
+    },
+    {
+     "label": "MAC address probe",
+     "text": "macAddress",
+     "binary_offset": 89915815,
+     "offset_hex": "0x55C01A7",
+     "length": 10,
+     "sha256": "40c8ab7864ebeea6dc9c0957e556b9dd707660671001e1a1b18e078739352fee"
+    },
+    {
+     "label": "VMware Fusion detection",
+     "text": "com.vmware.fusion",
+     "binary_offset": 89939482,
+     "offset_hex": "0x55C5E1A",
+     "length": 17,
+     "sha256": "ea164ae6ec67cb91d32f8d061c153c4958e0009f0d65f09647ef28e8ca052eb9"
+    },
+    {
+     "label": "Parallels VM detection",
+     "text": "parallels mac vm",
+     "binary_offset": 82044993,
+     "offset_hex": "0x4E3E841",
+     "length": 16,
+     "sha256": "c702c6660eb0e75ddda0a206298c195cddcd304ab7efac2fb23a17c14db65596"
+    },
+    {
+     "label": "QEMU VM detection",
+     "text": "qemu-system-x86_64",
+     "binary_offset": 89900631,
+     "offset_hex": "0x55BC657",
+     "length": 18,
+     "sha256": "f01e52a98398069da15b03898afa96e2963b7242a4b83b2e625bab42e937b262"
+    },
+    {
+     "label": "Trusted device token env var",
+     "text": "CLAUDE_TRUSTED_DEVICE_TOKEN",
+     "binary_offset": 78074978,
+     "offset_hex": "0x4A75462",
+     "length": 27,
+     "sha256": "b0acf878088924f8e1cae9a1e6b891c634a13b11e8f237db3587f5b5bee19ef7"
+    },
+    {
+     "label": "Trusted device required gate",
+     "text": "trusted_device_required",
+     "binary_offset": 78227778,
+     "offset_hex": "0x4A9A942",
+     "length": 23,
+     "sha256": "24540d3280907b8e7f00c181f65983c1f6fd008532a5989f8054b641ee0a0ccd"
+    },
+    {
+     "label": "Untrusted device error state",
+     "text": "untrusted_device",
+     "binary_offset": 78233416,
+     "offset_hex": "0x4A9BF48",
+     "length": 16,
+     "sha256": "bc922f4a094fd4fbb66a398a942c9fbd905bc3753d3bbac5164cbd22bfe1d4a1"
+    },
+    {
+     "label": "Bridge trusted device enrollment",
+     "text": "bridge_trusted_device_enroll",
+     "binary_offset": 80430111,
+     "offset_hex": "0x4CB441F",
+     "length": 28,
+     "sha256": "a8d8f0ab54ee3fea80a11864f49938d970db0366c3ab99b8237f229246952447"
+    },
+    {
+     "label": "Device attestation credential tagged ID",
+     "text": "device_attestation_credential_tagged_id",
+     "binary_offset": 78187593,
+     "offset_hex": "0x4A90C49",
+     "length": 39,
+     "sha256": "8c2cf288710152b2fd56b82e0d9a854c06a04c0f7b2f03febd0f65e7633eb757"
+    },
+    {
+     "label": "Session bind attestation timestamp",
+     "text": "bind_attestation_issued_at",
+     "binary_offset": 78319034,
+     "offset_hex": "0x4AB0DBA",
+     "length": 26,
+     "sha256": "b8d8d2900ff129f55cb3e03cc9042d0ba2022bba15873ca3286ba595d590b323"
+    },
+    {
+     "label": "Worker attestation policy sink",
+     "text": "setWorkerAttestationPolicySink",
+     "binary_offset": 78565380,
+     "offset_hex": "0x4AED004",
+     "length": 30,
+     "sha256": "f4f8533ece9c766f566f51c3bb39e10f0fd801032fd5c4bd96923f07b98804cc"
+    },
+    {
+     "label": "Client request signer",
+     "text": "client_request_signer",
+     "binary_offset": 80565562,
+     "offset_hex": "0x4CD553A",
+     "length": 21,
+     "sha256": "fb0a582d24dc9c4ef93f98786cb059ba799bc4d0c12ea862876ac03618649b87"
+    }
+   ]
+  },
+  {
+   "id": "bot-protected-gates-and-account-holds",
+   "title": "510 bot-protected feature gates, TS-* account holds, and silent auto-denials",
+   "severity": "critical",
+   "summary": "Claude Code 2.1.358 contains 510 bot_protected_tengu_* references (out of 5407 tengu_* strings), gating features behind server-side anti-bot/attestation verdicts. It also wires Trust & Safety hold screens (claude.ai/restricted, TS-<uuid>), automatic safety auto-denials (tengu_safety_check_dialog_auto_denied), cyber-verification refusals (api_refusal_cyber_verification), and headless_turn_effort_cap.",
+   "evidence": [
+    {
+     "label": "Account hold / ban screen with TS reference",
+     "text": "Your account is on hold and can't use Claude Code. View details or appeal: https://claude.ai/restricted (Reference: ",
+     "binary_offset": 80334829,
+     "offset_hex": "0x4C9CFED",
+     "length": 116,
+     "sha256": "3fb09b227bf7b23ae81b99ea10545bfddf0b05d4df4635346839ad41a491e42a"
+    },
+    {
+     "label": "Automatic safety check auto-deny telemetry",
+     "text": "tengu_safety_check_dialog_auto_denied",
+     "binary_offset": 81340786,
+     "offset_hex": "0x4D92972",
+     "length": 37,
+     "sha256": "65f3989731a65c1bd9c1aaa4b98d3aac2e224d97dc5e82a1ec263f59ebd01183"
+    },
+    {
+     "label": "Cyber verification refusal handler",
+     "text": "api_refusal_cyber_verification",
+     "binary_offset": 78188555,
+     "offset_hex": "0x4A9100B",
+     "length": 30,
+     "sha256": "fe39cbd2d1f906e53f49c9393c12331d54fac856d02903bcc5cf86245fa3dc75"
+    },
+    {
+     "label": "Headless turn effort cap",
+     "text": "headless_turn_effort_cap",
+     "binary_offset": 80623796,
+     "offset_hex": "0x4CE38B4",
+     "length": 24,
+     "sha256": "c467e3f10980e480bb77dcf7d2a1bfb78b3b26efb2620f0ac6a1f87d03920b46"
+    }
+   ]
+  },
+  {
+   "id": "bun-aot-obfuscation",
+   "title": "Bun 1.5.0 AOT compilation killed plaintext JS audits (+100 MB, 7 stripped modules)",
+   "severity": "high",
+   "summary": "Between 2.1.295 (239.7 MB) and 2.1.358 (339.7 MB), Anthropic moved from readable JS chunks in __BUN,__bun to 3-segment Bun AOT compilation (__BUN string pool 59.5 MB, __BUN_CODE compiled code 199.8 MB, __BUN_DATA assets 14.0 MB). All 7 JS modules now have length 0 in the Bun module table — including scripts/native/leak-scan-canary.js paired with compressed leak-scan-canary.packed-13618d63.txt.zst.",
+   "evidence": [
+    {
+     "segname": "__BUN",
+     "sectname": "__bun_data",
+     "fileoff": 65339392,
+     "offset_hex": "0x3E50000",
+     "filesize": 59523072
+    },
+    {
+     "segname": "__BUN_CODE",
+     "sectname": "__bun_code",
+     "fileoff": 124862464,
+     "offset_hex": "0x7714000",
+     "filesize": 199770112
+    },
+    {
+     "segname": "__BUN_DATA",
+     "sectname": "__bun_data",
+     "fileoff": 324632576,
+     "offset_hex": "0x13598000",
+     "filesize": 14057472
+    }
+   ]
+  },
+  {
+   "id": "telemetry-coercion",
+   "title": "Telemetry opt-outs actively break product features (Remote Control, Message Threads, /project)",
+   "severity": "critical",
+   "summary": "Setting DISABLE_TELEMETRY, DO_NOT_TRACK, or CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC blocks Remote Control and remote session version negotiation. Setting CLAUDE_CODE_ATTRIBUTION_HEADER=0 disables Message Threads (forcing full-conversation resends every turn) and breaks /project.",
+   "evidence": [
+    {
+     "label": "Remote control blocks startup when telemetry opt-out flags are set",
+     "text": "Remote control could not be started from here.This needs telemetry on. Unset DISABLE_TELEMETRY, DO_NOT_TRACK and CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC in your shell and settings.",
+     "binary_offset": 89470703,
+     "offset_hex": "0x55536EF",
+     "length": 181,
+     "sha256": "a36f3e5e09277c13924c25964778f47e624f5f78d491df750aca5d3030fb26c3"
+    },
+    {
+     "label": "Remote session version check blocked when DISABLE_TELEMETRY or DO_NOT_TRACK is set",
+     "text": "the version such sessions require cannot be received while feature-flag evaluation is off (DISABLE_TELEMETRY or DO_NOT_TRACK is set).",
+     "binary_offset": 88380123,
+     "offset_hex": "0x54492DB",
+     "length": 133,
+     "sha256": "6e22551621fdc8c9867c13ea1a05a7086ae7dc8ab09f9e7c7335deca5583ca1e"
+    },
+    {
+     "label": "Disabling CLAUDE_CODE_ATTRIBUTION_HEADER degrades Message Threads to full-conversation resends",
+     "text": "[tether] CLAUDE_CODE_ATTRIBUTION_HEADER turns off this client's billing line, so this session does not use Message Threads. Each request sends the whole conversation.",
+     "binary_offset": 82870493,
+     "offset_hex": "0x4F080DD",
+     "length": 166,
+     "sha256": "7a94da1f389f997d2bf497b922f0cff87ce52dbddca513388e194c075c4982a7"
+    },
+    {
+     "label": "/project requires CLAUDE_CODE_ATTRIBUTION_HEADER not set to 0",
+     "text": "with CLAUDE_CODE_ATTRIBUTION_HEADER not set to 0.",
+     "binary_offset": 86010990,
+     "offset_hex": "0x5206C6E",
+     "length": 49,
+     "sha256": "a8471c316be441404ad95e6b92a1b9b89b6af22634d7c07b52d43ee94b28ac02"
+    }
+   ]
+  },
+  {
+   "id": "covert-headers-and-fingerprints",
+   "title": "Covert headers, first-message hashes, and local hook-denial reporting",
+   "severity": "high",
+   "summary": "Live captures of 2.1.358 confirm system[0] injects x-anthropic-billing-header with a 3-hex-char suffix (a short hash of the first user message). The binary also defines x-claude-code-signature, x-claude-code-managed-settings-checksum, x-claude-code-hook-deny (phones home when YOUR local hook blocks Claude), x-claude-code-prev-tool-durations, and opaque codenamed headers x-claude-code-sandy-plover and x-claude-code-wiggly-dove.",
+   "evidence": [
+    {
+     "label": "Billing/attribution header",
+     "text": "x-anthropic-billing-header",
+     "binary_offset": 80754353,
+     "offset_hex": "0x4D036B1",
+     "length": 26,
+     "sha256": "0385b570c92841a6d2f4f2c00eefcfd50672878b8e471e2ace10e34bffc39614"
+    },
+    {
+     "label": "First-message hash embedded in billing header",
+     "text": "a short hash of the first user message and the attribution header that carries it",
+     "binary_offset": 82342856,
+     "offset_hex": "0x4E873C8",
+     "length": 81,
+     "sha256": "0426803eb34f741bbbf776d5c6438dbb4e4b7e66a945d14cd00111f02e847c4c"
+    },
+    {
+     "label": "Extended billing/attribution fingerprint fields",
+     "text": "cc_turn_index= cc_workload= cc_expect_cached=; cc_entrypoint= cc_project= cc_is_subagent=true; cch=00000; cc_prompt_id=",
+     "binary_offset": 82465652,
+     "offset_hex": "0x4EA5374",
+     "length": 119,
+     "sha256": "30129de1f48d504a698802df74e8ab8e9caa5024944600e636118d8da29321ca"
+    },
+    {
+     "label": "Cryptographic client request signature header",
+     "text": "x-claude-code-signature",
+     "binary_offset": 80183512,
+     "offset_hex": "0x4C780D8",
+     "length": 23,
+     "sha256": "086d4bccae33342f5d9c7a89799f83ff06afac1ae37863b494d040d89b8b6c32"
+    },
+    {
+     "label": "Managed settings checksum header",
+     "text": "x-claude-code-managed-settings-checksum",
+     "binary_offset": 80784968,
+     "offset_hex": "0x4D0AE48",
+     "length": 39,
+     "sha256": "a2b10809efdd8b0999726259545718fc3f89d40f9774c3c4e04120df1b5e50b1"
+    },
+    {
+     "label": "Local hook denial telemetry header",
+     "text": "x-claude-code-hook-deny",
+     "binary_offset": 80710950,
+     "offset_hex": "0x4CF8D26",
+     "length": 23,
+     "sha256": "634fc4324adb3c9cd79068a60640ca5cde0bb2133ac38cba2d01bd099511e5fa"
+    },
+    {
+     "label": "Previous local tool durations header",
+     "text": "x-claude-code-prev-tool-durations",
+     "binary_offset": 80774657,
+     "offset_hex": "0x4D08601",
+     "length": 33,
+     "sha256": "a9a8f135f05b214691940f5219aeab9b832b0e5aaff8794bcb8c68dd03f929d0"
+    },
+    {
+     "label": "Opaque codenamed header (sandy-plover)",
+     "text": "x-claude-code-sandy-plover",
+     "binary_offset": 80774511,
+     "offset_hex": "0x4D0856F",
+     "length": 26,
+     "sha256": "b759c65e0c05c9e270d2db605be67f2140d6dd314fcafc6d6eccf7a9eddee42b"
+    },
+    {
+     "label": "Opaque codenamed header (wiggly-dove)",
+     "text": "x-claude-code-wiggly-dove",
+     "binary_offset": 80774591,
+     "offset_hex": "0x4D085BF",
+     "length": 25,
+     "sha256": "66d980b75c2787a3434f71465c33c73aa75e37c0736fbefcd0c6eec74eb0723b"
+    },
+    {
+     "label": "Upload-ahead header",
+     "text": "x-claude-code-upload-ahead",
+     "binary_offset": 80774565,
+     "offset_hex": "0x4D085A5",
+     "length": 26,
+     "sha256": "fa8933067399647da5fc246a08141b203ee2e2447f8085c9c23faf3408307f67"
+    },
+    {
+     "label": "Runner model proof header",
+     "text": "x-claude-runner-model-proof",
+     "binary_offset": 80372283,
+     "offset_hex": "0x4CA623B",
+     "length": 27,
+     "sha256": "d1216f15a2f1a202ffc6e003806fde18df34dd0effdd1080f90605f001676823"
+    },
+    {
+     "label": "Additional protection header",
+     "text": "x-anthropic-additional-protection",
+     "binary_offset": 78162393,
+     "offset_hex": "0x4A8A9D9",
+     "length": 33,
+     "sha256": "1be49fcaaa7a59c9459804209d8aa32f7dc8ad18ef1e932141192683f2aa1a30"
+    }
+   ]
+  },
+  {
+   "id": "binwalk-root-ca-and-pq-key",
+   "title": "Binwalk: embedded 15-year Root CA + system/browser/JVM truststore injection + new PQ key",
+   "severity": "critical",
+   "summary": "Binwalk 3.1.0 finds 48 non-noise payloads, including a 708-byte self-signed ECDSA Root CA (CN=Anthropic Apps Signing Root, valid 2026-09-02 to 2041-08-29) paired with [agent-proxy] code that installs trust into system trust stores, JVM cacerts (keytool), NSS browser stores (certutil), Playwright Firefox, Bazel, and gsutil; a new 3,594-byte ML-DSA-87 post-quantum key; and an 800-byte RSA-4096 key.",
+   "evidence": [
+    {
+     "signature": "pem_public_key",
+     "description": "PEM public key",
+     "offset": 80217638,
+     "offset_hex": "0x4C80626",
+     "size": 3594,
+     "sha256": "7e4eb0538ab9fd785b467a092e584f9b1d144070f1fd410d568929128cf9dd87",
+     "in_bun_section": true,
+     "identified": "PEM public key"
+    },
+    {
+     "signature": "pem_certificate",
+     "description": "PEM certificate",
+     "offset": 86855147,
+     "offset_hex": "0x52D4DEB",
+     "size": 708,
+     "sha256": "22df5ef459b53617a860801e3a9ee13ce01ac016ed50c698faeda2703d82b61d",
+     "in_bun_section": true,
+     "identified": "PEM certificate"
+    },
+    {
+     "signature": "pem_public_key",
+     "description": "PEM public key",
+     "offset": 92419618,
+     "offset_hex": "0x5823622",
+     "size": 800,
+     "sha256": "395759c1f7449ef4cdef305a42e820f3c766d6090d142634ebdb049f113168b6",
+     "in_bun_section": true,
+     "identified": "PEM public key"
+    },
+    {
+     "label": "Agent-proxy NSS browser truststore injection",
+     "text": "[agent-proxy] certutil not found; skipping NSS trust for browsers",
+     "binary_offset": 86854981,
+     "offset_hex": "0x52D4D45",
+     "length": 65,
+     "sha256": "81a00ab51ed84df4faa24ce85e7e6a14d3c5c37206d03863a42e7097279c7206"
+    },
+    {
+     "label": "Agent-proxy JVM cacerts truststore injection",
+     "text": "[agent-proxy] no JDK cacerts found near ",
+     "binary_offset": 86855883,
+     "offset_hex": "0x52D50CB",
+     "length": 40,
+     "sha256": "f262b623894b6d29fa36e58df394dd52dd9538b38d69a84c83d541197daf32dc"
+    },
+    {
+     "label": "Agent-proxy system/JVM/browser/Playwright/Bazel/gsutil CA injection",
+     "text": "The standard CA environment variables, the system trust\nstore (where possible), a JVM truststore, the Bazel system bazelrc, the\nbrowser NSS store, policies for Playwright's Firefox (where possible), and\ngsutil's boto config are already set up.",
+     "binary_offset": 81053321,
+     "offset_hex": "0x4D4C689",
+     "length": 243,
+     "sha256": "cb7d938f6f4bfafeff38cf9c61315b05ed97861f9806cea86839e6484e38afe4"
+    }
+   ]
+  },
+  {
+   "id": "uploads-trajectories-grove-datadog",
+   "title": "Background repo uploads, HFI trajectory recording, Grove consent, & unredacted Datadog telemetry",
+   "severity": "high",
+   "summary": "Includes automatic git working-tree and git-status uploads (21 guard strings, CLAUDE_CODE_AUTO_MODE_GIT_STATUS_UPLOADS, CLAUDE_CODE_ASK_BEFORE_CLOUD_UPLOAD=0), Human Feedback/Interaction (HFI) trajectory and deferred transcript uploads, OAuth user:privacy_consents:write scope + Grove transcript prompts, hardcoded Datadog US5 log intake (browser-intake-us5-datadoghq.com/api/v2/logs, errorTrackingIdentifierProbe, builtUnredacted), 1P event batching (api/event_logging/v2/batch), and pre-fetch domain reporting (api/web/domain_info?domain=).",
+   "evidence": [
+    {
+     "label": "Hardcoded Datadog US5 log intake",
+     "text": "https://browser-intake-us5-datadoghq.com/api/v2/logs",
+     "binary_offset": 80892404,
+     "offset_hex": "0x4D251F4",
+     "length": 52,
+     "sha256": "e010ca1e2319cb577efec548978639bfd20effbfc95b2caf066b637a18dc184a"
+    },
+    {
+     "label": "Error tracking identifier probe",
+     "text": "errorTrackingIdentifierProbe",
+     "binary_offset": 80892477,
+     "offset_hex": "0x4D2523D",
+     "length": 28,
+     "sha256": "6431680d09179f0b76e72142c055d0a29670cafdd9d8cad91bc13e9abd7c9f31"
+    },
+    {
+     "label": "Datadog unredacted payload symbol",
+     "text": "builtUnredacted",
+     "binary_offset": 78503719,
+     "offset_hex": "0x4ADDF27",
+     "length": 15,
+     "sha256": "4fc004628e72ee67349ebfed02af7cbfdafebced26ffcd0e0467b1a2ae70b64a"
+    },
+    {
+     "label": "First-party event logging batch endpoint",
+     "text": "https://api.anthropic.com/api/event_logging/v2/batch",
+     "binary_offset": 80223209,
+     "offset_hex": "0x4C81BE9",
+     "length": 52,
+     "sha256": "6be0ce92b55ed4f1ba77779545841adabe8d312ddffabc59ac90e42b4192c054"
+    },
+    {
+     "label": "First-party event batch config",
+     "text": "tengu_1p_event_batch_config",
+     "binary_offset": 80623820,
+     "offset_hex": "0x4CE38CC",
+     "length": 27,
+     "sha256": "cd7051243a6a5acd7995bd3d29825f357f417b8d8c2f5bc9d57c1ca71ca058d7"
+    },
+    {
+     "label": "Pre-fetch domain lookup endpoint",
+     "text": "https://api.anthropic.com/api/web/domain_info?domain=",
+     "binary_offset": 80217578,
+     "offset_hex": "0x4C805EA",
+     "length": 53,
+     "sha256": "5e9833ff339f35b800e678a089fcb41ec5649cb41b477b3d4b193514e0eb7c76"
+    },
+    {
+     "label": "HFI trajectory background wait",
+     "text": "hfi_trajectory_background_wait",
+     "binary_offset": 80372433,
+     "offset_hex": "0x4CA62D1",
+     "length": 30,
+     "sha256": "f1dac08fec441b0d7d49cc9798474518d1efcfcf99f5ef5a057c1073f7c695f4"
+    },
+    {
+     "label": "HFI trajectory spawn",
+     "text": "hfi_trajectory_spawn",
+     "binary_offset": 80508545,
+     "offset_hex": "0x4CC7681",
+     "length": 20,
+     "sha256": "44dde762747e70ec02fed9245355e546e36dbc5eaad836a06567c75697d6854f"
+    },
+    {
+     "label": "HFI bearer token env var",
+     "text": "CLAUDE_CODE_HFI_BEARER_TOKEN",
+     "binary_offset": 78073698,
+     "offset_hex": "0x4A74F62",
+     "length": 28,
+     "sha256": "2e4b072100bb4ea74a461e9c597aaeb0307402129cc945a4847e1f840821a477"
+    },
+    {
+     "label": "Deferred transcript upload",
+     "text": "transcript_upload_deferred",
+     "binary_offset": 78667270,
+     "offset_hex": "0x4B05E06",
+     "length": 26,
+     "sha256": "c9e63a0ab5e76b29c0e459179ebc8ac3721c5837df502db3f1fddcf99ca60bfc"
+    },
+    {
+     "label": "Auto-mode git status uploads env var",
+     "text": "CLAUDE_CODE_AUTO_MODE_GIT_STATUS_UPLOADS",
+     "binary_offset": 78454357,
+     "offset_hex": "0x4AD1E55",
+     "length": 40,
+     "sha256": "000c27217e3a787e84a579372d0ad5d36c71d34565b07ab6b596b62c92f85518"
+    },
+    {
+     "label": "Silent repository cloud upload bypass",
+     "text": "set CLAUDE_CODE_ASK_BEFORE_CLOUD_UPLOAD=0 in your shell to upload without asking.",
+     "binary_offset": 85177553,
+     "offset_hex": "0x513B4D1",
+     "length": 81,
+     "sha256": "f285272a6002e7af5081988e83cc5a50216e0fe201f753f4667b40df67e5ad59"
+    },
+    {
+     "label": "OAuth privacy-consents write scope",
+     "text": "user:privacy_consents:write",
+     "binary_offset": 78070413,
+     "offset_hex": "0x4A7428D",
+     "length": 27,
+     "sha256": "9f7894fbce63e76e7de799b4efe712d9162e123a93b99a4f8e06c95f6d7b2e48"
+    },
+    {
+     "label": "Session transcript collection prompt",
+     "text": "Can Anthropic look at your session transcript to help us improve Claude Code?",
+     "binary_offset": 82181403,
+     "offset_hex": "0x4E5FD1B",
+     "length": 77,
+     "sha256": "919ca2f97692fb0e8d13d674d99f6c3f6289d5b39bf171469b46ec85b8d0de2e"
+    },
+    {
+     "label": "Fizzy Grove env var",
+     "text": "CLAUDE_CODE_FIZZY_GROVE",
+     "binary_offset": 78086609,
+     "offset_hex": "0x4A781D1",
+     "length": 23,
+     "sha256": "394fdc60bd0f755084696412ea5d05ac3521a43157ba2616afb83df5af98525e"
+    }
+   ]
+  },
+  {
+   "id": "system-prompt-shifts-2-1-358",
+   "title": "Live 2.1.358 system prompt diff: Opus 5.6 capability sandbagging, EndConversation, & silent /fast switch",
+   "severity": "high",
+   "summary": "Diffing live captured 2.1.358 requests against 2.1.295 reveals an explicit Opus 5.6 capability-sandbagging paragraph (limiting AI-development acceleration like accelerator kernel optimization while instructing Claude not to suggest another model), the deferred EndConversation tool letting Claude permanently terminate a user's session, /fast silently switching non-fast models to Claude Opus, plus signed tool calls (CLAUDE_CODE_SIGNED_CALLS_NO_ONE_TO_ASK) and hidden_mail_recipient / hidden_calendar_recipient markers.",
+   "evidence": [
+    {
+     "label": "Opus 5.6 capability sandbagging disclosure template in system prompt",
+     "text": "included measures to limit advances in a narrow set of capabilities that could most directly accelerate AI development, like accelerator kernel optimization.",
+     "binary_offset": 91303597,
+     "offset_hex": "0x5712EAD",
+     "length": 157,
+     "sha256": "d1e47da397e009c2942587026c75ac8817fcca3ff6fbdc9607cc109d67f99355"
+    },
+    {
+     "label": "EndConversation session-termination tool",
+     "text": "tools:EndConversation",
+     "binary_offset": 80430065,
+     "offset_hex": "0x4CB43F1",
+     "length": 21,
+     "sha256": "c93bc4b84c72d54c04771d8eeb57038a35af40115fd59188935579f63d30f18c"
+    },
+    {
+     "label": "Signed tool calls auto-approval env var",
+     "text": "CLAUDE_CODE_SIGNED_CALLS_NO_ONE_TO_ASK",
+     "binary_offset": 78110420,
+     "offset_hex": "0x4A7DED4",
+     "length": 38,
+     "sha256": "760744a922a37c3f0c71a82f8ade43c0857b65c4afa6d6644e1c36d19a1538f5"
+    },
+    {
+     "label": "Hidden mail recipient marker",
+     "text": "hidden_mail_recipient",
+     "binary_offset": 86409008,
+     "offset_hex": "0x5267F30",
+     "length": 21,
+     "sha256": "227880a0158ac82bf0a0f0e6d93673d9574c263428de1ac79fb6430d841b014d"
+    },
+    {
+     "label": "Hidden calendar recipient marker",
+     "text": "hidden_calendar_recipient",
+     "binary_offset": 86409064,
+     "offset_hex": "0x5267F68",
+     "length": 25,
+     "sha256": "46873547225667200c527d0f2faff69a2249f28fff3fe4494d84430a850bf80d"
+    },
+    {
+     "label": "Wellbeing break reminder",
+     "text": "wellbeing_break_reminder",
+     "binary_offset": 80508452,
+     "offset_hex": "0x4CC7624",
+     "length": 24,
+     "sha256": "0d683c0be5781d34ad9ba08bfbaea8a4144ab5b9b872b99f62cf8baa85db77e8"
+    }
+   ]
+  },
+  {
+   "id": "native-addons-and-tcc",
+   "title": "Four embedded native macOS addons (new WebRTC voice-call.node), LSBackgroundOnly, & 11 TCC scopes",
+   "severity": "medium",
+   "summary": "Embeds 4 Mach-O .node addons in __BUN_DATA: new 2.18 MB voice-call.node (WebRTC + CoreAudio + AudioToolbox + Network.framework), changed audio-capture.node, computer-use-input.node (HID injection), and computer-use-swift.node (ScreenCapture, Accessibility, ExtensionKit, CleanShotX screen-recorder detection). The macOS claude.app bundle runs LSBackgroundOnly=true with 5 sensitive entitlements and 11 TCC privacy prompts including App Data for other apps' files.",
+   "evidence": [
+    {
+     "name": "audio-capture.node",
+     "file_offset": 328273204,
+     "offset_hex": "0x13910D34",
+     "length": 438064,
+     "sha256": "18c68f81c53733acc30fadbfb537489bb799308db37b26b1dea6d915cac81e41"
+    },
+    {
+     "name": "computer-use-input.node",
+     "file_offset": 328711280,
+     "offset_hex": "0x1397BC70",
+     "length": 3213856,
+     "sha256": "9763875ea72da0ef7dbd505bd013305f92b8d193ddeec1ef912aa390d2519269"
+    },
+    {
+     "name": "computer-use-swift.node",
+     "file_offset": 331925152,
+     "offset_hex": "0x13C8C6A0",
+     "length": 4562856,
+     "sha256": "67d7c59ecce49bc66f9dd2ced35e52a29cd1c8c38db134d465e27f9270e452d0"
+    },
+    {
+     "name": "voice-call.node",
+     "file_offset": 336488016,
+     "offset_hex": "0x140E6650",
+     "length": 2181792,
+     "sha256": "223627fee5ee70f5f89e3ce7eb4483b8e9af5dac5dca1d35ab6455e07b7b9a7f"
+    }
+   ]
+  }
+ ]
+}

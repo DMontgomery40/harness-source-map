@@ -55,9 +55,6 @@ It is **not** about token cost or the fact that context is re-read every turn. D
     See `docs/reviews/2026-11-06-t3-example-review.md` for the artifact and evidence.
 
 ## Rules
-- UI implementation and UI test changes must be authored only by Claude Opus 5.5 at medium effort,
-  invoked with `claude -p --model claude-opus-5-5 --effort medium` (user instruction, 2026-11-07).
-  Other agents may review and verify the UI and handle backend, memory and resource work.
 - Local Trace preserves exact recorded content, including passwords, API keys and authorization headers:
   finding an unintended disclosure is a core use case. Capture, collection, parsing, search, display and
   deliberately sent AI evidence must not silently redact it. Keep unavailable evidence distinct from

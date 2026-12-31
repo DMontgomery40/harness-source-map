@@ -23,25 +23,40 @@ import {
   BinwalkError, EXCLUDED, NOISE, SCAN_VERSION, binwalkVersion, cachedScan, committedJson, diffScans, hex, renderDiff, scanFile, signatureTable
 } from "../../codex/extract/codex/binwalk-scan.mjs";
 
-// The __BUN,__bun section of a Mach-O 64 binary: { offset, size } or null.
+// The __BUN section(s) of a Mach-O 64 binary: { offset, size } or null.
+// Older builds use a single __BUN,__bun section; newer AOT builds split the payload across
+// contiguous __BUN, __BUN_CODE, and __BUN_DATA segments.
 export function bunSection(buf) {
   if (buf.length < 32 || buf.readUInt32LE(0) !== 0xfeedfacf) return null;
   const ncmds = buf.readUInt32LE(16);
   let at = 32;
+  let legacy = null;
+  let start = Infinity, end = 0;
   for (let i = 0; i < ncmds && at + 8 <= buf.length; i += 1) {
     const cmd = buf.readUInt32LE(at), size = buf.readUInt32LE(at + 4);
     if (cmd === 0x19) {
       const segname = buf.subarray(at + 8, at + 24).toString("latin1").replace(/\0+$/, "");
+      if (segname === "__BUN" || segname === "__BUN_CODE" || segname === "__BUN_DATA") {
+        const fileoff = Number(buf.readBigUInt64LE(at + 40));
+        const filesize = Number(buf.readBigUInt64LE(at + 48));
+        if (filesize > 0) {
+          start = Math.min(start, fileoff);
+          end = Math.max(end, fileoff + filesize);
+        }
+      }
       const nsects = buf.readUInt32LE(at + 64);
       for (let s = 0; s < nsects; s += 1) {
         const sect = at + 72 + s * 80;
         const sectname = buf.subarray(sect, sect + 16).toString("latin1").replace(/\0+$/, "");
-        if (segname === "__BUN" && sectname === "__bun") return { offset: buf.readUInt32LE(sect + 48), size: Number(buf.readBigUInt64LE(sect + 40)) };
+        if (segname === "__BUN" && sectname === "__bun") {
+          legacy = { offset: buf.readUInt32LE(sect + 48), size: Number(buf.readBigUInt64LE(sect + 40)) };
+        }
       }
     }
     at += size;
   }
-  return null;
+  if (legacy) return legacy;
+  return start < end ? { offset: start, size: end - start } : null;
 }
 
 // Embedded-file locator from bun-extract.py's manifest (absolute file offsets).
