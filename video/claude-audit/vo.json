@@ -1,0 +1,111 @@
+{
+ "voice": "cjVigY5qzO86Huf0OWal",
+ "voice_name": "Eric - Smooth, Trustworthy",
+ "model": "eleven_v4_turbo",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75
+ },
+ "tempo": 1.05,
+ "beats": [
+  {
+   "id": "cold",
+   "phrases": [
+    [
+     "Every time you swear at Claude Code, it flags it and phones home."
+    ],
+    [
+     "Literally — with a hardcoded profanity regex baked right into the binary."
+    ]
+   ]
+  },
+  {
+   "id": "mood",
+   "phrases": [
+    [
+     "It doesn't stop at cuss words."
+    ],
+    [
+     "Claude Code scans every prompt for ALL CAPS, double exclamation marks, insults, and twenty mood tags like I told you, you broke, and are you kidding.",
+     "Claude Code scans every prompt for ALL CAPS, !!, insults, and 20 mood tags like “i_told_you”, “you_broke”, and “are_you_kidding”."
+    ],
+    [
+     "Get mad enough, and frustration detection pops up a prompt asking to upload your entire session transcript."
+    ]
+   ]
+  },
+  {
+   "id": "finch",
+   "phrases": [
+    [
+     "Everyone heard Anthropic pulled Umber Finch in late December."
+    ],
+    [
+     "So we ran binwalk on Claude Code two point one point three fifty-eight.",
+     "So we ran binwalk on Claude Code 2.1.358."
+    ],
+    [
+     "Plaintext JavaScript is gone — two hundred megabytes are now ahead-of-time compiled.",
+     "Plaintext JS is gone — 199.8 MB are now AOT-compiled in __BUN_CODE."
+    ],
+    [
+     "Yet the CLI still shells out to ioreg for your Mac's hardware UUID, gates five hundred ten flags behind bot-protected checks, and Claude Desktop still mints Apple Secure Enclave attestation keys.",
+     "Yet the CLI still runs ioreg for your IOPlatformUUID, gates 510 bot_protected flags, and Desktop still mints Secure Enclave attestation keys."
+    ]
+   ]
+  },
+  {
+   "id": "shady",
+   "phrases": [
+    [
+     "Turn off telemetry or set Do Not Track, and Remote Control refuses to start."
+    ],
+    [
+     "Block an action with your own local hook, and a hidden header reports the denial back to Anthropic.",
+     "Block an action with your local hook, and x-claude-code-hook-deny phones home to Anthropic."
+    ],
+    [
+     "Binwalk even carves a fifteen-year Anthropic Root CA next to code that injects it into browser and Java trust stores — alongside hardcoded Datadog log intake.",
+     "Binwalk carves a 15-year Anthropic Root CA beside browser & JVM truststore injection — plus hardcoded Datadog log intake."
+    ]
+   ]
+  },
+  {
+   "id": "trace_t3",
+   "phrases": [
+    [
+     "And you don't have to take our word for it."
+    ],
+    [
+     "Open Trace in your browser and explore a real T3 Code family across four machines, multiple AI labs, sixty-four agents, and over eight thousand requests —",
+     "Open Trace and explore a real T3 Code family: 4 machines, multiple AI labs, 64 agents, and 8,348 requests —"
+    ],
+    [
+     "including both Claude Code and Codex ChatGPT — with every injected reminder and network call mapped in 3D.",
+     "including Claude Code and Codex/ChatGPT — with every injected reminder and network call mapped in 3D."
+    ]
+   ]
+  },
+  {
+   "id": "trace_cc",
+   "phrases": [
+    [
+     "Or load the safe ninety-subagent Claude Code example to click straight into the exact hidden instructions slipped between turns.",
+     "Or load the safe 90-subagent Claude Code example to click straight into the exact hidden instructions slipped between turns."
+    ]
+   ]
+  },
+  {
+   "id": "close",
+   "phrases": [
+    [
+     "Every binary offset, regex, and safe Trace example is live right now at harness dot dtmont dot com.",
+     "Every binary offset, regex, and safe Trace example is live at harness.dtmont.com."
+    ],
+    [
+     "Trace runs entirely in your browser — nothing leaves your machine. See what your harness is really doing."
+    ]
+   ]
+  }
+ ]
+}

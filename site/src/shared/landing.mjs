@@ -105,7 +105,7 @@ export function renderLanding({ cardFile = "social-card.png" } = {}) {
     .trace-shot-cta{color:var(--accent);font-weight:650;white-space:nowrap}
     .trace-video{margin:0;border-radius:12px;overflow:hidden;border:1px solid #2a3e54;background:#0d131c;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
     .trace-video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#090d14}
-    .trace-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .trace-video-frame iframe,.trace-video-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover;background:#090d14}
     .trace-video figcaption{padding:10px 14px;border-top:1px solid #1e2c3b;color:var(--ink-2);font-size:13px;line-height:1.4}
     .trace-video figcaption strong{color:var(--ink)}
     .trace-video figcaption a{color:var(--accent);text-decoration:none}
@@ -133,11 +133,11 @@ export function renderLanding({ cardFile = "social-card.png" } = {}) {
     <nav class="choices" aria-labelledby="pick">${cards}
     </nav>
     <section class="trace" aria-labelledby="trace-title">
-      <div><h2 id="trace-title" class="trace-title">Trace a session</h2><p>Explore a real T3 Code multi-machine, multi-lab family (64 agents across 4 machines &amp; multiple AI labs · 8,348 requests), watch the 2:33 demo, or open your own Claude Code, Codex/ChatGPT, OpenCode, Cursor, or T3 Code session. Runs in your browser; nothing is uploaded.</p></div>
+      <div><h2 id="trace-title" class="trace-title">Trace a session</h2><p>Explore a real T3 Code multi-machine, multi-lab family (64 agents across 4 machines &amp; multiple AI labs · 8,348 requests), watch the updated 2:01 Claude Code 2.1.358 &amp; safe Trace demo, or open your own Claude Code, Codex/ChatGPT, OpenCode, Cursor, or T3 Code session. Runs in your browser; nothing is uploaded.</p></div>
       <div class="trace-actions"><a class="trace-demo" href="trace/?example=t3-multi-machine">Open T3 example</a><a class="trace-go" href="trace/">Open Trace</a></div>
       <div class="trace-media">
         <a class="trace-shot" href="trace/?example=t3-multi-machine"><img src="trace-landscape-2000.webp" srcset="trace-landscape-1000.webp 1000w, trace-landscape-2000.webp 2000w" sizes="(max-width: 860px) calc(100vw - 32px), 560px" width="2000" height="1163" loading="lazy" decoding="async" alt="Trace showing a real T3 Code multi-machine, multi-lab family as a 3D landscape: 64 agents across 4 environments, 8,348 requests, with Environment and Lab filters and a sidebar breaking down context layers."><span class="trace-shot-bar"><span><strong>Real T3 Code example</strong> · 64 agents · 4 machines · multiple AI labs · 8,348 requests</span><span class="trace-shot-cta">Open 3D →</span></span></a>
-        <figure class="trace-video"><div class="trace-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/2SpCuvOCP88?rel=0" title="Trace findings (2:33, 16:9): strange things in my Claude Code and Codex/ChatGPT sessions" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><strong>2:33 demo</strong> — strange things uncovered in real Claude Code and Codex/ChatGPT sessions. <a href="https://www.youtube.com/watch?v=2SpCuvOCP88" target="_blank" rel="noopener noreferrer">YouTube ↗</a></figcaption></figure>
+        <figure class="trace-video"><div class="trace-video-frame"><video controls playsinline preload="metadata" poster="trace-demo-poster.webp" aria-label="2:01 demo: Claude Code 2.1.358 cuss-word and mood tracking, post-Umber Finch binwalk findings, and safe T3 Code and Claude Code Trace examples"><source src="trace-demo-16x9.mp4" type="video/mp4"></video></div><figcaption><strong>2:01 demo (updated)</strong> — Claude Code 2.1.358 profanity &amp; mood tracking, post-Umber Finch binwalk receipts, and the safe T3 Code &amp; Claude Code Trace examples. <a href="claude-code/surveillance-and-attestation/">All 10 findings →</a></figcaption></figure>
       </div>
     </section>
     <footer>

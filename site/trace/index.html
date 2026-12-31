@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://127.0.0.1:8766; img-src 'self' data: blob:; worker-src 'self' blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; style-src 'self' 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://127.0.0.1:8766; img-src 'self' data: blob:; media-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'">
 <title>Trace: see an agent session as a landscape</title>
 <meta name="description" content="Load a real coding-agent session and explore what filled the model's context, what it did, and every prompt the harness injected between turns. Runs in your browser.">
 <meta name="color-scheme" content="dark">
@@ -28,9 +28,11 @@
       <div id="hero" class="hero" aria-hidden="true" hidden></div>
       <figure class="demo-video">
         <div class="demo-frame">
-          <iframe src="https://www.youtube-nocookie.com/embed/2SpCuvOCP88?rel=0" title="Trace findings (2:33, 16:9): strange things in my Claude Code and Codex/ChatGPT sessions" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <video controls playsinline preload="metadata" poster="../trace-demo-poster.webp" aria-label="2:01 demo: Claude Code 2.1.358 cuss-word and mood tracking, post-Umber Finch binwalk findings, and safe T3 Code and Claude Code Trace examples">
+            <source src="../trace-demo-16x9.mp4" type="video/mp4">
+          </video>
         </div>
-        <figcaption><strong>2:33 demo</strong> — real hidden prompts, cancelled jobs, and plugin pitches uncovered with Trace. <a href="https://www.youtube.com/watch?v=2SpCuvOCP88" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
+        <figcaption><strong>2:01 demo</strong> — Claude Code 2.1.358 profanity &amp; mood tracking, post-Umber Finch binwalk receipts, and the safe T3 Code &amp; Claude Code Trace examples. <a href="../claude-code/surveillance-and-attestation/">Read all 10 findings →</a></figcaption>
       </figure>
     </header>
 
