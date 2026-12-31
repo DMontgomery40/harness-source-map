@@ -146,7 +146,10 @@ function documentArticle(document, routes) {
 function statusLine(status) {
   if (!status?.last_changed) return "";
   const date = new Date(status.last_changed).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Denver" });
-  return status.checked ? `Updated ${date} · checked ${status.checked}` : `Updated ${date}`;
+  const parts = [`Updated ${date}`];
+  if (status.audit_version) parts.push(`${status.audit_version} binary audit`);
+  if (status.checked) parts.push(`checked ${status.checked}`);
+  return parts.join(" · ");
 }
 
 // The section's search index (site/src/shared/search-index.mjs), from each document's standalone

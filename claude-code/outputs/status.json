@@ -1,6 +1,7 @@
 {
-  "last_changed": "2026-10-08T22:22:36.374Z",
+  "last_changed": "2026-12-31T23:00:00.000Z",
   "checked": "daily",
+  "audit_version": "2.1.358",
   "sources": {
     "version": "2.1.295",
     "integrity": "sha512-qGetxxeqaqHR7Ev5AfTFfYuze0S99d27DV2IuFfjXigY9CKkLUy2jf3cCXjt8y4BAlGyNrqwKmIdrCjwtjAe8g==",

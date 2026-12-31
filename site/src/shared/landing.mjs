@@ -95,10 +95,22 @@ export function renderLanding({ cardFile = "social-card.png" } = {}) {
     .trace-go{padding:11px 18px;border-radius:999px;background:var(--accent);color:#0b100e;font-weight:700;text-decoration:none;white-space:nowrap}
     .trace-demo{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#152019;color:var(--ink);font-weight:650;text-decoration:none;white-space:nowrap}
     .trace-demo:hover,.trace-demo:focus-visible{border-color:var(--accent);outline:none}
-    .trace-shot{grid-column:1/-1;display:block;border-radius:12px;overflow:hidden;border:1px solid #1e2833;background:#0f131a;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+    .trace-media{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+    .trace-shot{position:relative;display:block;border-radius:12px;overflow:hidden;border:1px solid #2a3e54;background:#0f131a;box-shadow:0 30px 70px -30px rgba(0,0,0,.8);text-decoration:none}
     .trace-shot img{display:block;width:100%;height:auto;transition:transform .5s ease}
-    .trace-shot:hover img,.trace-shot:focus-visible img{transform:scale(1.012)}
+    .trace-shot:hover img,.trace-shot:focus-visible img{transform:scale(1.015)}
     .trace-shot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .trace-shot-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid #1e2c3b;background:#0d131c;color:var(--ink-2);font-size:13px}
+    .trace-shot-bar strong{color:var(--ink)}
+    .trace-shot-cta{color:var(--accent);font-weight:650;white-space:nowrap}
+    .trace-video{margin:0;border-radius:12px;overflow:hidden;border:1px solid #2a3e54;background:#0d131c;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+    .trace-video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#090d14}
+    .trace-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .trace-video figcaption{padding:10px 14px;border-top:1px solid #1e2c3b;color:var(--ink-2);font-size:13px;line-height:1.4}
+    .trace-video figcaption strong{color:var(--ink)}
+    .trace-video figcaption a{color:var(--accent);text-decoration:none}
+    .trace-video figcaption a:hover{text-decoration:underline}
+    @media (max-width:860px){.trace-media{grid-template-columns:1fr}}
     .search-field{display:flex;align-items:center;gap:12px;width:min(680px,100%);margin:0 0 clamp(28px,5vw,44px);padding:13px 14px 13px 16px;border:1px solid #35506a;border-radius:12px;background:#0d141d;color:#b4bfcc;font:16px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;text-align:left;cursor:text;transition:border-color .15s}
     .search-field:hover,.search-field:focus-visible{border-color:#6d9fd6;color:var(--ink);outline:none}
     .search-field-icon{display:grid;place-items:center;color:#9fc4e8;flex:none}
@@ -121,9 +133,12 @@ export function renderLanding({ cardFile = "social-card.png" } = {}) {
     <nav class="choices" aria-labelledby="pick">${cards}
     </nav>
     <section class="trace" aria-labelledby="trace-title">
-      <div><h2 id="trace-title" class="trace-title">Trace a session</h2><p>Watch the 2:33 demo, open a real recorded multi-machine or 90-subagent session in one click, or load your own Claude Code, Codex/ChatGPT, OpenCode, Cursor, or T3 Code family to inspect every injected prompt, tool call, and network request. Runs in your browser; nothing is uploaded.</p></div>
-      <div class="trace-actions"><a class="trace-demo" href="trace/?example=t3-multi-machine">Open real example</a><a class="trace-go" href="trace/">Open Trace</a></div>
-      <a class="trace-shot" href="trace/" tabindex="-1"><img src="trace-landscape-2000.webp" srcset="trace-landscape-1000.webp 1000w, trace-landscape-2000.webp 2000w" sizes="(max-width: 1072px) calc(100vw - 32px), 1040px" width="2000" height="1162" loading="lazy" decoding="async" alt="Trace showing a Claude Code session as a 3D landscape: a ridge for each agent, its context stacked in layers by source, and a sidebar breaking down what filled the context."></a>
+      <div><h2 id="trace-title" class="trace-title">Trace a session</h2><p>Explore a real T3 Code multi-machine, multi-lab family (64 agents across 4 machines &amp; multiple AI labs · 8,348 requests), watch the 2:33 demo, or open your own Claude Code, Codex/ChatGPT, OpenCode, Cursor, or T3 Code session. Runs in your browser; nothing is uploaded.</p></div>
+      <div class="trace-actions"><a class="trace-demo" href="trace/?example=t3-multi-machine">Open T3 example</a><a class="trace-go" href="trace/">Open Trace</a></div>
+      <div class="trace-media">
+        <a class="trace-shot" href="trace/?example=t3-multi-machine"><img src="trace-landscape-2000.webp" srcset="trace-landscape-1000.webp 1000w, trace-landscape-2000.webp 2000w" sizes="(max-width: 860px) calc(100vw - 32px), 560px" width="2000" height="1163" loading="lazy" decoding="async" alt="Trace showing a real T3 Code multi-machine, multi-lab family as a 3D landscape: 64 agents across 4 environments, 8,348 requests, with Environment and Lab filters and a sidebar breaking down context layers."><span class="trace-shot-bar"><span><strong>Real T3 Code example</strong> · 64 agents · 4 machines · multiple AI labs · 8,348 requests</span><span class="trace-shot-cta">Open 3D →</span></span></a>
+        <figure class="trace-video"><div class="trace-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/2SpCuvOCP88?rel=0" title="Trace findings (2:33, 16:9): strange things in my Claude Code and Codex/ChatGPT sessions" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><strong>2:33 demo</strong> — strange things uncovered in real Claude Code and Codex/ChatGPT sessions. <a href="https://www.youtube.com/watch?v=2SpCuvOCP88" target="_blank" rel="noopener noreferrer">YouTube ↗</a></figcaption></figure>
+      </div>
     </section>
     <footer>
       <a href="${esc(SITE.follow.url)}">Follow @${esc(SITE.follow.handle)} on X</a>

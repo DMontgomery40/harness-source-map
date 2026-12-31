@@ -24,10 +24,11 @@
     <header class="intro">
       <p class="brand"><a href="../">Reference</a> <span aria-hidden="true">/</span> Trace</p>
       <h1>See an agent session as a landscape.</h1>
-      <div id="hero" class="hero" aria-hidden="true"></div>
+      <p class="lede">Inspect what every harness puts in front of the model across agents, AI labs, and machines — with full prompts, injected reminders, tool calls, and captured network traffic.</p>
+      <div id="hero" class="hero" aria-hidden="true" hidden></div>
       <figure class="demo-video">
         <div class="demo-frame">
-          <iframe src="https://www.youtube-nocookie.com/embed/2SpCuvOCP88?rel=0" title="Trace findings (2:33, 16:9): strange things in my Claude Code and Codex sessions" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/2SpCuvOCP88?rel=0" title="Trace findings (2:33, 16:9): strange things in my Claude Code and Codex/ChatGPT sessions" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <figcaption><strong>2:33 demo</strong> — real hidden prompts, cancelled jobs, and plugin pitches uncovered with Trace. <a href="https://www.youtube.com/watch?v=2SpCuvOCP88" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
       </figure>
@@ -36,10 +37,21 @@
     <section class="load" aria-label="Open a session">
       <div class="real-example">
         <div class="real-example-head">
-          <span class="real-example-kicker">Try it right now · no files needed</span>
-          <h2>Explore a real recorded session</h2>
+          <span class="real-example-kicker">Featured real example · no files needed</span>
+          <h2>T3 Code family across multiple labs and machines</h2>
         </div>
-        <p class="real-example-desc">Inspect real prompts, injected reminders, tool calls, and network evidence directly in your browser.</p>
+        <button id="open-example-shot" class="example-shot" type="button" aria-label="Open the T3 Code multi-machine, multi-lab example in Trace">
+          <img src="t3-example-preview.webp" width="1000" height="581" alt="Trace 3D landscape of a real T3 Code family spanning 4 machines, multiple AI labs, 64 agents, and 8,348 requests.">
+          <span class="example-shot-pill">Click to open interactive 3D landscape →</span>
+        </button>
+        <div class="example-chips" aria-label="Example scope">
+          <span>64 agents</span>
+          <span>4 machines</span>
+          <span>Multiple AI labs</span>
+          <span>8,348 requests</span>
+          <span>Real prompts + network</span>
+        </div>
+        <p class="real-example-desc">A real T3 Code family spanning Claude Code, Codex/ChatGPT, and multiple providers across four machines — with actual prompts, injected reminders, tool calls, images, and network evidence.</p>
         <div class="real-example-actions">
           <button id="open-example" class="btn primary" type="button" title="A real T3 family: 64 agents across 4 environments and multiple providers · 8,348 requests">Open T3 multi-machine example</button>
           <button id="open-cc-example" class="btn" type="button" title="A real 90-subagent Claude Code session · 15.5 MB">Claude Code example (90 subagents)</button>
