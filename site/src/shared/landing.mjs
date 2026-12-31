@@ -9,7 +9,7 @@ const CHOICES = [
     id: "claude-code",
     kicker: "Anthropic · 2.1.358 Binwalk Audit",
     title: "Claude Code",
-    line: "NEW 2.1.358 forensic binwalk & binary audit: what stays shipped after Umber Finch — IOPlatformUUID & Secure Enclave attestation, 510 bot-protected gates, Bun AOT obfuscation, telemetry opt-out coercion, embedded 15-yr Root CA truststore injection, covert headers, plus every prompt, tool, setting, env var, and What wins."
+    line: "NEW 2.1.358 forensic binwalk & binary audit: what stays shipped after Umber Finch — cuss-word, ALL-CAPS & mood tracking on every prompt, IOPlatformUUID & Secure Enclave attestation, 510 bot-protected gates, Bun AOT obfuscation, telemetry opt-out coercion, embedded 15-yr Root CA truststore injection, plus every prompt, tool, setting, env var, and What wins."
   },
   {
     id: "codex",
@@ -91,7 +91,10 @@ export function renderLanding({ cardFile = "social-card.png" } = {}) {
     .trace{display:grid;grid-template-columns:1fr auto;gap:18px 24px;align-items:center;margin-top:20px;padding:22px 22px 22px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
     .trace-title{font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.01em;margin:0;color:var(--ink)}
     .trace p{margin:6px 0 0;color:var(--ink-2);max-width:640px}
-    .trace-go{justify-self:end;padding:11px 18px;border-radius:999px;background:var(--accent);color:#0b100e;font-weight:700;text-decoration:none;white-space:nowrap}
+    .trace-actions{justify-self:end;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .trace-go{padding:11px 18px;border-radius:999px;background:var(--accent);color:#0b100e;font-weight:700;text-decoration:none;white-space:nowrap}
+    .trace-demo{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#152019;color:var(--ink);font-weight:650;text-decoration:none;white-space:nowrap}
+    .trace-demo:hover,.trace-demo:focus-visible{border-color:var(--accent);outline:none}
     .trace-shot{grid-column:1/-1;display:block;border-radius:12px;overflow:hidden;border:1px solid #1e2833;background:#0f131a;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
     .trace-shot img{display:block;width:100%;height:auto;transition:transform .5s ease}
     .trace-shot:hover img,.trace-shot:focus-visible img{transform:scale(1.012)}
@@ -104,7 +107,7 @@ export function renderLanding({ cardFile = "social-card.png" } = {}) {
     html:not(.js) .search-field{display:none}
     footer{display:flex;flex-wrap:wrap;gap:18px;margin-top:40px;color:var(--ink-2);font-size:14px}
     footer a{color:var(--ink-2)}
-    @media (max-width:560px){.trace{grid-template-columns:1fr;padding:18px 14px}.trace-go{justify-self:start}.search-field kbd{display:none}}
+    @media (max-width:560px){.trace{grid-template-columns:1fr;padding:18px 14px}.trace-actions{justify-self:start}.search-field kbd{display:none}}
     @media (prefers-reduced-motion:reduce){.choice,.search-field,.trace-shot img{transition:none}}
   </style>
 </head>
@@ -118,8 +121,8 @@ export function renderLanding({ cardFile = "social-card.png" } = {}) {
     <nav class="choices" aria-labelledby="pick">${cards}
     </nav>
     <section class="trace" aria-labelledby="trace-title">
-      <div><h2 id="trace-title" class="trace-title">Trace a session</h2><p>Open your own Claude Code, Codex/ChatGPT, OpenCode or Cursor session, or a T3 Code thread family, and see its instructions, tools and visible reasoning. Add an opt-in network capture to inspect actual request payloads and destinations. Antigravity is covered by its source map; Trace does not read its sessions yet. Runs in your browser; nothing is uploaded.</p></div>
-      <a class="trace-go" href="trace/">Open Trace</a>
+      <div><h2 id="trace-title" class="trace-title">Trace a session</h2><p>Watch the 2:33 demo, open a real recorded multi-machine or 90-subagent session in one click, or load your own Claude Code, Codex/ChatGPT, OpenCode, Cursor, or T3 Code family to inspect every injected prompt, tool call, and network request. Runs in your browser; nothing is uploaded.</p></div>
+      <div class="trace-actions"><a class="trace-demo" href="trace/?example=t3-multi-machine">Open real example</a><a class="trace-go" href="trace/">Open Trace</a></div>
       <a class="trace-shot" href="trace/" tabindex="-1"><img src="trace-landscape-2000.webp" srcset="trace-landscape-1000.webp 1000w, trace-landscape-2000.webp 2000w" sizes="(max-width: 1072px) calc(100vw - 32px), 1040px" width="2000" height="1162" loading="lazy" decoding="async" alt="Trace showing a Claude Code session as a 3D landscape: a ridge for each agent, its context stacked in layers by source, and a sidebar breaking down what filled the context."></a>
     </section>
     <footer>

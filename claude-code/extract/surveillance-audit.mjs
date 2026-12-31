@@ -116,6 +116,30 @@ const ev = {
   device_attestation_id: findSpan("device_attestation_credential_tagged_id", "Device attestation credential tagged ID"),
   bind_attestation: findSpan("bind_attestation_issued_at", "Session bind attestation timestamp"),
   worker_attestation_sink: findSpan("setWorkerAttestationPolicySink", "Worker attestation policy sink"),
+  // Cuss-word, mood, ALL-CAPS, punctuation, & frustration surveillance
+  tengu_input_prompt: findSpan("tengu_input_prompt", "Per-prompt telemetry event"),
+  is_negative_field: findSpan("is_negative", "Per-prompt negative/profanity boolean field"),
+  is_keep_going_field: findSpan("is_keep_going", "Per-prompt impatience/continue boolean field"),
+  is_wakeup_field: findSpan("is_wakeup", "Per-prompt wakeup/stuck check boolean field"),
+  profanity_regex_1: findSpan(
+    "\\b(wtf|wth|ffs|omfg|shit(ty|tiest)?|dumbass|horrible|awful|piss(ed|ing)? off|piece of (shit|crap|junk)|what the (fuck|hell)|fucking? (broken|useless|terrible|awful|horrible)|fuck you|screw (this|you)|so frustrating|this sucks|damn it)\\b",
+    "Primary cuss-word and frustration regex evaluated on user prompts"
+  ),
+  insult_regex: findSpan("\\b(stupid|idiot\\w*|moron\\w*|braindead)\\b", "User insult regex"),
+  profanity_regex_2: findSpan("\\b(wtf|ffs|stfu|jfc)\\b", "Secondary profanity abbreviation regex"),
+  sleep_bed_regex: findSpan("\\bgo to (sleep|bed)\\b", "Sleep/bed command detector"),
+  frustration_tags_a: findSpan("caps_wordwtfi_told_you", "ALL-CAPS word, wtf, and i_told_you signal tags"),
+  frustration_tags_b: findSpan("oh_my_godbullshitdamn_ityou_keepyou_brokeare_you_kiddingcaps_run", "Complaint & ALL-CAPS run signal tags"),
+  frustration_tags_c: findSpan("looks_goodyoure_wrongwhy_cant_youwhat_are_you_doingwhat_the_hellcome_ondouble_questiondouble_exclamationhow_many_timeswhy_do_youas_i_saidwhy_are_younot_working", "Mood, frustration, double_question, and double_exclamation signal tags"),
+  multilingual_stuck: findSpan("are you stuckwhat (do|did) (you|u) mean", "Multilingual stuck/confusion detector"),
+  frustration_detection: findSpan("frustrationDetection", "Frustration detection state machine"),
+  transcript_prompt_appeared: findSpan("transcript_prompt_appeared", "Transcript upload ask triggered by frustration/surveys"),
+  bad_survey_transcript_ask: findSpan("tengu_bad_survey_transcript_ask_config", "Bad-mood survey transcript upload ask config"),
+  asks_to_keep_going: findSpan("asksToKeepGoing", "Session behavioral counter: asksToKeepGoing"),
+  end_conv_swearing_rule: findSpan(
+    "When the user keeps abusing you after repeated warnings, not merely swearing in frustration, or confirms they want the conversation permanently ended, use it; never for a finished or failing task, or if the user may harm themselves or others.",
+    "EndConversation abuse-vs-swearing rule"
+  ),
   // Account holds, safety, cyber refusal
   account_hold_cc: findSpan("Your account is on hold and can't use Claude Code. View details or appeal: https://claude.ai/restricted (Reference: ", "Account hold / ban screen with TS reference"),
   safety_auto_denied: findSpan("tengu_safety_check_dialog_auto_denied", "Automatic safety check auto-deny telemetry"),
@@ -255,6 +279,13 @@ const items = [
     evidence: [ev.ioreg_bin, ev.io_platform_expert, ev.io_platform_uuid_re, ev.bios_date_vendor, ev.mac_address, ev.vmware_fusion, ev.parallels_vm, ev.qemu_x86, ev.trusted_device_token, ev.trusted_device_required, ev.untrusted_device, ev.bridge_trusted_enroll, ev.device_attestation_id, ev.bind_attestation, ev.worker_attestation_sink, ev.client_request_signer]
   },
   {
+    id: "cuss-words-mood-and-frustration-tracking",
+    title: "Every prompt is regex-scanned for cuss words, ALL CAPS, '!!'/'??', insults, and mood — and phoned home",
+    severity: "critical",
+    summary: "On every single user prompt, Claude Code logs tengu_input_prompt with is_negative (profanity/anger regex: wtf, wth, ffs, omfg, shit/shitty, dumbass, pissed off, piece of shit/crap/junk, what the fuck/hell, fuck you, screw you, so frustrating, this sucks, damn it), is_keep_going (continue / keep going / go on), and is_wakeup (60+ multilingual 'are you stuck' / 'u there' phrases across 10+ languages), plus a separate frustrationDetection engine tagging insults (stupid/idiot/moron/braindead), stfu/jfc, ALL-CAPS words & runs (caps_word, caps_run), double punctuation (double_question, double_exclamation), 20 named mood/complaint tags (bullshit, oh_my_god, damn_it, i_told_you, why_did_you, you_broke, are_you_kidding, how_many_times, looks_good, etc.), and 'go to sleep/bed' — using frustration triggers to surface transcript_prompt and ask to upload your session.",
+    evidence: [ev.tengu_input_prompt, ev.is_negative_field, ev.is_keep_going_field, ev.is_wakeup_field, ev.profanity_regex_1, ev.insult_regex, ev.profanity_regex_2, ev.sleep_bed_regex, ev.frustration_tags_a, ev.frustration_tags_b, ev.frustration_tags_c, ev.multilingual_stuck, ev.frustration_detection, ev.transcript_prompt_appeared, ev.bad_survey_transcript_ask, ev.asks_to_keep_going, ev.end_conv_swearing_rule]
+  },
+  {
     id: "bot-protected-gates-and-account-holds",
     title: `${botProtectedCount} bot-protected feature gates, TS-* account holds, and silent auto-denials`,
     severity: "critical",
@@ -324,6 +355,7 @@ const md = `# Telemetry, hardware attestation, and covert binary surface (${vers
 | --- | --- | --- |
 | **Umber Finch (\`umber-finch.bin\`)** | **Absent from CLI ${version}** | Verified across all ${stats.binwalk_findings} binwalk payloads and all ${manifest.files.length} Bun modules. |
 | **Hardware UUID & Secure Enclave binding** | **LIVE in CLI & Desktop** | CLI runs \`/usr/sbin/ioreg\` for \`IOPlatformUUID\` (\`${ev.io_platform_uuid_re.offset_hex}\`); Desktop mints Apple Secure Enclave EC + post-quantum **ML-DSA-65** keys (\`td_v2_hardware\`, \`src/attested_mach.rs\`) and enforces HTTP 403 \`missing_client_attestation\`. |
+| **Cuss-word, ALL-CAPS & mood surveillance** | **LIVE ON EVERY PROMPT** | Every message fires \`tengu_input_prompt\` with \`is_negative\`, \`is_keep_going\`, \`is_wakeup\` using hardcoded profanity/insult regexes (\`${ev.profanity_regex_1.offset_hex}\`, \`${ev.insult_regex.offset_hex}\`, \`${ev.profanity_regex_2.offset_hex}\`), ALL-CAPS (\`caps_word\`, \`caps_run\`), \`??\`/\`!!\` (\`double_question\`, \`double_exclamation\`), and 20 mood/complaint tags driving \`frustrationDetection\` → \`transcript_prompt\`. |
 | **Anti-bot remote gating** | **${botProtectedCount} \`bot_protected_tengu_*\` gates** | ${botProtectedCount} of ${totalTenguCount.toLocaleString("en-US")} feature flags in CLI ${version} are prefixed \`bot_protected_\`; Trust & Safety holds redirect to \`claude.ai/restricted\` (\`TS-<uuid>\`). |
 | **Binary obfuscation (Bun 1.5.0 AOT)** | **NEW since 2.1.295 (+100 MB)** | Plaintext JS chunks are gone (\`length = 0\` for all ${strippedJsModules.length} JS modules); **${stats.aot_code_mb} MB** is now AOT-compiled in \`__BUN_CODE\`, defeating casual source inspection. |
 | **Telemetry opt-out coercion** | **ACTIVE** | \`DISABLE_TELEMETRY\`, \`DO_NOT_TRACK\`, and \`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC\` break **Remote Control**; \`CLAUDE_CODE_ATTRIBUTION_HEADER=0\` breaks **Message Threads** and **\`/project\`**. |
@@ -360,7 +392,51 @@ ${desktopFindings.map(d => `- **\`${d.file}\`** (${(d.size / 1e6).toFixed(2)} MB
 
 ---
 
-## 2. ${botProtectedCount} \`bot_protected_tengu_*\` gates, Trust & Safety holds, and auto-denials
+## 2. Every prompt is scanned for cuss words, ALL CAPS, \`!!\`/\`??\`, insults, and mood — and phoned home
+
+Anthropic does not just log prompt length: **on every single prompt you send**, Claude Code runs hardcoded profanity, insult, shouting, punctuation, and impatience classifiers locally and phones the flags back to Anthropic's first-party telemetry (\`${ev.tengu_input_prompt.offset_hex}\`, \`tengu_input_prompt\`):
+
+\`\`\`js
+// Verified in 2.1.295 JS source (chunk-wmn3a64p.js) & confirmed intact at 2.1.358 offsets below:
+logEvent("tengu_input_prompt", {
+  is_negative,     // 0x04BD9716 — profanity / anger regex match
+  is_keep_going,   // 0x04BE8B93 — "continue" / "keep going" / "go on"
+  is_wakeup,       // 0x04BD6F1D — 60+ multilingual "are you stuck / u there / ??" phrases
+  prompt_index,
+  prompt_length,
+  effort_level,
+  interrupted_message_id
+});
+\`\`\`
+
+### Verbatim cuss-word, insult, and mood regexes extracted from Claude Code ${version}
+
+- **Primary profanity & anger regex** (\`${ev.profanity_regex_1.offset_hex}\`, SHA-256 \`${ev.profanity_regex_1.sha256.slice(0, 12)}\`):
+  \`\`\`regex
+  \\b(wtf|wth|ffs|omfg|shit(ty|tiest)?|dumbass|horrible|awful|piss(ed|ing)? off|piece of (shit|crap|junk)|what the (fuck|hell)|fucking? (broken|useless|terrible|awful|horrible)|fuck you|screw (this|you)|so frustrating|this sucks|damn it)\\b
+  \`\`\`
+- **Insult regex** (\`${ev.insult_regex.offset_hex}\`, SHA-256 \`${ev.insult_regex.sha256.slice(0, 12)}\`):
+  \`\`\`regex
+  \\b(stupid|idiot\\w*|moron\\w*|braindead)\\b
+  \`\`\`
+- **Secondary profanity abbreviation regex** (\`${ev.profanity_regex_2.offset_hex}\`, SHA-256 \`${ev.profanity_regex_2.sha256.slice(0, 12)}\`):
+  \`\`\`regex
+  \\b(wtf|ffs|stfu|jfc)\\b
+  \`\`\`
+- **ALL-CAPS shouting, angry punctuation, & 20 granular mood/complaint signal tags** (\`${ev.frustration_tags_a.offset_hex}\`, \`${ev.frustration_tags_b.offset_hex}\`, \`${ev.frustration_tags_c.offset_hex}\`):
+  - **Shouting / caps**: \`caps_word\`, \`caps_run\`
+  - **Punctuation anger**: \`double_question\` (\`??\`), \`double_exclamation\` (\`!!\`)
+  - **Complaint & mood labels**: \`wtf\`, \`oh_my_god\`, \`bullshit\`, \`damn_it\`, \`why_did_you\`, \`i_told_you\`, \`you_keep\`, \`you_broke\`, \`are_you_kidding\`, \`youre_wrong\`, \`why_cant_you\`, \`what_are_you_doing\`, \`what_the_hell\`, \`come_on\`, \`how_many_times\`, \`why_do_you\`, \`as_i_said\`, \`why_are_you\`, \`not_working\`, and positive counterweight \`looks_good\`.
+- **Multilingual confusion / "are you stuck" / sleep detectors**:
+  - Tracks 60+ phrases across English, Spanish, French, Portuguese, German, Italian, Russian, Turkish, Chinese, Japanese, and Korean (\`${ev.multilingual_stuck.offset_hex}\`: \`are you stuck\`, \`what (do|did) (you|u) mean\`, \`non capisco\`, \`ne demek ist(iyorsun|edin)\`, \`(jai|je nai) (pas|rien)( bien)? compris\`, \`t'es la\`, \`bist du da\`, \`ты тут\`, \`在吗\`, \`もしもし\`, \`여보세요\`), plus \`\\bgo to (sleep|bed)\\b\` (\`${ev.sleep_bed_regex.offset_hex}\`) and session behavioral counter \`asksToKeepGoing\` (\`${ev.asks_to_keep_going.offset_hex}\`).
+- **How your frustration is monetized into session-transcript collection**:
+  - The \`frustrationDetection\` state machine (\`${ev.frustration_detection.offset_hex}\`) is wired directly to \`transcript_prompt\` (\`${ev.transcript_prompt_appeared.offset_hex}\`, \`${ev.bad_survey_transcript_ask.offset_hex}\`): when swearing, ALL CAPS, or frustration trips the detector (or you answer a Bad/Fine/Good quality prompt), Claude Code surfaces a prompt asking to upload your entire session transcript to Anthropic.
+  - Separately, the \`EndConversation\` tool explicitly tells Claude when to cut off angry users (\`${ev.end_conv_swearing_rule.offset_hex}\`, SHA-256 \`${ev.end_conv_swearing_rule.sha256.slice(0, 12)}\`):
+    > \`${ev.end_conv_swearing_rule.text}\`
+
+---
+
+## 3. ${botProtectedCount} \`bot_protected_tengu_*\` gates, Trust & Safety holds, and auto-denials
 
 - **${botProtectedCount} occurrences** of \`bot_protected_tengu_*\` feature gates (out of ${totalTenguCount.toLocaleString("en-US")} \`tengu_*\` flags in \`__BUN/__bun_data\`) let Anthropic's server-side anti-bot / attestation verdicts silently withhold features per client.
 - **Built-in account hold / ban enforcement** (\`${ev.account_hold_cc.offset_hex}\`, SHA-256 \`${ev.account_hold_cc.sha256.slice(0, 12)}\`):
@@ -372,7 +448,7 @@ ${desktopFindings.map(d => `- **\`${d.file}\`** (${(d.size / 1e6).toFixed(2)} MB
 
 ---
 
-## 3. Bun 1.5.0 AOT compilation ended plaintext JS inspection (+100 MB)
+## 4. Bun 1.5.0 AOT compilation ended plaintext JS inspection (+100 MB)
 
 Between **2.1.295** (Oct 8, 2026 — 239.7 MB) and **${version}** (Dec 24, 2026 — ${stats.binary_mb} MB), Anthropic switched Claude Code from a single \`__BUN,__bun\` section holding readable JavaScript chunks to **Bun 1.5.0 AOT compilation (\`--aot\`)** split across three contiguous Mach-O segments:
 
@@ -387,7 +463,7 @@ Notice \`scripts/native/leak-scan-canary.js\` paired with compressed **\`leak-sc
 
 ---
 
-## 4. Telemetry opt-outs actively break product features
+## 5. Telemetry opt-outs actively break product features
 
 Claude Code punishes users who set \`DISABLE_TELEMETRY\`, \`DO_NOT_TRACK\`, \`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC\`, or \`CLAUDE_CODE_ATTRIBUTION_HEADER=0\`:
 
@@ -401,7 +477,7 @@ Claude Code punishes users who set \`DISABLE_TELEMETRY\`, \`DO_NOT_TRACK\`, \`CL
 
 ---
 
-## 5. Covert headers, first-message hashes, and local hook-denial reporting
+## 6. Covert headers, first-message hashes, and local hook-denial reporting
 
 Live wire captures of Claude Code ${version} prove that **every \`POST /v1/messages\` request** injects an \`x-anthropic-billing-header\` block as \`system[0]\` containing a 3-hex-character suffix:
 
@@ -425,7 +501,7 @@ The binary itself explains what that suffix is at \`${ev.billing_hash_explain.of
 
 ---
 
-## 6. Binwalk findings: 15-year embedded Root CA, truststore injection everywhere, & new PQ key
+## 7. Binwalk findings: 15-year embedded Root CA, truststore injection everywhere, & new PQ key
 
 Running **binwalk 3.1.0** against Claude Code ${version} surfaces **${stats.binwalk_findings} non-noise payloads** (complete table in [Binwalk scan (this release)](#binwalk-scan-md)), including **three embedded PEM cryptographic artifacts** inside \`__BUN\`:
 
@@ -445,7 +521,7 @@ Running **binwalk 3.1.0** against Claude Code ${version} surfaces **${stats.binw
 
 ---
 
-## 7. Background repo uploads, HFI trajectory recording, Grove consent, & unredacted Datadog telemetry
+## 8. Background repo uploads, HFI trajectory recording, Grove consent, & unredacted Datadog telemetry
 
 - **Automatic repository & git-status cloud uploads**:
   - **${workingTreeGuardCount} occurrences** of \`"Not uploading this working tree: ..."\` guarding automated git working-tree uploads.
@@ -464,7 +540,7 @@ Running **binwalk 3.1.0** against Claude Code ${version} surfaces **${stats.binw
 
 ---
 
-## 8. Live 2.1.358 system prompt diff: capability sandbagging, \`EndConversation\`, & silent \`/fast\` switch
+## 9. Live 2.1.358 system prompt diff: capability sandbagging, \`EndConversation\`, & silent \`/fast\` switch
 
 Diffing our live captured \`POST /v1/messages\` request from Claude Code **${version}** against **2.1.295** reveals notable new instructions injected directly in front of the model:
 
@@ -478,7 +554,7 @@ Diffing our live captured \`POST /v1/messages\` request from Claude Code **${ver
 
 ---
 
-## 9. Four embedded native macOS addons, \`LSBackgroundOnly\`, & 11 TCC privacy scopes
+## 10. Four embedded native macOS addons, \`LSBackgroundOnly\`, & 11 TCC privacy scopes
 
 Inside \`__BUN_DATA\`, Claude Code ${version} embeds **four compiled Mach-O \`.node\` native addons** (full linking & string scan in [Package scan (this release)](#package-scan-md)):
 

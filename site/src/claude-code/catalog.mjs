@@ -6,7 +6,7 @@ export const categories = [
     files: [
       // Its JSON is published under /data/ like other companions; headings and full text are
       // indexed directly while `records: false` avoids duplicating structured finding objects.
-      { path: "outputs/surveillance-and-attestation.md", data: "outputs/surveillance-and-attestation.json", records: false, format: "markdown", title: "Telemetry, hardware attestation & covert surface (2.1.358)", slug: "surveillance-and-attestation", summary: "Unfiltered binwalk & binary audit of Claude Code 2.1.358 + Desktop 19.9903.1: what remains after Umber Finch — IOPlatformUUID & Secure Enclave attestation, 510 bot-protected gates, 199.8 MB Bun AOT obfuscation, telemetry opt-out coercion, embedded 15-yr Root CA truststore injection, covert headers, background uploads, and Opus 5.6 prompt shifts.", defaultOpen: true },
+      { path: "outputs/surveillance-and-attestation.md", data: "outputs/surveillance-and-attestation.json", records: false, format: "markdown", title: "Telemetry, mood tracking, attestation & covert surface (2.1.358)", slug: "surveillance-and-attestation", summary: "Unfiltered binwalk & binary audit of Claude Code 2.1.358 + Desktop 19.9903.1: what remains after Umber Finch — cuss-word, ALL-CAPS & mood tracking on every prompt, IOPlatformUUID & Secure Enclave attestation, 510 bot-protected gates, 199.8 MB Bun AOT obfuscation, telemetry opt-out coercion, embedded 15-yr Root CA truststore injection, covert headers, background uploads, and Opus 5.6 prompt shifts.", defaultOpen: true },
       { path: "outputs/request-anatomy.md", format: "markdown", title: "What a request contains", slug: "request-anatomy", defaultOpen: true }
     ]
   },

@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | **Umber Finch (`umber-finch.bin`)** | **Absent from CLI 2.1.358** | Verified across all 48 binwalk payloads and all 166 Bun modules. |
 | **Hardware UUID & Secure Enclave binding** | **LIVE in CLI & Desktop** | CLI runs `/usr/sbin/ioreg` for `IOPlatformUUID` (`0x521478F`); Desktop mints Apple Secure Enclave EC + post-quantum **ML-DSA-65** keys (`td_v2_hardware`, `src/attested_mach.rs`) and enforces HTTP 403 `missing_client_attestation`. |
+| **Cuss-word, ALL-CAPS & mood surveillance** | **LIVE ON EVERY PROMPT** | Every message fires `tengu_input_prompt` with `is_negative`, `is_keep_going`, `is_wakeup` using hardcoded profanity/insult regexes (`0x4DBC189`, `0x4DBC156`, `0x55FA32F`), ALL-CAPS (`caps_word`, `caps_run`), `??`/`!!` (`double_question`, `double_exclamation`), and 20 mood/complaint tags driving `frustrationDetection` → `transcript_prompt`. |
 | **Anti-bot remote gating** | **510 `bot_protected_tengu_*` gates** | 510 of 5,407 feature flags in CLI 2.1.358 are prefixed `bot_protected_`; Trust & Safety holds redirect to `claude.ai/restricted` (`TS-<uuid>`). |
 | **Binary obfuscation (Bun 1.5.0 AOT)** | **NEW since 2.1.295 (+100 MB)** | Plaintext JS chunks are gone (`length = 0` for all 7 JS modules); **199.8 MB** is now AOT-compiled in `__BUN_CODE`, defeating casual source inspection. |
 | **Telemetry opt-out coercion** | **ACTIVE** | `DISABLE_TELEMETRY`, `DO_NOT_TRACK`, and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` break **Remote Control**; `CLAUDE_CODE_ATTRIBUTION_HEADER=0` breaks **Message Threads** and **`/project`**. |
@@ -59,7 +60,51 @@ Local forensic inspection and binwalk scans of `/Applications/Claude.app` (v19.9
 
 ---
 
-## 2. 510 `bot_protected_tengu_*` gates, Trust & Safety holds, and auto-denials
+## 2. Every prompt is scanned for cuss words, ALL CAPS, `!!`/`??`, insults, and mood — and phoned home
+
+Anthropic does not just log prompt length: **on every single prompt you send**, Claude Code runs hardcoded profanity, insult, shouting, punctuation, and impatience classifiers locally and phones the flags back to Anthropic's first-party telemetry (`0x4E9D6B8`, `tengu_input_prompt`):
+
+```js
+// Verified in 2.1.295 JS source (chunk-wmn3a64p.js) & confirmed intact at 2.1.358 offsets below:
+logEvent("tengu_input_prompt", {
+  is_negative,     // 0x04BD9716 — profanity / anger regex match
+  is_keep_going,   // 0x04BE8B93 — "continue" / "keep going" / "go on"
+  is_wakeup,       // 0x04BD6F1D — 60+ multilingual "are you stuck / u there / ??" phrases
+  prompt_index,
+  prompt_length,
+  effort_level,
+  interrupted_message_id
+});
+```
+
+### Verbatim cuss-word, insult, and mood regexes extracted from Claude Code 2.1.358
+
+- **Primary profanity & anger regex** (`0x4DBC189`, SHA-256 `6ea892d4f2db`):
+  ```regex
+  \b(wtf|wth|ffs|omfg|shit(ty|tiest)?|dumbass|horrible|awful|piss(ed|ing)? off|piece of (shit|crap|junk)|what the (fuck|hell)|fucking? (broken|useless|terrible|awful|horrible)|fuck you|screw (this|you)|so frustrating|this sucks|damn it)\b
+  ```
+- **Insult regex** (`0x4DBC156`, SHA-256 `7c49acd3a5d4`):
+  ```regex
+  \b(stupid|idiot\w*|moron\w*|braindead)\b
+  ```
+- **Secondary profanity abbreviation regex** (`0x55FA32F`, SHA-256 `3fd16b99965c`):
+  ```regex
+  \b(wtf|ffs|stfu|jfc)\b
+  ```
+- **ALL-CAPS shouting, angry punctuation, & 20 granular mood/complaint signal tags** (`0x4DBC275`, `0x4DBC33D`, `0x4DBC4AF`):
+  - **Shouting / caps**: `caps_word`, `caps_run`
+  - **Punctuation anger**: `double_question` (`??`), `double_exclamation` (`!!`)
+  - **Complaint & mood labels**: `wtf`, `oh_my_god`, `bullshit`, `damn_it`, `why_did_you`, `i_told_you`, `you_keep`, `you_broke`, `are_you_kidding`, `youre_wrong`, `why_cant_you`, `what_are_you_doing`, `what_the_hell`, `come_on`, `how_many_times`, `why_do_you`, `as_i_said`, `why_are_you`, `not_working`, and positive counterweight `looks_good`.
+- **Multilingual confusion / "are you stuck" / sleep detectors**:
+  - Tracks 60+ phrases across English, Spanish, French, Portuguese, German, Italian, Russian, Turkish, Chinese, Japanese, and Korean (`0x4DB5344`: `are you stuck`, `what (do|did) (you|u) mean`, `non capisco`, `ne demek ist(iyorsun|edin)`, `(jai|je nai) (pas|rien)( bien)? compris`, `t'es la`, `bist du da`, `ты тут`, `在吗`, `もしもし`, `여보세요`), plus `\bgo to (sleep|bed)\b` (`0x562F4D8`) and session behavioral counter `asksToKeepGoing` (`0x4AD05B0`).
+- **How your frustration is monetized into session-transcript collection**:
+  - The `frustrationDetection` state machine (`0x4ABF49F`) is wired directly to `transcript_prompt` (`0x4E6AE3D`, `0x4E6AED9`): when swearing, ALL CAPS, or frustration trips the detector (or you answer a Bad/Fine/Good quality prompt), Claude Code surfaces a prompt asking to upload your entire session transcript to Anthropic.
+  - Separately, the `EndConversation` tool explicitly tells Claude when to cut off angry users (`0x4DC8876`, SHA-256 `b5bfc359bac0`):
+    > `When the user keeps abusing you after repeated warnings, not merely swearing in frustration, or confirms they want the conversation permanently ended, use it; never for a finished or failing task, or if the user may harm themselves or others.`
+
+---
+
+## 3. 510 `bot_protected_tengu_*` gates, Trust & Safety holds, and auto-denials
 
 - **510 occurrences** of `bot_protected_tengu_*` feature gates (out of 5,407 `tengu_*` flags in `__BUN/__bun_data`) let Anthropic's server-side anti-bot / attestation verdicts silently withhold features per client.
 - **Built-in account hold / ban enforcement** (`0x4C9CFED`, SHA-256 `3fb09b227bf7`):
@@ -71,7 +116,7 @@ Local forensic inspection and binwalk scans of `/Applications/Claude.app` (v19.9
 
 ---
 
-## 3. Bun 1.5.0 AOT compilation ended plaintext JS inspection (+100 MB)
+## 4. Bun 1.5.0 AOT compilation ended plaintext JS inspection (+100 MB)
 
 Between **2.1.295** (Oct 8, 2026 — 239.7 MB) and **2.1.358** (Dec 24, 2026 — 339.7 MB), Anthropic switched Claude Code from a single `__BUN,__bun` section holding readable JavaScript chunks to **Bun 1.5.0 AOT compilation (`--aot`)** split across three contiguous Mach-O segments:
 
@@ -94,7 +139,7 @@ Notice `scripts/native/leak-scan-canary.js` paired with compressed **`leak-scan-
 
 ---
 
-## 4. Telemetry opt-outs actively break product features
+## 5. Telemetry opt-outs actively break product features
 
 Claude Code punishes users who set `DISABLE_TELEMETRY`, `DO_NOT_TRACK`, `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`, or `CLAUDE_CODE_ATTRIBUTION_HEADER=0`:
 
@@ -108,7 +153,7 @@ Claude Code punishes users who set `DISABLE_TELEMETRY`, `DO_NOT_TRACK`, `CLAUDE_
 
 ---
 
-## 5. Covert headers, first-message hashes, and local hook-denial reporting
+## 6. Covert headers, first-message hashes, and local hook-denial reporting
 
 Live wire captures of Claude Code 2.1.358 prove that **every `POST /v1/messages` request** injects an `x-anthropic-billing-header` block as `system[0]` containing a 3-hex-character suffix:
 
@@ -132,7 +177,7 @@ The binary itself explains what that suffix is at `0x4E873C8`: ***"a short hash 
 
 ---
 
-## 6. Binwalk findings: 15-year embedded Root CA, truststore injection everywhere, & new PQ key
+## 7. Binwalk findings: 15-year embedded Root CA, truststore injection everywhere, & new PQ key
 
 Running **binwalk 3.1.0** against Claude Code 2.1.358 surfaces **48 non-noise payloads** (complete table in [Binwalk scan (this release)](#binwalk-scan-md)), including **three embedded PEM cryptographic artifacts** inside `__BUN`:
 
@@ -156,7 +201,7 @@ sha256 Fingerprint=11:42:06:8C:A2:1B:46:66:45:B4:6A:AF:C8:55:A3:AC:7B:FE:88:E3:5
 
 ---
 
-## 7. Background repo uploads, HFI trajectory recording, Grove consent, & unredacted Datadog telemetry
+## 8. Background repo uploads, HFI trajectory recording, Grove consent, & unredacted Datadog telemetry
 
 - **Automatic repository & git-status cloud uploads**:
   - **20 occurrences** of `"Not uploading this working tree: ..."` guarding automated git working-tree uploads.
@@ -175,7 +220,7 @@ sha256 Fingerprint=11:42:06:8C:A2:1B:46:66:45:B4:6A:AF:C8:55:A3:AC:7B:FE:88:E3:5
 
 ---
 
-## 8. Live 2.1.358 system prompt diff: capability sandbagging, `EndConversation`, & silent `/fast` switch
+## 9. Live 2.1.358 system prompt diff: capability sandbagging, `EndConversation`, & silent `/fast` switch
 
 Diffing our live captured `POST /v1/messages` request from Claude Code **2.1.358** against **2.1.295** reveals notable new instructions injected directly in front of the model:
 
@@ -189,7 +234,7 @@ Diffing our live captured `POST /v1/messages` request from Claude Code **2.1.358
 
 ---
 
-## 9. Four embedded native macOS addons, `LSBackgroundOnly`, & 11 TCC privacy scopes
+## 10. Four embedded native macOS addons, `LSBackgroundOnly`, & 11 TCC privacy scopes
 
 Inside `__BUN_DATA`, Claude Code 2.1.358 embeds **four compiled Mach-O `.node` native addons** (full linking & string scan in [Package scan (this release)](#package-scan-md)):
 

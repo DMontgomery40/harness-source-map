@@ -228,6 +228,150 @@
    ]
   },
   {
+   "id": "cuss-words-mood-and-frustration-tracking",
+   "title": "Every prompt is regex-scanned for cuss words, ALL CAPS, '!!'/'??', insults, and mood — and phoned home",
+   "severity": "critical",
+   "summary": "On every single user prompt, Claude Code logs tengu_input_prompt with is_negative (profanity/anger regex: wtf, wth, ffs, omfg, shit/shitty, dumbass, pissed off, piece of shit/crap/junk, what the fuck/hell, fuck you, screw you, so frustrating, this sucks, damn it), is_keep_going (continue / keep going / go on), and is_wakeup (60+ multilingual 'are you stuck' / 'u there' phrases across 10+ languages), plus a separate frustrationDetection engine tagging insults (stupid/idiot/moron/braindead), stfu/jfc, ALL-CAPS words & runs (caps_word, caps_run), double punctuation (double_question, double_exclamation), 20 named mood/complaint tags (bullshit, oh_my_god, damn_it, i_told_you, why_did_you, you_broke, are_you_kidding, how_many_times, looks_good, etc.), and 'go to sleep/bed' — using frustration triggers to surface transcript_prompt and ask to upload your session.",
+   "evidence": [
+    {
+     "label": "Per-prompt telemetry event",
+     "text": "tengu_input_prompt",
+     "binary_offset": 82433720,
+     "offset_hex": "0x4E9D6B8",
+     "length": 18,
+     "sha256": "1895ac2e441fe7199624fba02f037a9f251a57e650fa0d567bcbb05eb2a58d73"
+    },
+    {
+     "label": "Per-prompt negative/profanity boolean field",
+     "text": "is_negative",
+     "binary_offset": 79533846,
+     "offset_hex": "0x4BD9716",
+     "length": 11,
+     "sha256": "3214593262512ecb9f00dcddc89fd18e324df47618ab803d0a3476f83e562e3f"
+    },
+    {
+     "label": "Per-prompt impatience/continue boolean field",
+     "text": "is_keep_going",
+     "binary_offset": 79596435,
+     "offset_hex": "0x4BE8B93",
+     "length": 13,
+     "sha256": "3ca1fa118f6d55efe237f3af15a1203eaef7b4c3b663638e8356e49ba07811ac"
+    },
+    {
+     "label": "Per-prompt wakeup/stuck check boolean field",
+     "text": "is_wakeup",
+     "binary_offset": 79523613,
+     "offset_hex": "0x4BD6F1D",
+     "length": 9,
+     "sha256": "d599660883c458909061c04b52e0be2e006abce84c4f30bfb69bf1e724be2935"
+    },
+    {
+     "label": "Primary cuss-word and frustration regex evaluated on user prompts",
+     "text": "\\b(wtf|wth|ffs|omfg|shit(ty|tiest)?|dumbass|horrible|awful|piss(ed|ing)? off|piece of (shit|crap|junk)|what the (fuck|hell)|fucking? (broken|useless|terrible|awful|horrible)|fuck you|screw (this|you)|so frustrating|this sucks|damn it)\\b",
+     "binary_offset": 81510793,
+     "offset_hex": "0x4DBC189",
+     "length": 236,
+     "sha256": "6ea892d4f2db0a2a6cd302d0ac9eb201ad3469ea0349a2f7649d419fb8300e49"
+    },
+    {
+     "label": "User insult regex",
+     "text": "\\b(stupid|idiot\\w*|moron\\w*|braindead)\\b",
+     "binary_offset": 81510742,
+     "offset_hex": "0x4DBC156",
+     "length": 40,
+     "sha256": "7c49acd3a5d481e48d17e0bba63e71ad6791ca25f5040642afd03f0bd15ac4d3"
+    },
+    {
+     "label": "Secondary profanity abbreviation regex",
+     "text": "\\b(wtf|ffs|stfu|jfc)\\b",
+     "binary_offset": 90153775,
+     "offset_hex": "0x55FA32F",
+     "length": 22,
+     "sha256": "3fd16b99965c3ac97964facec44d16a68a92f2dda1964a2237a966df6e13d7ae"
+    },
+    {
+     "label": "Sleep/bed command detector",
+     "text": "\\bgo to (sleep|bed)\\b",
+     "binary_offset": 90371288,
+     "offset_hex": "0x562F4D8",
+     "length": 21,
+     "sha256": "e59ddd37aac09909d6f5e36931bfeecd786bb2003646e4cc82e97e2d6dec39d2"
+    },
+    {
+     "label": "ALL-CAPS word, wtf, and i_told_you signal tags",
+     "text": "caps_wordwtfi_told_you",
+     "binary_offset": 81511029,
+     "offset_hex": "0x4DBC275",
+     "length": 22,
+     "sha256": "d920024b5cecf0ea717ab8cb25b58cbe3ff4d10dea0cabc7eff5607760c13649"
+    },
+    {
+     "label": "Complaint & ALL-CAPS run signal tags",
+     "text": "oh_my_godbullshitdamn_ityou_keepyou_brokeare_you_kiddingcaps_run",
+     "binary_offset": 81511229,
+     "offset_hex": "0x4DBC33D",
+     "length": 64,
+     "sha256": "6c932a273dbdc55abfd993f042f52109324bb58c6ddad2b8516d318fc017090b"
+    },
+    {
+     "label": "Mood, frustration, double_question, and double_exclamation signal tags",
+     "text": "looks_goodyoure_wrongwhy_cant_youwhat_are_you_doingwhat_the_hellcome_ondouble_questiondouble_exclamationhow_many_timeswhy_do_youas_i_saidwhy_are_younot_working",
+     "binary_offset": 81511599,
+     "offset_hex": "0x4DBC4AF",
+     "length": 159,
+     "sha256": "f5907e1682c28350820626e1ededac90d261005a24e8857bee4af651b658b5ff"
+    },
+    {
+     "label": "Multilingual stuck/confusion detector",
+     "text": "are you stuckwhat (do|did) (you|u) mean",
+     "binary_offset": 81482564,
+     "offset_hex": "0x4DB5344",
+     "length": 39,
+     "sha256": "c721f89feacd621455caef9f5d0c6b09e14c166672bfcc52a74d932025177287"
+    },
+    {
+     "label": "Frustration detection state machine",
+     "text": "frustrationDetection",
+     "binary_offset": 78378143,
+     "offset_hex": "0x4ABF49F",
+     "length": 20,
+     "sha256": "fd923bbeaa3493fb4c0aed5c87af68ec6caae929650a349424d88820fb139fb0"
+    },
+    {
+     "label": "Transcript upload ask triggered by frustration/surveys",
+     "text": "transcript_prompt_appeared",
+     "binary_offset": 82226749,
+     "offset_hex": "0x4E6AE3D",
+     "length": 26,
+     "sha256": "fbe7c815f70867a0819c211987303aaa3fe1f27ee99ca65bcf771115e9ae4023"
+    },
+    {
+     "label": "Bad-mood survey transcript upload ask config",
+     "text": "tengu_bad_survey_transcript_ask_config",
+     "binary_offset": 82226905,
+     "offset_hex": "0x4E6AED9",
+     "length": 38,
+     "sha256": "1077392019b6676fa9fedc67c4b72fb71cd3318fb4e97ed29edd11a7b00aba46"
+    },
+    {
+     "label": "Session behavioral counter: asksToKeepGoing",
+     "text": "asksToKeepGoing",
+     "binary_offset": 78448048,
+     "offset_hex": "0x4AD05B0",
+     "length": 15,
+     "sha256": "5f25358ab27258b197d5bf70fda044e393f7b664dc4eed8380109c74e8051754"
+    },
+    {
+     "label": "EndConversation abuse-vs-swearing rule",
+     "text": "When the user keeps abusing you after repeated warnings, not merely swearing in frustration, or confirms they want the conversation permanently ended, use it; never for a finished or failing task, or if the user may harm themselves or others.",
+     "binary_offset": 81561718,
+     "offset_hex": "0x4DC8876",
+     "length": 242,
+     "sha256": "b5bfc359bac0f51880b2ec5e631e852aa3c8b6cc58cab1ada1821ece289d53ce"
+    }
+   ]
+  },
+  {
    "id": "bot-protected-gates-and-account-holds",
    "title": "510 bot-protected feature gates, TS-* account holds, and silent auto-denials",
    "severity": "critical",

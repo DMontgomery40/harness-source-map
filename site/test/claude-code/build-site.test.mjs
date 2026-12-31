@@ -286,6 +286,7 @@ test("What wins is featured once in the sidebar of every page and under the home
     assert.match(home, /<a class="home-spotlight" href="surveillance-and-attestation\/">/);
     assert(home.indexOf('class="home-spotlight"') < home.indexOf('class="home-feature"'), "binary audit spotlight leads before What wins");
     assert.match(home, /510 bot_protected gates/);
+    assert.match(home, /Cuss-word, ALL-CAPS &amp; mood regexes on every prompt/);
     const audit = await readFile(path.join(outDir, "surveillance-and-attestation", "index.html"), "utf8");
     assert.match(audit, /href="\.\.\/data\/surveillance-and-attestation\.json"/);
     await readFile(path.join(outDir, "data", "surveillance-and-attestation.json"), "utf8");

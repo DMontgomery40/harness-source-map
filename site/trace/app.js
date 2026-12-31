@@ -93,6 +93,7 @@ if (params.has("model")) $("#dev").hidden = false;
 
 function setupLoader() {
   $("#open-example").addEventListener("click", () => openExample());
+  $("#open-cc-example")?.addEventListener("click", () => openExample("source-map-development"));
   $("#example-own-session").addEventListener("click", backToLoader);
   $("#example-banner details").addEventListener("toggle", () => { if (S.trace) afterSideResize(); });
   const drop = $("#drop");
@@ -151,7 +152,11 @@ function setupLoader() {
 
 async function openExample(id=EXAMPLE_ID) {
   if(exampleLoading) return;
-  exampleLoading=true;exampleAbort=new AbortController();const exampleSignal=exampleAbort.signal;$("#open-example").disabled=true;$("#open-example").textContent="Loading…";$("#load-error").hidden=true;
+  exampleLoading=true;exampleAbort=new AbortController();const exampleSignal=exampleAbort.signal;
+  const exBtn=$("#open-example"), ccBtn=$("#open-cc-example");
+  const activeBtn=id==="source-map-development"&&ccBtn?ccBtn:exBtn;
+  const prevLabel=activeBtn.textContent;
+  exBtn.disabled=true;if(ccBtn)ccBtn.disabled=true;activeBtn.textContent="Loading…";$("#load-error").hidden=true;
   try {
     const {manifest,files,provenance,estimates,pageBytes}=await loadPublicExample({id,signal:exampleSignal,onProgress:(fraction,message)=>setProgress(fraction,message)});
     // A T3 example that requires estimates sends them to the worker with its files: its checked sidecar, or none, in
@@ -169,7 +174,7 @@ async function openExample(id=EXAMPLE_ID) {
     }
     else publicExample=null;
   } catch(error) {publicExample=null;if(error.name!=="AbortError")showError(error.message || 'The example could not be opened. Try again, or open your own session.');}
-  finally {exampleLoading=false;exampleAbort=null;$("#open-example").disabled=false;$("#open-example").textContent="Example";}
+  finally {exampleLoading=false;exampleAbort=null;exBtn.disabled=false;if(ccBtn)ccBtn.disabled=false;activeBtn.textContent=prevLabel;}
 }
 
 // The open example's details (in the banner's fold): what it is, what was parsed from it (the loaded trace's own
